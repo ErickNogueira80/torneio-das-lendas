@@ -85,10 +85,13 @@ FUNDO_ALTURA = {"ceu": 270, "longe": 180, "perto": 210, "chao": 128,
                 "sala_fundo": 420, "sala_chao": 160, "sala_mola": 70,
                 # caverna e sonho do Fobétor (2026-11-28): fogueira (altar da caverna), escada e livro
                 # flutuantes (plataformas do sonho) e caldeirão de veneno (perigo no chão)
-                "fogueira": 60, "escada": 90, "livro": 75, "caldeirao": 45}
+                "fogueira": 60, "escada": 90, "livro": 75, "caldeirao": 45,
+                # (2026-11-28) boca da caverna (recortada no magenta) e a névoa do Fobétor (fumaça preta no fundo
+                # branco, sem recorte: o jogo desenha em "multiplicar" e o branco some)
+                "entrada": 270, "nevoa": 128}
 # peças recortadas no conteúdo (a altura de FUNDO_ALTURA é a do objeto, não a da imagem)
 RECORTADAS = {"bloco_beirada", "vala_beirada", "sala_mola", "feno", "feno_pilha", "cerca", "carroca", "tronco_caido", "pedra",
-              "fogueira", "escada", "livro", "caldeirao"}
+              "fogueira", "escada", "livro", "caldeirao", "entrada"}
 # As peças da árvore são escaladas pela medida que importa para o encaixe (em px da arte):
 TRONCO_LARGURA = 40   # largura do tronco
 GALHO_ESPESSURA = 12  # espessura do galho (o topo dele é onde se pisa)

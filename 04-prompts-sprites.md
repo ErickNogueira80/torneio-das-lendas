@@ -2218,6 +2218,38 @@ background.
 
 O dardo, as bolhas do caldeirão, a névoa e as 3 luzes o jogo desenha.
 
+## 4.17 Boca da caverna e névoa do Fobétor (Gemini) — 2026-11-28
+
+Duas imagens que completam a fase da caverna. Enquanto não chegam, o jogo desenha versões provisórias.
+
+**`entrada`** (1:1; salvar em `img/sprites/fundos/caverna/entrada.jpg`). É a borda da boca da caverna: o herói vem
+da floresta pela esquerda e entra por baixo dela. O jogo prende a imagem no chão, na entrada; o interior e a
+floresta aparecem pelo magenta.
+
+```
+Create an image. The rocky rim of a big cave mouth for a 2D side-scrolling game, seen from the side: a thick
+rough rock pillar on the left that rises from the ground and curves to the right at the top into a heavy
+rock ceiling overhang, like an upside-down L or half of an arch. Warm brown and grey rock with deep cracks,
+thick twisted tree roots growing over the edge, long strands of pale green moss and a few vines hanging
+from the ceiling edge, a little grass and small ferns at the foot of the pillar. Soft purple dusk light on
+the outer (left) face of the rock, warm orange firelight on the inner (right) face. Painterly hand-painted
+2D game art with soft visible brush strokes and rich detailed texture (not flat, not vector, not pixel art),
+like a dark cozy modern fantasy indie platformer. No characters, no animals, no text. Plain solid #FF00FF
+magenta everywhere else: outside the cave on the left and inside the cave under the ceiling (pure flat
+magenta, no glow on it). Image aspect ratio 1:1.
+```
+
+**`nevoa`** (1:1; salvar em `img/sprites/fundos/sonho/nevoa.jpg`). Um rolo de fumaça preta. O jogo espalha
+vários em volta do Fobétor, girando, e o branco do fundo some sozinho. Não precisa recortar.
+
+```
+Create an image. A single thick puff of black smoke, like a rolling cloud of dark mist, round and soft, with
+wispy curling edges that fade out gently, very dark charcoal black in the middle with hints of deep purple,
+centered in the image with plenty of empty space around it. Painterly hand-painted 2D game art with soft
+visible brush strokes. Nothing else in the image: no characters, no ground, no text. Plain solid pure white
+background (#FFFFFF) all around. Image aspect ratio 1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

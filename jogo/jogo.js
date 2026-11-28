@@ -2168,6 +2168,28 @@ CHEFES.fobetor = (() => {
     }
     return uma(b.st, { dardos: 1.1, caldeirao: 1.3, pesadelo: 1.4 }[b.state] || 1.2);
   }
+  // (2026-11-28, Erick) névoa preta envolvendo o Fobétor: rolos de fumaça girando em volta do corpo, uns atrás e
+  // outros na frente (na barra do manto). Com a imagem fundos/sonho/nevoa (Gemini: fumaça preta no fundo branco),
+  // cada rolo é a imagem girando, desenhada em "multiplicar" (o branco some); sem ela, manchas escuras do jogo.
+  const ROLOS = Array.from({ length: 12 }, (_, i) => ({ a: i * 2.4, v: .25 + (i % 4) * .08, r: 48 + (i * 7) % 26, f: i % 3 === 0 }));
+  function nevoa(b, frente) {
+    const im = layer(FASE.fundo, 'nevoa'), cx = b.x - camX, cy = b.y + 14, mexe = b.state === 'pesadelo' ? 1.5 : 1;
+    ctx.save();
+    for (const R of ROLOS) {
+      if (R.f !== frente) continue;
+      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 46, y = cy + Math.sin(a) * 70 + (frente ? 50 : 0);
+      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .8 : 1), al = b.alpha * (frente ? .55 : .8);
+      if (im) {
+        ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = al;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(a * .6); ctx.drawImage(im, -r * 1.3, -r * 1.3, r * 2.6, r * 2.6); ctx.restore();
+      } else {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(4,2,8,${.7 * al})`); g.addColorStop(.6, `rgba(8,4,14,${.35 * al})`); g.addColorStop(1, 'rgba(8,4,14,0)');
+        ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+    }
+    ctx.restore();
+  }
   const comArte = b => { const S = b.cfg.sprite && sprite(b.cfg.sprite); return !!(S && temAnim(S, 'parado')); };
 
   // ---- desenho feito pelo jogo (até chegar a arte do PixelLab) ----
@@ -2301,7 +2323,7 @@ CHEFES.fobetor = (() => {
       }
       if (T !== 'enter' && T !== 'espera' && overlap(player, corpo(b))) hurtPlayer(D.corpo, b.x);
       b.hx = b.x + b.face * (comArte(b) ? 14 : 6); b.hy = b.y - (comArte(b) ? 92 : 60);
-      if (Math.random() < dt * 10) particles.push({ x: b.x + rnd(-40, 40), y: b.y + 60 + rnd(-10, 10), vx: rnd(-20, 20), vy: rnd(-30, -5), life: .8, max: .8, c: Math.random() < .5 ? '#2a1a4a' : '#3a1226', s: rnd(3, 6), g: 0 });
+      if (Math.random() < dt * 18) particles.push({ x: b.x + rnd(-50, 50), y: b.y + rnd(-60, 90), vx: rnd(-25, 25), vy: rnd(-40, -10), life: .9, max: .9, c: Math.random() < .6 ? '#07040c' : '#1a0f26', s: rnd(4, 8), g: 0 });
     },
     acertoCirculo(b, x, y, r) {
       if (b.dead) return null;
@@ -2335,6 +2357,7 @@ CHEFES.fobetor = (() => {
           ctx.fillStyle = g; ctx.fillRect(x - 28 + Math.sin(time * 30) * 2, GROUND - 180, 56, 180);
         }
       }
+      if (b.alpha > 0) nevoa(b, false);   // a névoa preta atrás dele
       if (b.alpha > 0) {
         const S = b.cfg.sprite && sprite(b.cfg.sprite);
         ctx.save(); ctx.globalAlpha = b.alpha;
@@ -2344,6 +2367,7 @@ CHEFES.fobetor = (() => {
         else { ctx.translate(Math.round(b.x - camX), Math.round(b.y)); ctx.scale(b.face, 1); figura(b); }
         ctx.restore();
       }
+      if (b.alpha > 0) nevoa(b, true);   // e a que passa na frente, na parte de baixo do manto
       for (const d of b.dardos) {   // dardo: agulha com pena verde
         ctx.save(); ctx.translate(d.x - camX, d.y); ctx.rotate(d.a);
         ctx.fillStyle = '#d6d8e6'; ctx.fillRect(-2, -1, 14, 2);
@@ -2588,7 +2612,7 @@ function damageEnemy(e, dmg, kind) {
 // Mímico: dorme como um baú; acorda (treme) quando o herói chega perto e pula atrás dele
 // mão de sombra (sonho do Fobétor, 2026-11-28): fica embaixo do chão (só a mancha escura aparece); quando o herói
 // chega perto ela surge, agarra para a frente, fica um pouco balançando (dá para bater) e afunda de novo
-const MAO_H = 96;
+const MAO_H = 96;   // escondida ela não tem luz nem mancha (2026-11-28)
 function atualizarMao(e, dt) {
   e.t += dt;
   const pcx = player.x + player.w / 2, d = pcx - (e.base + e.w / 2), sm = k => k * k * (3 - 2 * k);
@@ -2611,12 +2635,9 @@ function atualizarMao(e, dt) {
   }
 }
 function drawMao(e, x) {
-  const bx = e.base + e.w / 2 - camX, S = sprite('inimigos/mao_sombra');
+  const S = sprite('inimigos/mao_sombra');
   if (S && e.estado !== 'escondida' && e.estado !== 'surgir') return drawMaoCorpo(e, x, S);   // a arte já traz a própria mancha
-  // a mancha de sombra no chão (aviso de onde ela sai)
-  ctx.fillStyle = 'rgba(8,4,16,.7)'; ctx.beginPath(); ctx.ellipse(bx, GROUND + 2, 40, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(120,80,200,.25)'; ctx.beginPath(); ctx.ellipse(bx, GROUND + 2, 28 + Math.sin(time * 3 + e.base) * 4, 5, 0, 0, Math.PI * 2); ctx.fill();
-  if (Math.random() < .06) particles.push({ x: e.base + e.w / 2 + rnd(-24, 24), y: GROUND - 2, vx: rnd(-6, 6), vy: rnd(-40, -20), life: .9, max: .9, c: '#4a3480', s: rnd(2, 4), g: 0 });
+  // (2026-11-28, Erick) sem a mancha de aviso no chão: escondida, ela não aparece (mais difícil)
   if (e.estado === 'escondida') return;
   drawMaoCorpo(e, x, S);
 }
@@ -3374,13 +3395,40 @@ function drawRetrato() {
 // posição da lua na tela: a do céu desenhado (FASE.luaNoCeu, em fração da imagem) ou a padrão
 let luaTela = [760, 120];
 
+// boca da caverna (2026-11-28): a imagem fundos/caverna/entrada (Gemini) presa no chão, com a beira da direita na
+// entrada; sem ela, uma parede de pedra escura desenhada aqui (o teto avança para dentro da caverna)
+function drawBocaCaverna(sx) {
+  const im = layer(FASE.fundo, 'entrada');
+  if (im) { const h = im.naturalHeight, w = im.naturalWidth; ctx.drawImage(im, Math.round(sx - w * (FASE.entradaAncora ?? .5)), GROUND + 40 - h); return; }
+  ctx.fillStyle = '#140c12';
+  ctx.beginPath(); ctx.moveTo(sx - 60, GROUND + 10);
+  for (let y = GROUND; y > 120; y -= 20) ctx.lineTo(sx - 40 + Math.sin(y * .07) * 14 + (y < 200 ? (200 - y) * .4 : 0), y);
+  ctx.lineTo(sx + 340, 60); ctx.lineTo(sx + 340, 0); ctx.lineTo(sx - 120, 0); ctx.lineTo(sx - 120, 80);
+  ctx.quadraticCurveTo(sx - 70, 40, sx - 30, 110); ctx.lineTo(sx + 40, GROUND + 10); ctx.closePath(); ctx.fill();
+  const g = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0);
+  g.addColorStop(0, 'rgba(120,80,60,.0)'); g.addColorStop(.5, 'rgba(150,100,70,.18)'); g.addColorStop(1, 'rgba(20,12,18,0)');
+  ctx.fillStyle = g; ctx.fillRect(sx - 60, 100, 120, GROUND - 100);
+}
 function drawBackground() {
   const C = FASE.cores, F = FASE.fundo;
   if (FASE.fundoEscuro) {   // (2026-11-28, Erick) caverna: pelos buracos da parede, a escuridão da caverna funda
-    const [c0, c1] = FASE.fundoEscuro, g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const fx = faixas(); if (fx) ctx.drawImage(fx.meio, -Math.round(camX * fx.parM), 0);
-    else { const perto = layer(F, 'perto'); if (perto) tiled(tom(perto, ...FASE.pertoTom), .55, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430); }
+    // antes da boca da caverna (FASE.entrada): o céu e a floresta do fim do dia; depois, a caverna
+    const sx = FASE.entrada !== undefined ? Math.round(FASE.entrada - camX) : -1, fx = faixas();
+    const ceu = layer(F, 'ceu'), longe = layer(F, 'longe'), perto = layer(F, 'perto');
+    if (sx > 0) {
+      if (ceu) { const k = Math.max(W / ceu.naturalWidth, H / ceu.naturalHeight), w = ceu.naturalWidth * k; ctx.drawImage(ceu, -Math.min(w - W, camX * .05), 0, w, ceu.naturalHeight * k); }
+      if (fx) ctx.drawImage(fx.longe, -Math.round(camX * fx.parL), 0);
+      else if (longe) tiled(longe, .22, GROUND - 20, 330);
+    }
+    if (sx < W) {
+      ctx.save(); if (sx > 0) { ctx.beginPath(); ctx.rect(sx, 0, W - sx, H); ctx.clip(); }
+      const [c0, c1] = FASE.fundoEscuro, g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (fx) ctx.drawImage(fx.meio, -Math.round(camX * fx.parM), 0);
+      else if (perto) tiled(tom(perto, ...FASE.pertoTom), .55, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);
+      ctx.restore();
+      if (sx > -400) drawBocaCaverna(sx);
+    }
     return;
   }
   const ceu = layer(F, 'ceu'), longe = layer(F, 'longe'), perto = layer(F, 'perto');
@@ -4851,7 +4899,7 @@ function luzes() {
   if (!FASE.fundoEscuro) L.push([luaTela[0], luaTela[1], 150, null, 0]);   // a lua (na caverna funda não há)
   for (const o of shots) L.push([o.x - camX, o.y, 90, PODER.corLuz || '150,210,255', .5]);
   for (const b of fireballs) L.push([b.x - camX, b.y, 130, '255,140,40', .55]);
-  for (const e of enemies) if (!e.dead && e.T.luz) { const anda = e.T.mov === 'patrulha' && e.y + e.h >= GROUND - 2; L.push([e.x + e.w / 2 - camX, e.y + e.h / 2 + (anda ? deslocDesenho(e.x + e.w / 2, true, null, 1).dy : 0), e.T.luz + f, e.T.corLuz || '255,150,60', .4]); }
+  for (const e of enemies) if (!e.dead && e.T.luz && e.estado !== 'escondida') { const anda = e.T.mov === 'patrulha' && e.y + e.h >= GROUND - 2; L.push([e.x + e.w / 2 - camX, e.y + e.h / 2 + (anda ? deslocDesenho(e.x + e.w / 2, true, null, 1).dy : 0), e.T.luz + f, e.T.corLuz || '255,150,60', .4]); }
   if (CALDEIRAO) for (const hz of HAZARDS) L.push([hz.x + hz.w / 2 - camX, GROUND - 60, 110 + f, '120,255,90', .45]);
   else if (FASE.perigoTipo !== 'cardo') for (const hz of HAZARDS) for (let x = hz.x + 25; x < hz.x + hz.w; x += 50) L.push([x - camX, GROUND - 10, 95 + f, '255,120,30', .4]);
   const comAltar = !!layer('objetos/altar', 'aceso');
@@ -4883,7 +4931,11 @@ function drawLuz() {
   const c = luzCtx;
   c.globalCompositeOperation = 'source-over';
   c.clearRect(0, 0, luzCv.width, luzCv.height);
-  c.fillStyle = `rgba(6,3,14,${ESCURO})`; c.fillRect(0, 0, luzCv.width, luzCv.height);
+  if (FASE.entrada !== undefined && FASE.escuridaoFora !== undefined && !params.has('semluz')) {   // caverna: fora mais claro
+    const sx = (FASE.entrada - camX) * k, g = c.createLinearGradient(sx - 160 * k, 0, sx + 220 * k, 0);
+    g.addColorStop(0, `rgba(6,3,14,${FASE.escuridaoFora})`); g.addColorStop(1, `rgba(6,3,14,${ESCURO})`); c.fillStyle = g;
+  } else c.fillStyle = `rgba(6,3,14,${ESCURO})`;
+  c.fillRect(0, 0, luzCv.width, luzCv.height);
   c.globalCompositeOperation = 'destination-out';
   for (const [x, y, r] of L) {
     const g = c.createRadialGradient(x * k, y * k, 0, x * k, y * k, r * k);

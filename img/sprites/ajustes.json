@@ -510,5 +510,15 @@
    6,
    7
   ]
+ },
+ "fundos/caverna/entrada": {
+  "semPixel": true,
+  "altura": 560,
+  "semMagenta": 12,
+  "bordaCor": 2
+ },
+ "fundos/sonho/nevoa": {
+  "semPixel": true,
+  "altura": 256
  }
 }

@@ -561,6 +561,16 @@ Pessoal (família).
       aparece o fundo do sonho, como uma ponte quebrada sobre o abismo.
     - **Fundo da caverna:** pelos buracos da parede aparece a escuridão da caverna funda (`fundoEscuro`), sem céu nem
       floresta, e a parede fica mais escura que o chão (`pertoTom`), para o chão ficar na frente.
+  - **Ajustes do Erick, 2ª rodada (2026-11-28):**
+    - **Mão de sombra sem aviso:** escondida, ela não mostra mancha nem luz no chão (sai de surpresa, mais difícil).
+    - **Névoa preta no Fobétor:** rolos de fumaça girando em volta dele, uns atrás e outros na frente da barra do
+      manto (mexem mais rápido no Pesadelo), e o rastro de fumaça ficou preto. Com a imagem `fundos/sonho/nevoa`
+      (Gemini, fumaça preta no fundo branco; prompt na seção 4.17 de `04-prompts-sprites.md`), cada rolo é a imagem
+      girando em "multiplicar" (o branco some); sem ela, manchas escuras desenhadas pelo jogo.
+    - **O herói entra na caverna:** a fase ficou com 5 telas (`fim` 4800): 2 na floresta no fim do dia (céu e
+      floresta, escuridão 0,3) até a boca da caverna (`entrada: 1900`) e 3 dentro (escuridão 0,62), com 3 fendas,
+      4 vaga-lumes e 3 altares (o último é a fogueira, em 4400). A boca usa a imagem `fundos/caverna/entrada`
+      (Gemini, seção 4.17; `entradaAncora` acerta a posição); sem ela, uma parede de pedra provisória do jogo.
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

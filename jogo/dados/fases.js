@@ -264,7 +264,8 @@ window.FASES = {
     id: 'caverna',
     nome: 'A caverna à noite',
     subtitulo: 'Um abrigo para a noite',
-    escuridao: 0.6,
+    escuridao: 0.62, escuridaoFora: 0.3,   // fora (fim do dia) mais claro que dentro da caverna
+    entrada: 1900,   // (2026-11-28, Erick) a boca da caverna: antes dela, a floresta no fim do dia
     semFrente: true, pertoAltura: 520, pertoDesce: 30,   // as paredes da caverna cobrem a tela inteira
     // (2026-11-28, Erick: "o fundo ficou esquisito") pelos buracos da parede, a escuridão da caverna funda (sem céu
     // nem floresta) e a parede mais escura que o chão, para o chão ficar na frente
@@ -277,23 +278,27 @@ window.FASES = {
     cores: { ceu: ['#1a1030', '#2e1a46', '#4a2c5e', '#1a0f18'], lua: 'rgba(220,210,255,.4)', morros: '#1a1020',
       arvoreLonge: '#140c18', arvorePerto: '#0e080c', chao: '#2a1a12', chaoTopo: '#6a4a30' },
     fundo: 'fundos/caverna',
-    fim: 2880,
+    // (2026-11-28, Erick) 5 telas: 2 na floresta até a boca da caverna (1900) e 3 dentro, até a fogueira
+    fim: 4800,
     solidos: [
-      { x: -300, y: 460, w: 1200, h: 140 },
-      { x: 1010, y: 460, w: 690, h: 140 },
-      { x: 1820, y: 460, w: 1200, h: 140 },
+      { x: -300, y: 460, w: 1550, h: 140 },
+      { x: 1360, y: 460, w: 1490, h: 140 },
+      { x: 2960, y: 460, w: 640, h: 140 },
+      { x: 3720, y: 460, w: 1300, h: 140 },
     ],
     plataformas: [],
     baus: [],
     perigos: [],
-    controles: [80, 2500],
-    fogueira: 2500,   // o 2º altar é a fogueira (acende quando o herói chega)
+    controles: [80, 2300, 4400],
+    fogueira: 4400,   // o último altar é a fogueira (acende quando o herói chega)
     dormir: 'sonho',  // ↓ na fogueira: vai para esta fase
     inimigos: [
-      { tipo: 'vagalume', x: 1300, y: 300, vida: 10, t: 0 },
-      { tipo: 'vagalume', x: 2050, y: 280, vida: 12, t: 2 },
+      { tipo: 'vagalume', x: 900, y: 300, vida: 10, t: 0 },
+      { tipo: 'vagalume', x: 2650, y: 290, vida: 12, t: 2 },
+      { tipo: 'vagalume', x: 3300, y: 280, vida: 12, t: 4 },
+      { tipo: 'vagalume', x: 4000, y: 300, vida: 14, t: 1 },
     ],
-    arena: { x0: 2880, x1: 2880 },
+    arena: { x0: 4800, x1: 4800 },
     gatilhoChefe: 1e9,
     chefe: null,
   },
