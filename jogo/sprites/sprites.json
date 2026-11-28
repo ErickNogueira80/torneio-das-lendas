@@ -2976,7 +2976,9 @@
    "ceu": "fundos/boitata/ceu.png",
    "chao": "fundos/boitata/chao.png",
    "longe": "fundos/boitata/longe.png",
-   "perto": "fundos/boitata/perto.png"
+   "perto": "fundos/boitata/perto.png",
+   "prado": "fundos/boitata/prado.png",
+   "prado_vala": "fundos/boitata/prado_vala.png"
   },
   "meta": {
    "arvore_galho": {
@@ -2986,7 +2988,7 @@
     "centro": 0.498
    }
   },
-  "ver": "7025f296"
+  "ver": "02f53490"
  },
  "fundos/vaca": {
   "tipo": "fundo",

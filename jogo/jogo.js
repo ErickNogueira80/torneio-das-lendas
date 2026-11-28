@@ -95,6 +95,9 @@ const naSala = p => !!SALA && p.x + p.w > SALA.x0 && p.x < SALA.x1 && p.y > GROU
 const MOLA_V = 1700;   // pulo do cogumelo-mola: sobe do piso da sala até bem acima do chão
 const CHEFE_CFG = FASE.chefe;
 const PASTO = FASE.tema === 'pasto';   // fase do pasto (Vaca): cenário, piso, árvores e perigos próprios
+// (2026-11-28, Erick) chão pintado (imagens prado e prado_vala) também fora do pasto: fase com chaoPintado
+const PRADO = PASTO || !!FASE.chaoPintado;
+const PRADO_PES = FASE.pradoPes ?? 80;   // px da imagem do prado (240 de altura) acima da linha dos pés
 
 // ---------- utilidades ----------
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -3432,7 +3435,7 @@ let groundPattern = null;
 // O chão da fase inteira vira uma imagem pronta: topo ondulado em degraus de pixel, beiradas
 // quebradas nos buracos, crosta clara, tufos, pedras e galhos. A física continua reta (GROUND);
 // o desenho sobe e desce uns pixels em volta dela. Por quadro, o jogo só copia o pedaço visível.
-const PISO_TOPO = GROUND - (PASTO ? 96 : 26);   // pasto: o prado começa 80 px acima dos pés
+const PISO_TOPO = GROUND - (PRADO ? Math.max(96, PRADO_PES + 16) : 26);   // pasto: o prado começa 80 px acima dos pés
 let pisoPronto = null;
 // ---------- estilos de teste do pasto (2026-11-20, referências do Erick) ----------
 // Teclas 1 a 6 (ou ?estilo=) trocam o jeito de juntar fundo e chão, para comparar andando:
@@ -3546,14 +3549,15 @@ function chaoLargo(bc) {   // bloco_chao com a faixa de capim mais funda: linhas
 // além da beira da física. A ponta de dentro some aos poucos no prado (sem emenda reta).
 const VALA_RECUO = 40, VALA = { topo: 5, terra: 75, ponta: 135 };   // em px da imagem (300 de altura)
 const valaCache = new Map();
-const PV = { centro: 806.5, abre: 58, meio: 110, fade: 220, subida: 26 };   // Erick: buraco mais largo e subir na borda   // prado_vala: centro da vala e abertura na linha dos pés (px da imagem), degradê das pontas
+const PV = { centro: 806.5, abre: 58, meio: 110, fade: 220, subida: 26, ...(FASE.pv || {}) };   // Erick: buraco mais largo e subir na borda   // prado_vala: centro da vala e abertura na linha dos pés (px da imagem), degradê das pontas
 // Rampa da vala (2026-11-21, Erick): chegando na beirada, o herói sobe no morrinho de capim dela e fica
 // no alto até a outra beirada (só no desenho; a física continua reta). Vale no ar também: o pulo sai do alto.
 const VALA_SUBIDA = 58, VALA_RAMPA = 150, VALA_ALTO = 30;
 let valasPasto = null;
 function subidaVala(x) {
-  const comPV = PASTO && ESTILO === 'prado' && layer(FASE.fundo, 'prado_vala');
+  const comPV = PRADO && ESTILO === 'prado' && layer(FASE.fundo, 'prado_vala');
   if (!comPV && (!PASTO || ESTILO !== 'prado' || !layer(FASE.fundo, 'vala_beirada'))) return 0;
+  if (comPV && !PV.subida) return 0;
   const SUB = comPV ? PV.subida : VALA_SUBIDA;   // prado_vala: sobe na beirada de capim da imagem
   if (!valasPasto) {
     const ch = SOLIDS.filter(o => o.y >= GROUND - 1).sort((a, b) => a.x - b.x); valasPasto = [];
@@ -3723,15 +3727,15 @@ function posEstilo() {   // efeito sobre a cena inteira (depois do mundo, antes 
 function piso() {
   if (pisoPronto) return pisoPronto;
   if (typeof document === 'undefined') return null;
-  if (PASTO && !(SPR[FASE.fundo] && SPR[FASE.fundo].imgs) && !SPRITES_PRONTOS) return null;   // espera a lista de imagens (senão monta o chão sem a arte)
-  const pradoImg = PASTO && SPR[FASE.fundo] && SPR[FASE.fundo].imgs && SPR[FASE.fundo].imgs.prado;
+  if (PRADO && !(SPR[FASE.fundo] && SPR[FASE.fundo].imgs) && !SPRITES_PRONTOS) return null;   // espera a lista de imagens (senão monta o chão sem a arte)
+  const pradoImg = PRADO && SPR[FASE.fundo] && SPR[FASE.fundo].imgs && SPR[FASE.fundo].imgs.prado;
   if (pradoImg && !pradoImg.complete) return null;   // espera o prado carregar
-  if (PASTO && SPR[FASE.fundo] && SPR[FASE.fundo].imgs && ['bloco_chao', 'bloco_beirada', 'vala_beirada', 'prado_vala'].some(k => SPR[FASE.fundo].imgs[k] && !SPR[FASE.fundo].imgs[k].complete)) return null;   // barranco pintado
-  const prado = PASTO && layer(FASE.fundo, 'prado');   // prado no estilo do fundo (2026-11-20): substitui o capim
+  if (PRADO && SPR[FASE.fundo] && SPR[FASE.fundo].imgs && ['bloco_chao', 'bloco_beirada', 'vala_beirada', 'prado_vala'].some(k => SPR[FASE.fundo].imgs[k] && !SPR[FASE.fundo].imgs[k].complete)) return null;   // barranco pintado
+  const prado = PRADO && layer(FASE.fundo, 'prado');   // prado no estilo do fundo (2026-11-20): substitui o capim
   const capimArte = PASTO && (prado || layer(FASE.fundo, 'capim'));   // campo pintado (Gemini) ou o desenhado pelo jogo
   const capimImg = PASTO && SPR[FASE.fundo] && SPR[FASE.fundo].imgs && SPR[FASE.fundo].imgs.capim;
   if (capimImg && !capimArte && !capimImg.complete) return null;   // espera a imagem do campo carregar
-  const chao = PASTO ? capimArte || texturaCampo() : layer(FASE.fundo, 'chao') || chaoGerado();
+  const chao = PASTO ? capimArte || texturaCampo() : prado || layer(FASE.fundo, 'chao') || chaoGerado();
   if (!chao) return null;
   // cores da crosta: terra queimada (Boitatá) ou capim (pasto)
   const PC = PASTO ? { c1: '#8cc152', c2: '#a5d364', esc: '#4e8a30', deg: '#3f7027', sombra: 'rgba(20,12,6,.5)', pedra: '#3e2a1a', brasa: null, tufo: ['#3f7a2a', '#5e9e3a', '#7cbf4a'] }
@@ -3824,9 +3828,9 @@ function piso() {
       ys.forEach((y, i) => topos.set(s.x + i * 4, PISO_TOPO + base + y));
       continue;
     }
-    if (PASTO) {   // campo: começa 40 px acima da linha dos pés e desce até a faixa preta; sem borda nem crosta
+    if (PASTO || prado) {   // campo: começa 40 px acima da linha dos pés e desce até a faixa preta; sem borda nem crosta
       // beiradas do buraco arredondadas e quebradas (iguais dos dois lados), não um corte reto
-      const tp = (prado ? GROUND - 80 : capimArte ? GROUND - 50 : GROUND - 40) - PISO_TOPO, R0 = 40;
+      const tp = (prado ? GROUND - PRADO_PES : capimArte ? GROUND - 50 : GROUND - 40) - PISO_TOPO, R0 = 40;
       const vb = prado && !layer(FASE.fundo, 'prado_vala') && layer(FASE.fundo, 'vala_beirada');   // (2026-11-21, Erick: vala de terra) beirada pintada; com o prado_vala, não
       const chaosV = SOLIDS.filter(o => o.y >= GROUND - 1);
       const vE = vb && chaosV.some(o => o !== s && o.x < s.x && s.x - (o.x + o.w) < 400), vD = vb && chaosV.some(o => o !== s && o.x > s.x && o.x - (s.x + s.w) < 400);
@@ -3836,8 +3840,8 @@ function piso() {
       for (let y = tp; y < alt; y += 2) { g.lineTo(s.x + beira(y, 1), y); g.lineTo(s.x + beira(y, 1), y + 2); }
       for (let y = alt - 2; y >= tp; y -= 2) { g.lineTo(s.x + s.w - beira(y, 2), y + 2); g.lineTo(s.x + s.w - beira(y, 2), y); }
       g.lineTo(s.x + s.w - beira(tp, 2), 0); g.closePath(); g.clip();
-      g.fillStyle = '#13282b'; g.fillRect(s.x, GROUND - PISO_TOPO, s.w, alt);   // fundo do campo, embaixo da imagem
-      g.translate(0, (prado ? GROUND - 80 : capimArte ? GROUND - 50 : GROUND - 40) - PISO_TOPO); const zc = prado ? 240 / chao.naturalHeight : z;   // prado: cobre 240 px na tela (pixel art 120 linhas no dobro; liso 240)
+      g.fillStyle = FASE.pradoFundo || '#13282b'; g.fillRect(s.x, GROUND - PISO_TOPO, s.w, alt);   // fundo do campo, embaixo da imagem
+      g.translate(0, (prado ? GROUND - PRADO_PES : capimArte ? GROUND - 50 : GROUND - 40) - PISO_TOPO); const zc = prado ? 240 / chao.naturalHeight : z;   // prado: cobre 240 px na tela (pixel art 120 linhas no dobro; liso 240)
       g.scale(zc, zc);   // pintado: corpo do capim 16 px acima dos pés
       g.fillStyle = pat; g.fillRect(s.x / zc - 4, 0, s.w / zc + 8, chao.height); g.restore();
       if (ESTILO === 'calcada') {   // caminho de lajes de pedra onde se pisa; o prado fica atrás e embaixo
@@ -3881,9 +3885,9 @@ function piso() {
       else { const n = 2 + (r() * 5 | 0), h = 4 + r() * 9; for (let i = 0; i < n; i++) g.fillRect(Math.round(x + i * 3), Math.round(yy - h + ((i * 7) % 5)), 2, Math.round(h - ((i * 7) % 5))); }
     }
   }
-  const pv = PASTO && prado && layer(FASE.fundo, 'prado_vala');
+  const pv = PRADO && prado && layer(FASE.fundo, 'prado_vala');
   if (pv) {   // (2026-11-21) o prado com a vala pintada (Gemini), centrado em cada buraco; as pontas somem no prado normal
-    const ch = SOLIDS.filter(o => o.y >= GROUND - 1).sort((a, b) => a.x - b.x), tpV = GROUND - 80 - PISO_TOPO, zv = 240 / pv.naturalHeight;
+    const ch = SOLIDS.filter(o => o.y >= GROUND - 1).sort((a, b) => a.x - b.x), tpV = GROUND - PRADO_PES - PISO_TOPO, zv = 240 / pv.naturalHeight;
     const valas = [];
     for (let i = 0; i + 1 < ch.length; i++) { const a = ch[i].x + ch[i].w, b = ch[i + 1].x; if (b - a >= 8 && b - a <= 400) valas.push([a, b]); }
     valas.forEach(([a, b], i) => {
@@ -3912,7 +3916,7 @@ function piso() {
       g.drawImage(t, x0, tpV);
     });
   }
-  if (PASTO) {   // buracos: valas escuras entre os trechos de gramado
+  if (PASTO || prado) {   // buracos: valas escuras entre os trechos de gramado
     const chaos = SOLIDS.filter(s => s.y >= GROUND - 1).sort((a, b) => a.x - b.x);
     g.save(); g.globalCompositeOperation = 'destination-over';
     for (let i = 0; i + 1 < chaos.length; i++) {
@@ -3925,6 +3929,8 @@ function piso() {
         gr.addColorStop(0, '#3a2630'); gr.addColorStop(f(4), '#2c1d25'); gr.addColorStop(f(30), '#150d12'); gr.addColorStop(f(70), '#070406'); gr.addColorStop(1, '#030203');
       } else if (prado && layer(FASE.fundo, 'vala_beirada')) {   // vala de terra: o fundo escuro começa embaixo do capim
         gr.addColorStop(0, 'rgba(40,26,18,0)'); gr.addColorStop(.25, '#2a1b12'); gr.addColorStop(.6, '#120b07'); gr.addColorStop(1, '#050302');
+      } else if (!PASTO) {   // floresta: terra queimada que vai ao preto
+        gr.addColorStop(0, 'rgba(20,12,14,0)'); gr.addColorStop(.3, 'rgba(20,12,14,.95)'); gr.addColorStop(.5, '#0a0608'); gr.addColorStop(1, '#030203');
       } else { gr.addColorStop(0, 'rgba(14,22,12,0)'); gr.addColorStop(.3, 'rgba(14,22,12,.95)'); gr.addColorStop(.42, '#0b130a'); gr.addColorStop(.5, '#070b06'); gr.addColorStop(1, '#030503'); }
       g.fillStyle = gr; if (MB) {   // boca arredondada (Erick, 2026-11-21: "ficou quadrado"): cantos de cima em curva
         const c = Math.min(26, (x1 - x0) / 3);
@@ -4123,7 +4129,7 @@ function deslocDesenho(cx, noChao, plat, plano) {
   return { dy: fr + rel - subidaVala(cx) * plano, esc: 1 + .08 * k };
 }
 function relevo(x) {
-  if (PASTO) return 0;   // pasto: piso plano, o herói anda reto (Erick, 2026-11-20)
+  if (PRADO) return 0;   // pasto e chão pintado: piso plano, o herói anda reto (Erick, 2026-11-20)
   const P = pisoPronto; if (!P) return 0;
   const y = P.topos.get(Math.floor(x / 4) * 4);
   return y === undefined ? 0 : clamp(y - GROUND, -14, 10);

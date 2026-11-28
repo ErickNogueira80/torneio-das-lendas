@@ -507,6 +507,14 @@ Pessoal (família).
   José 4–6 (soco), lança 1–3; `poder` só na Angi (quadro 5): nos outros o "Fireball" do PixelLab tem
   bola de fogo pintada, então o jogo usa a pose do ataque. O encapuzado antigo (humano e humano_lanca)
   guardado em `img/avatares/encapuzado_pixel/`. **Jane, Angi e José liberados na escolha de herói.**
+- **Chão do Boitatá pintado, como o do pasto (2026-11-28, Erick):** imagens do Gemini em
+  `img/sprites/fundos/boitata/prado.jpg` e `prado_vala.jpg` (originais em Downloads `Gemini_Generated_Image_
+  i2phr9…` e `ko7uyyko…`), mesmos ajustes do prado da Vaca (`semPixel`, `altura` 240, `corteTopo` 0,08). No
+  código, o chão pintado deixou de depender de `tema: 'pasto'`: a fase liga com `chaoPintado: true` (`PRADO`
+  no motor) e tem `pradoPes` (px da imagem acima dos pés: 64 no Boitatá, 80 no pasto; com 48 o herói pisava
+  na parte de trás do chão e o buraco ficava abaixo dos pés), `pradoFundo` (cor embaixo da imagem) e `pv`
+  (o buraco na `prado_vala`: centro 530, abertura 120, sem subida). Com o chão pintado o piso fica plano
+  (`relevo` = 0). Árvores, raízes, chão em chamas, sala secreta e arena continuam iguais.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

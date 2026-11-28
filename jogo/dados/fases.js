@@ -38,6 +38,10 @@ window.FASES = {
   boitata: {
     // escuridão do estilo Lanterna: 0 = sem escuro, 1 = breu (só se vê onde há luz)
     escuridao: 0.78,
+    // (2026-11-28, Erick) chão pintado como o do pasto: imagens prado e prado_vala em fundos/boitata
+    // (Gemini, prompts na seção 4.15). pradoPes: px da imagem acima dos pés; pv: o buraco na prado_vala.
+    chaoPintado: true, pradoPes: 64, pradoFundo: '#140c10',
+    pv: { centro: 530, abre: 120, meio: 110, fade: 220, subida: 0 },
     // texto do pergaminho da placa antes do chefe: quem é, sem dica de como derrotar
     placa: {
       titulo: 'Boitatá',
