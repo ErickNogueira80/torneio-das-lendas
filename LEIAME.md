@@ -499,6 +499,14 @@ Pessoal (família).
   queimada, 4:1) e `prado_vala` (o mesmo com o buraco, anexando o prado) na seção 4.15. Falta: gerar as
   imagens e adaptar o código (hoje `prado`/`prado_vala` só valem com `tema: 'pasto'`; a floresta tem relevo,
   raízes das árvores-plataforma e chão em chamas, que precisam conviver com o chão pintado).
+- **Bonecos do PixelLab dos 4 heróis (2026-11-28):** zips do Erick (Sam, Jane, Angi, cada um com e sem lança)
+  e a pasta `josecarlos_pixel_art` (GIFs sem lança + zip com lança). Instalados em `img/sprites/herois/`
+  `humano`, `jane`, `angi`, `jose` e as versões `_lanca`, como pastas de quadros soltos por animação (a
+  ferramenta passou a aceitar pasta com o nome da animação além de GIF). Quadros: pular = Running Jump 2–4,
+  cair = 5–6, dano = 2–4, ataque Sam 3–6 (faca), Jane 3–5 (adaga de gelo), Angi 3–6 (espada de brasa),
+  José 4–6 (soco), lança 1–3; `poder` só na Angi (quadro 5): nos outros o "Fireball" do PixelLab tem
+  bola de fogo pintada, então o jogo usa a pose do ataque. O encapuzado antigo (humano e humano_lanca)
+  guardado em `img/avatares/encapuzado_pixel/`. **Jane, Angi e José liberados na escolha de herói.**
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

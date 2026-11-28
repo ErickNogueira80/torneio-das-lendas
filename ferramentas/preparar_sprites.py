@@ -324,7 +324,8 @@ def preparar_pixel(grupo: str, pasta: Path, ajustes: dict, gifs: list[Path]) -> 
 
 def preparar_personagem(grupo: str, pasta: Path, ajustes: dict) -> dict | None:
     chave = f"{grupo}/{pasta.name}"
-    gifs = [a for a in sorted(pasta.iterdir()) if a.suffix.lower() == ".gif" and a.stem.lower() in ANIMS]
+    # GIF ou pasta com os quadros soltos do zip do PixelLab (frame_000.png...), com o nome da animação
+    gifs = [a for a in sorted(pasta.iterdir()) if (a.suffix.lower() == ".gif" or a.is_dir()) and a.stem.lower() in ANIMS]
     cfg = PERSONAGEM[grupo]
     altura_jogo = ALTURA_ESPECIFICA.get(chave, cfg["altura"])
     atlas_h = cfg["atlas"]
