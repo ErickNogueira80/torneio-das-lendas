@@ -2177,8 +2177,8 @@ CHEFES.fobetor = (() => {
     ctx.save();
     for (const R of ROLOS) {
       if (R.f !== frente) continue;
-      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 46, y = cy + Math.sin(a) * 70 + (frente ? 50 : 0);
-      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .8 : 1), al = b.alpha * (frente ? .55 : .8);
+      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 58, y = cy - 10 + Math.sin(a) * 80 + (frente ? 40 : 0);
+      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .7 : .9), al = b.alpha * (frente ? .45 : .7);
       if (im) {
         ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = al;
         ctx.save(); ctx.translate(x, y); ctx.rotate(a * .6); ctx.drawImage(im, -r * 1.3, -r * 1.3, r * 2.6, r * 2.6); ctx.restore();
@@ -2492,6 +2492,14 @@ function updatePlayer(dt) {
   p.vy += GRAV * dt * (!jumpHeld && p.vy < 0 && !p.molaT ? 1.4 : 1);
   p.vy = Math.min(p.vy, 1000);
 
+  // (2026-11-28, Erick) sala no caldeirão: o pulo da mola leva para fora pela boca do caldeirão
+  if (SALA && SALA.caldeirao !== undefined && naSala(p) && p.vy < 0 && p.y + p.vy * dt < SALA.topo + 6) {
+    const cx = SALA.caldeirao + 41;
+    // sai pulando para o lado (com o empurrão, o controle volta depois de meio segundo) e não cai de volta nele
+    Object.assign(p, { x: cx - p.w / 2, y: GROUND - 70 - p.h, vy: -980, vx: 340, face: 1, inv: 1.3, molaT: 0, saiuCald: time + 1.5 });
+    burst(cx, GROUND - 70, 30, ['#9dff6a', '#d6ffb0', '#4a8a2a'], 260, .8, 500, 4); shake = .2;
+    return;
+  }
   p.x += p.vx * dt;
   for (const s of SOLIDS_COL) if (overlap(p, s)) { if (p.vx > 0) p.x = s.x - p.w; else if (p.vx < 0) p.x = s.x + s.w; p.vx = 0; }
   const minX = bossActive ? ARENA.x0 : 0, maxX = bossActive ? ARENA.x1 - p.w : LEVEL_END - p.w;
@@ -2521,6 +2529,15 @@ function updatePlayer(dt) {
     // na rampa o herói acompanha os degraus (subindo ou descendo) enquanto o centro estiver em cima dela
     const segue = pl.y2 !== undefined && platAntes && (pl === platAntes || (platAntes.ox === pl.ox && platAntes.tipo === pl.tipo)) && p.x + p.w / 2 >= pl.x - 4 && p.x + p.w / 2 <= pl.x + pl.w + 4 && p.y + p.h >= py - 24;
     if (segue || (prevBottom <= py + 2 && p.y + p.h >= py)) { p.y = py - p.h; p.vy = 0; p.onGround = true; p.onPlat = pl; }
+  }
+  // sala no caldeirão: quem cai de cima dentro do caldeirão certo afunda e desce para a sala (os outros envenenam)
+  if (SALA && SALA.caldeirao !== undefined && p.vy > 0 && !(time < (p.saiuCald || 0))) {
+    const cx = SALA.caldeirao + 41, boca = GROUND - 66;
+    if (Math.abs(p.x + p.w / 2 - cx) < 28 && prevBottom <= boca + 4 && p.y + p.h >= boca) {
+      burst(cx, boca, 34, ['#9dff6a', '#d6ffb0', '#4a8a2a'], 240, .8, 500, 4); floatText(cx - 30, boca - 40, 'Splash!', '#b6ff6a');
+      Object.assign(p, { x: cx - p.w / 2, y: SALA.topo + 12, vy: 120, vx: 0, onGround: false, onPlat: false });
+      return;
+    }
   }
   // plano do desenho: 1 = caminho da frente (chão), 0 = galhos; no ar mantém o que era
   const alvoPlano = p.onPlat ? 0 : p.onGround ? 1 : p.plano ?? 1;
@@ -3422,9 +3439,10 @@ function drawBackground() {
     }
     if (sx < W) {
       ctx.save(); if (sx > 0) { ctx.beginPath(); ctx.rect(sx, 0, W - sx, H); ctx.clip(); }
-      const [c0, c1] = FASE.fundoEscuro, g = ctx.createLinearGradient(0, 0, 0, H);
+      const [c0, c1] = FASE.fundoEscuro, g = ctx.createLinearGradient(0, 0, 0, H), dentro = layer(F, 'interior');
       g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      if (fx) ctx.drawImage(fx.meio, -Math.round(camX * fx.parM), 0);
+      if (dentro) tiled(dentro, .4, H, H);   // (2026-11-28, Erick) caverna funda pintada, no estilo da sala dos cogumelos
+      else if (fx) ctx.drawImage(fx.meio, -Math.round(camX * fx.parM), 0);
       else if (perto) tiled(tom(perto, ...FASE.pertoTom), .55, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);
       ctx.restore();
       if (sx > -400) drawBocaCaverna(sx);
@@ -4779,7 +4797,7 @@ function drawSala() {
   // quanto mais longe), como uma caverna sem fundo forrada de cogumelos. Desenhado uma vez numa imagem.
   // Se existir a arte pintada (objetos/fundo_sala), ela entra no lugar.
   // (2026-11-21, Erick) sala do pasto: caverna de cogumelos verdes e chão de musgo, pintura lisa (Gemini)
-  const verde = PASTO && layer(FASE.fundo, 'sala_fundo'), chaoV = PASTO && layer(FASE.fundo, 'sala_chao');
+  const verde = layer(FASE.fundo, 'sala_fundo'), chaoV = layer(FASE.fundo, 'sala_chao');   // pasto e sonho (2026-11-28)
   const arte = verde ? null : layer('objetos/fundo_sala', 'cogumelos');
   if (verde) {
     const aw = x1 - x0, ah = Math.round(aw * verde.naturalHeight / verde.naturalWidth), y = Math.max(topo, chao + 40 - ah);

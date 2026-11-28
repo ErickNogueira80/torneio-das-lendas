@@ -571,6 +571,18 @@ Pessoal (família).
       floresta, escuridão 0,3) até a boca da caverna (`entrada: 1900`) e 3 dentro (escuridão 0,62), com 3 fendas,
       4 vaga-lumes e 3 altares (o último é a fogueira, em 4400). A boca usa a imagem `fundos/caverna/entrada`
       (Gemini, seção 4.17; `entradaAncora` acerta a posição); sem ela, uma parede de pedra provisória do jogo.
+  - **3ª rodada (2026-11-28):**
+    - **Boca da caverna e névoa do Gemini** instaladas: `fundos/caverna/entrada` (o pilar fica na entrada,
+      `entradaAncora` .37; o teto some aos poucos à direita, ajuste `fadeDireita` 0,3 na ferramenta) e
+      `fundos/sonho/nevoa` (fundo branco, sem recorte; desenhada em "multiplicar").
+    - **Fundo de dentro da caverna:** vai mudar para uma pintura no estilo da sala dos cogumelos (`fundos/caverna/interior`,
+      prompt na seção 4.18 de `04-prompts-sprites.md`). O jogo já usa a imagem quando ela existir; até lá, as paredes
+      com buracos escuros.
+    - **Sala secreta do sonho dentro de um caldeirão** (Erick): cair de cima dentro do caldeirão de 3150 leva para a sala
+      (`sala.caldeirao`); o cogumelo-mola joga o herói de volta para fora pela boca do caldeirão (sai pulando para a
+      direita e não cai de novo nele). Os outros caldeirões continuam envenenando. Na sala: um mímico (80 de vida) e
+      um baú (+80 XP e vida cheia). O item da sala fica para quando a Milena decidir o item da caverna. O fundo
+      pintado da sala (`sala_fundo`) agora vale em qualquer fase que tiver a imagem (prompt opcional na seção 4.18).
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

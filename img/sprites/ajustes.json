@@ -515,10 +515,15 @@
   "semPixel": true,
   "altura": 560,
   "semMagenta": 12,
-  "bordaCor": 2
+  "bordaCor": 2,
+  "fadeDireita": 0.3
  },
  "fundos/sonho/nevoa": {
   "semPixel": true,
   "altura": 256
+ },
+ "fundos/caverna/interior": {
+  "semPixel": true,
+  "altura": 540
  }
 }

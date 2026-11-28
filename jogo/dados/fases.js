@@ -265,7 +265,7 @@ window.FASES = {
     nome: 'A caverna à noite',
     subtitulo: 'Um abrigo para a noite',
     escuridao: 0.62, escuridaoFora: 0.3,   // fora (fim do dia) mais claro que dentro da caverna
-    entrada: 1900,   // (2026-11-28, Erick) a boca da caverna: antes dela, a floresta no fim do dia
+    entrada: 1900, entradaAncora: .37,   // (2026-11-28, Erick) a boca da caverna (o pilar da imagem fica aqui): antes dela, a floresta no fim do dia
     semFrente: true, pertoAltura: 520, pertoDesce: 30,   // as paredes da caverna cobrem a tela inteira
     // (2026-11-28, Erick: "o fundo ficou esquisito") pelos buracos da parede, a escuridão da caverna funda (sem céu
     // nem floresta) e a parede mais escura que o chão, para o chão ficar na frente
@@ -345,9 +345,14 @@ window.FASES = {
       { tipo: 'escada', x: 6230, y: 300 }, { tipo: 'livro', x: 6600, y: 250 },
       { tipo: 'livro', x: 7080, y: 330 }, { tipo: 'escada', x: 7540, y: 300 }, { tipo: 'livro', x: 7900, y: 250 },
     ],
-    baus: [   // no livro mais alto, depois da 2ª escada
+    baus: [   // no livro mais alto, depois da 2ª escada; e o da sala secreta (no fundo do caldeirão)
       { x: 2870, y: 246, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
+      { x: 3540, y: 1020, xp: 80, cura: true, texto: 'O fundo do caldeirão! +80 XP e vida cheia' },
     ],
+    // (2026-11-28, Erick) sala secreta dentro de um caldeirão (não num buraco): cair de cima dentro do caldeirão de
+    // 3150 leva para a sala; o cogumelo-mola joga o herói de volta para fora pela boca. Os outros caldeirões envenenam.
+    // O mímico guarda o baú; o prêmio de item fica para quando a Milena decidir o item da caverna.
+    sala: { x0: 2700, x1: 3660, chao: 1020, mola: 3300, caldeirao: 3150, guardiao: { tipo: 'mimico', x: 2830, vida: 80 } },
     perigoTipo: 'caldeirao',
     perigos: [{ x: 1650, w: 82 }, { x: 3150, w: 82 }, { x: 4600, w: 82 }, { x: 5800, w: 82 }, { x: 6950, w: 82 }, { x: 7960, w: 82 }],
     controles: [80, 4250, 8300],

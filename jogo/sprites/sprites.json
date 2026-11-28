@@ -3729,13 +3729,14 @@
   "pixel": 2,
   "camadas": {
    "ceu": "fundos/caverna/ceu.png",
+   "entrada": "fundos/caverna/entrada.png",
    "fogueira": "fundos/caverna/fogueira.png",
    "longe": "fundos/caverna/longe.png",
    "perto": "fundos/caverna/perto.png",
    "prado": "fundos/caverna/prado.png",
    "prado_vala": "fundos/caverna/prado_vala.png"
   },
-  "ver": "4545de2f"
+  "ver": "5dfb48a6"
  },
  "fundos/sonho": {
   "tipo": "fundo",
@@ -3745,10 +3746,11 @@
    "ceu": "fundos/sonho/ceu.png",
    "escada": "fundos/sonho/escada.png",
    "livro": "fundos/sonho/livro.png",
+   "nevoa": "fundos/sonho/nevoa.png",
    "prado": "fundos/sonho/prado.png",
    "prado_vala": "fundos/sonho/prado_vala.png"
   },
-  "ver": "e14a79c2"
+  "ver": "a31ca7be"
  },
  "fundos/vaca": {
   "tipo": "fundo",

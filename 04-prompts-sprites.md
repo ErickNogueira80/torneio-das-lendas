@@ -2250,6 +2250,41 @@ visible brush strokes. Nothing else in the image: no characters, no ground, no t
 background (#FFFFFF) all around. Image aspect ratio 1:1.
 ```
 
+## 4.18 Interior da caverna e sala do caldeirão (Gemini) — 2026-11-28
+
+**`interior`** (21:9; salvar em `img/sprites/fundos/caverna/interior.jpg`). O fundo de dentro da caverna, no lugar
+das paredes com buracos (Erick: "olha como referência o fundo dos cogumelos"). **Anexar como referência de estilo**
+o `img/sprites/fundos/vaca/sala_fundo.jpg` (a caverna de cogumelos verdes). A imagem inteira aparece, sem recorte;
+o jogo repete na horizontal.
+
+```
+Create an image. Use the attached image only as a style reference (same painterly look, same sense of depth
+and glowing mushrooms), but make a new scene. The background layer of a 2D side-scrolling game: the inside of
+a deep cave, seen from inside, looking into its depth. Wide rocky chambers and low tunnels receding into
+darkness, rough rock arches and pillars with thick twisted roots and long strands of pale green moss, a few
+stalactites, and the floor of the far chambers covered with hundreds of small glowing blue mushrooms that get
+smaller and dimmer with distance, some bigger glowing blue mushrooms near the walls. Soft blue and teal glow
+from the mushrooms, deep purple-brown shadows, a little warm orange firelight only on the lowest near rocks.
+Painterly hand-painted 2D game art with soft visible brush strokes and rich detailed texture (not flat, not
+vector, not pixel art), like a dark cozy modern fantasy indie platformer. Evenly lit from the left edge to the
+right edge (no big bright spot on either side). No characters, no animals, no text. The left and right edges
+must match so it repeats seamlessly. Very wide image, aspect ratio 21:9.
+```
+
+**`sala_fundo`** (21:9; salvar em `img/sprites/fundos/sonho/sala_fundo.jpg`; opcional). A sala secreta do sonho, no
+fundo do caldeirão. Sem ela, o jogo usa a caverna de cogumelos azuis do Boitatá.
+
+```
+Create an image. Use the attached image only as a style reference (same painterly look and depth), but make a
+new scene. The background of a secret room in a surreal dream for a 2D side-scrolling game: the inside of a
+giant witch's cauldron turned into a hidden cave, with curved black iron walls covered in old rivets, glowing
+poison-green pools and puddles on the far floor, small potion bottles and old books floating in the air,
+green and purple mist, tiny stars like dust, and a soft green glow coming from above (the mouth of the
+cauldron, far up). Dreamy and a little creepy, not gory. Painterly hand-painted 2D game art with soft visible
+brush strokes and rich detail, like a dark modern fantasy indie platformer. No characters, no text. Very wide
+image, aspect ratio 21:9.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

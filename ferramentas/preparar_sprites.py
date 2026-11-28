@@ -88,7 +88,7 @@ FUNDO_ALTURA = {"ceu": 270, "longe": 180, "perto": 210, "chao": 128,
                 "fogueira": 60, "escada": 90, "livro": 75, "caldeirao": 45,
                 # (2026-11-28) boca da caverna (recortada no magenta) e a névoa do Fobétor (fumaça preta no fundo
                 # branco, sem recorte: o jogo desenha em "multiplicar" e o branco some)
-                "entrada": 270, "nevoa": 128}
+                "entrada": 270, "nevoa": 128, "interior": 270}
 # peças recortadas no conteúdo (a altura de FUNDO_ALTURA é a do objeto, não a da imagem)
 RECORTADAS = {"bloco_beirada", "vala_beirada", "sala_mola", "feno", "feno_pilha", "cerca", "carroca", "tronco_caido", "pedra",
               "fogueira", "escada", "livro", "caldeirao", "entrada"}
@@ -855,6 +855,10 @@ def preparar_fundo(pasta: Path, ajustes: dict) -> dict | None:
                 peso = escuro * np.sqrt(t) if aj.get("baseForte") else t * escuro   # baseForte: o escuro some já no começo da faixa
                 a[:, :, 3] = (a[:, :, 3] * (1 - np.maximum(peso, t * t))).astype(a.dtype)
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if aj.get("fadeDireita"):   # (2026-11-28) a beira da direita some aos poucos (o teto da boca da caverna)
+            a = np.asarray(im.convert("RGBA")).astype(np.float32); w_ = a.shape[1]; n = max(1, int(w_ * float(aj["fadeDireita"])))
+            a[:, w_ - n:, 3] *= np.linspace(1, 0, n)[None, :] ** 1.5
+            im = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
         if aj.get("casarCom"):   # (2026-11-21) o capim da peça fica com as cores do capim de outra camada (ex.: o prado)
             ref = DESTINO / chave / f"{aj['casarCom']}.png"
             if ref.exists():
