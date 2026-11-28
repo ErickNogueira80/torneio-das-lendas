@@ -266,6 +266,9 @@ window.FASES = {
     subtitulo: 'Um abrigo para a noite',
     escuridao: 0.6,
     semFrente: true, pertoAltura: 520, pertoDesce: 30,   // as paredes da caverna cobrem a tela inteira
+    // (2026-11-28, Erick: "o fundo ficou esquisito") pelos buracos da parede, a escuridão da caverna funda (sem céu
+    // nem floresta) e a parede mais escura que o chão, para o chão ficar na frente
+    fundoEscuro: ['#06040a', '#140c18'], pertoTom: ['14,8,20', .42],
     chaoPintado: true, pradoPes: 64, pradoFundo: '#120b0c',
     pv: { centro: 540, abre: 90, meio: 80, fade: 220, subida: 0 },
     imagemTitulo: '../web/locais/09-a-caverna-a-noite.jpg',
@@ -303,7 +306,7 @@ window.FASES = {
     nome: 'O pesadelo',
     subtitulo: 'Dentro do sonho',
     escuridao: 0.4,
-    soCeu: true, semFrente: true,   // o fundo inteiro é a pintura do céu (sem as camadas longe e perto)
+    soCeu: true, semFrente: true, semVala: true,   // semVala: o vão mostra o fundo do sonho (o abismo)   // o fundo inteiro é a pintura do céu (sem as camadas longe e perto)
     chaoPintado: true, pradoPes: 64, pradoFundo: '#06120f',
     pv: { centro: 542, abre: 190, meio: 110, fade: 220, subida: 0 },
     placa: {

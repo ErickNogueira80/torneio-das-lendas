@@ -55,16 +55,19 @@ const OBJETOS_PASTO = {   // (2026-11-21) objetos de dia, sem base de capim: med
   tronco_caido: { w: 206, h: 65, base: 22, pisos: [[12, 160, 16]] },   // maior e mais para dentro do capim (Erick)
   pedra: { w: 124, h: 85, base: 44, pisos: [[28, 86, 8]] },   // pedra nova, uma rocha só; maior e mais para dentro do capim (Erick)
   // sonho do Fobétor (2026-11-28): escada e livro flutuantes. O objeto com y fica no ar (y = topo da imagem)
-  escada: { w: 159, h: 90, pisos: [[3, 22, 52], [23, 43, 42], [44, 63, 32], [64, 83, 22], [84, 103, 13], [104, 134, 5]] },
+  // (2026-11-28, Erick) a escada é uma rampa pelo meio dos degraus: o herói sobe andando, sem cair de degrau em degrau
+  escada: { w: 159, h: 90, pisos: [[3, 112, 54, 5], [112, 134, 5]] },
   livro: { w: 171, h: 75, pisos: [[14, 158, 8]] },
 };
 const OBJ_BASE = 6;   // o pé do objeto fica no meio da faixa de capim, junto da linha dos pés (Erick, 2026-11-21: centralizar)
+// altura do piso de uma plataforma no x dado (rampa: y no começo e y2 no fim)
+const pisoEm = (pl, x) => pl.y2 === undefined ? pl.y : pl.y + (pl.y2 - pl.y) * clamp((x - pl.x) / pl.w, 0, 1);
 function platsDosObjetos(objs) {
   const out = [];
   for (const o of objs) {
     const O = OBJETOS_PASTO[o.tipo]; if (!O) continue;
     const topo = o.y !== undefined ? o.y : 460 + (O.base ?? OBJ_BASE) - O.h * 2;
-    for (const [a, b, y] of O.pisos) out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x });
+    for (const [a, b, y, y2] of O.pisos) out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * 2 } : {}) });
   }
   return out;
 }
@@ -2142,7 +2145,7 @@ CHEFES.fobetor = (() => {
   const enraged = b => b.fire < b.max * .4;
   const PADRAO = ['dardos', 'arranhao', 'caldeirao', 'dardos', 'pesadelo', 'arranhao', 'caldeirao', 'arranhao'];
   const ALTO = GROUND - 200;   // altura do centro do corpo flutuando
-  const corpo = b => ({ x: b.x - 30, y: b.y - 74, w: 60, h: 150 });
+  const corpo = b => ({ x: b.x - 30, y: b.y - 80, w: 60, h: 170 });
   const NOMES = { arranhao: ['Arranhão!', '#ff9a9a'], dardos: ['Dardos envenenados!', '#b6ff6a'], caldeirao: ['Caldeirão!', '#9dff6a'], pesadelo: ['Pesadelo!', '#c9a0ff'] };
   function proximo(b) {
     const atk = PADRAO[b.passo++ % PADRAO.length];
@@ -2151,6 +2154,21 @@ CHEFES.fobetor = (() => {
     texts.push({ x: b.x - txt.length * 4, y: b.y - 130, txt, c: cor, life: 1.6 });
   }
   const volta = b => { b.state = 'flutua'; b.st = 0; b.mergulho = null; };
+  // arte do PixelLab: os pés (a ponta do manto) ficam PES_FOB px abaixo do centro; cada ataque toca a animação uma vez
+  const PES_FOB = 100;
+  function quadroFob(b, S, anim) {
+    const n = S.quadros[anim].length, uma = (t, dur) => Math.min(t / dur, .999) * n;
+    if (b.dead) return uma(b.deadT, 1.8);
+    if (anim === 'parado') return time * 7;
+    if (b.state === 'enter') return uma(b.st, 1.6);
+    if (b.state === 'arranhao') {   // prepara (quadros 1-4), mergulha (5-7) e fica embaixo (8-9)
+      const prep = .65 / (enraged(b) ? 1.25 : 1);
+      if (b.st < prep) return b.st / prep * 3.99;
+      return Math.min(n - .01, 4 + (b.st - prep) / .45 * 3);
+    }
+    return uma(b.st, { dardos: 1.1, caldeirao: 1.3, pesadelo: 1.4 }[b.state] || 1.2);
+  }
+  const comArte = b => { const S = b.cfg.sprite && sprite(b.cfg.sprite); return !!(S && temAnim(S, 'parado')); };
 
   // ---- desenho feito pelo jogo (até chegar a arte do PixelLab) ----
   function braco(ox, oy, mx, my, ex, ey, garras) {
@@ -2282,7 +2300,7 @@ CHEFES.fobetor = (() => {
         if (b.st > 1.6) volta(b);
       }
       if (T !== 'enter' && T !== 'espera' && overlap(player, corpo(b))) hurtPlayer(D.corpo, b.x);
-      b.hx = b.x + b.face * 6; b.hy = b.y - 60;
+      b.hx = b.x + b.face * (comArte(b) ? 14 : 6); b.hy = b.y - (comArte(b) ? 92 : 60);
       if (Math.random() < dt * 10) particles.push({ x: b.x + rnd(-40, 40), y: b.y + 60 + rnd(-10, 10), vx: rnd(-20, 20), vy: rnd(-30, -5), life: .8, max: .8, c: Math.random() < .5 ? '#2a1a4a' : '#3a1226', s: rnd(3, 6), g: 0 });
     },
     acertoCirculo(b, x, y, r) {
@@ -2321,8 +2339,8 @@ CHEFES.fobetor = (() => {
         const S = b.cfg.sprite && sprite(b.cfg.sprite);
         ctx.save(); ctx.globalAlpha = b.alpha;
         if (b.flash > 0) ctx.filter = 'brightness(2.2)';
-        const anim = b.dead ? 'fraco' : { espera: 'flutuar', enter: 'pesadelo', flutua: 'flutuar', arranhao: 'arranhao', dardos: 'dardos', caldeirao: 'caldeirao', pesadelo: 'pesadelo' }[b.state];
-        if (S && temAnim(S, anim)) drawFrame(S, anim, b.dead ? Math.min(b.deadT * 4, 3.99) : time * 8, b.x - camX, b.y + 80, b.face);
+        const anim = b.dead ? 'fraco' : { espera: 'parado', enter: 'pesadelo', flutua: 'parado', arranhao: 'arranhao', dardos: 'dardos', caldeirao: 'caldeirao', pesadelo: 'pesadelo' }[b.state];
+        if (S && temAnim(S, anim)) drawFrame(S, anim, quadroFob(b, S, anim), b.x - camX, b.y + PES_FOB, b.face);   // arte do PixelLab (2026-11-28)
         else { ctx.translate(Math.round(b.x - camX), Math.round(b.y)); ctx.scale(b.face, 1); figura(b); }
         ctx.restore();
       }
@@ -2471,9 +2489,14 @@ function updatePlayer(dt) {
     else { p.dropT = 0.22; p.onPlat = false; }
   }
   p.dropT = Math.max(0, (p.dropT || 0) - dt);
+  const platAntes = wasGround && p.onPlat ? p.onPlat : null;   // onde estava pisando (para seguir a escada)
   if (!p.onGround) p.onPlat = false;
   if (p.vy >= 0 && p.dropT <= 0) for (const pl of PLATS) {
-    if (p.x + p.w > pl.x && p.x < pl.x + pl.w && prevBottom <= pl.y + 2 && p.y + p.h >= pl.y) { p.y = pl.y - p.h; p.vy = 0; p.onGround = true; p.onPlat = pl; }
+    if (!(p.x + p.w > pl.x && p.x < pl.x + pl.w)) continue;
+    const py = pl.y2 === undefined ? pl.y : pisoEm(pl, p.x + p.w / 2);
+    // na rampa o herói acompanha os degraus (subindo ou descendo) enquanto o centro estiver em cima dela
+    const segue = pl.y2 !== undefined && platAntes && (pl === platAntes || (platAntes.ox === pl.ox && platAntes.tipo === pl.tipo)) && p.x + p.w / 2 >= pl.x - 4 && p.x + p.w / 2 <= pl.x + pl.w + 4 && p.y + p.h >= py - 24;
+    if (segue || (prevBottom <= py + 2 && p.y + p.h >= py)) { p.y = py - p.h; p.vy = 0; p.onGround = true; p.onPlat = pl; }
   }
   // plano do desenho: 1 = caminho da frente (chão), 0 = galhos; no ar mantém o que era
   const alvoPlano = p.onPlat ? 0 : p.onGround ? 1 : p.plano ?? 1;
@@ -2588,20 +2611,25 @@ function atualizarMao(e, dt) {
   }
 }
 function drawMao(e, x) {
-  const bx = e.base + e.w / 2 - camX;
+  const bx = e.base + e.w / 2 - camX, S = sprite('inimigos/mao_sombra');
+  if (S && e.estado !== 'escondida' && e.estado !== 'surgir') return drawMaoCorpo(e, x, S);   // a arte já traz a própria mancha
   // a mancha de sombra no chão (aviso de onde ela sai)
   ctx.fillStyle = 'rgba(8,4,16,.7)'; ctx.beginPath(); ctx.ellipse(bx, GROUND + 2, 40, 8, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = 'rgba(120,80,200,.25)'; ctx.beginPath(); ctx.ellipse(bx, GROUND + 2, 28 + Math.sin(time * 3 + e.base) * 4, 5, 0, 0, Math.PI * 2); ctx.fill();
   if (Math.random() < .06) particles.push({ x: e.base + e.w / 2 + rnd(-24, 24), y: GROUND - 2, vx: rnd(-6, 6), vy: rnd(-40, -20), life: .9, max: .9, c: '#4a3480', s: rnd(2, 4), g: 0 });
   if (e.estado === 'escondida') return;
-  const S = sprite('inimigos/mao_sombra'), cx = x + e.w / 2, topo = e.y;
+  drawMaoCorpo(e, x, S);
+}
+function drawMaoCorpo(e, x, S) {
+  const cx = x + e.w / 2, topo = e.y;
   ctx.save(); ctx.beginPath(); ctx.rect(-50, -600, W + 100, GROUND + 4 + 600); ctx.clip();   // sai de dentro do chão
   if (e.flash > 0) ctx.filter = 'brightness(2.2)';
   const anim = { surgir: 'surgir', agarrar: 'agarrar', parada: 'parado', sumir: 'sumir' }[e.estado];
   const dur = { surgir: .55, agarrar: .6, sumir: .5 }[e.estado];
   if (S && temAnim(S, anim)) {
     const n = S.quadros[anim].length, tq = dur ? Math.min(.999, e.t / dur) * n : time * 7;
-    drawFrame(S, anim, tq, cx, GROUND + 4, e.face);
+    const sobe = e.estado === 'surgir' ? e.y + MAO_H - GROUND : 0;   // surgir: sobe de dentro do chão
+    drawFrame(S, anim, tq, cx, GROUND + 6 + sobe, e.face);
   } else {   // desenhada pelo jogo: braço de fumaça preta, mão com garras e dois olhinhos verde-água
     const f = e.face, sway = Math.sin(time * 3 + e.base) * 5, fecha = e.estado === 'agarrar' ? Math.min(1, e.t / .3) : e.estado === 'parada' ? .3 + Math.sin(time * 6) * .15 : 0;
     const hx = cx + sway + f * 8, hy = topo + 22;
@@ -3252,7 +3280,7 @@ function faixas() {
   gl.fillStyle = fog; gl.fillRect(0, 300, L.width, H - 300);
   const M = nova(parM), gm = M.getContext('2d');
   if (!FASE.pertoAltura) pinta(gm, tom(perto, '26,12,22', .3), GROUND + 6, 360, .37);
-  pinta(gm, perto, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);   // caverna: paredes da tela inteira
+  pinta(gm, FASE.pertoTom ? tom(perto, ...FASE.pertoTom) : perto, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);   // caverna: paredes da tela inteira, mais escuras
   return (faixasProntas = { longe: L, meio: M, parL, parM });
 }
 // cópia escurecida (ou tingida) de uma camada, guardada para não refazer a cada quadro
@@ -3348,6 +3376,13 @@ let luaTela = [760, 120];
 
 function drawBackground() {
   const C = FASE.cores, F = FASE.fundo;
+  if (FASE.fundoEscuro) {   // (2026-11-28, Erick) caverna: pelos buracos da parede, a escuridão da caverna funda
+    const [c0, c1] = FASE.fundoEscuro, g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const fx = faixas(); if (fx) ctx.drawImage(fx.meio, -Math.round(camX * fx.parM), 0);
+    else { const perto = layer(F, 'perto'); if (perto) tiled(tom(perto, ...FASE.pertoTom), .55, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430); }
+    return;
+  }
   const ceu = layer(F, 'ceu'), longe = layer(F, 'longe'), perto = layer(F, 'perto');
   if (PASTO && !ceu && !longe) return drawFundoPasto();   // pasto sem imagens: cenário desenhado pelo jogo
   if (ceu) {
@@ -4211,7 +4246,7 @@ function piso() {
     g.save(); g.globalCompositeOperation = 'destination-over';
     for (let i = 0; i + 1 < chaos.length; i++) {
       const x0 = chaos[i].x + chaos[i].w, x1 = chaos[i + 1].x;
-      if (x1 - x0 < 8) continue;
+      if (x1 - x0 < 8 || FASE.semVala) continue;   // sonho (2026-11-28): o vão mostra o fundo pintado
       const MB = PASTO && ESTILO === 'magibot', v0 = MB ? GROUND - 14 - PISO_TOPO : base - 30;   // magibot: na linha do topo do gramado
       const gr = g.createLinearGradient(0, v0, 0, alt);   // vala escura (Erick, 2026-11-20)
       if (MB) {   // boca do buraco vista um pouco de cima: parede de trás em terra, que escurece até o preto
@@ -4813,7 +4848,7 @@ function luzes() {
   const L = [], p = player, f = Math.sin(time * 7) * 4 + Math.sin(time * 13) * 2;
   // [x na tela, y, raio, cor 'R,G,B' ou null, força do brilho colorido]
   L.push([p.x + p.w / 2 - camX, p.y + p.h / 2 + deslocDesenho(p.x + p.w / 2, p.onGround, p.onPlat, p.plano ?? 1).dy, 200 + f, '255,225,180', .14]);
-  L.push([luaTela[0], luaTela[1], 150, null, 0]);   // a lua
+  if (!FASE.fundoEscuro) L.push([luaTela[0], luaTela[1], 150, null, 0]);   // a lua (na caverna funda não há)
   for (const o of shots) L.push([o.x - camX, o.y, 90, PODER.corLuz || '150,210,255', .5]);
   for (const b of fireballs) L.push([b.x - camX, b.y, 130, '255,140,40', .55]);
   for (const e of enemies) if (!e.dead && e.T.luz) { const anda = e.T.mov === 'patrulha' && e.y + e.h >= GROUND - 2; L.push([e.x + e.w / 2 - camX, e.y + e.h / 2 + (anda ? deslocDesenho(e.x + e.w / 2, true, null, 1).dy : 0), e.T.luz + f, e.T.corLuz || '255,150,60', .4]); }

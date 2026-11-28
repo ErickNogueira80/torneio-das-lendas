@@ -549,6 +549,18 @@ Pessoal (família).
     herói e sobe uma coluna de veneno; 2 quando fraco) e Pesadelo (tudo escuro em volta do herói e os lados invertidos
     por 4,5 s; 6 s quando fraco). Vence-se pela vida, **por enquanto** (o jeito de vencer está com a Milena). Desenhado
     pelo jogo até chegar a arte do PixelLab (`chefes/fobetor`). Prêmio provisório: "Pingente do Fobétor".
+  - **Ajustes do Erick (2026-11-28, mesmo dia):**
+    - **Arte do PixelLab** da mão de sombra (`inimigos/mao_sombra`: parado, surgir, agarrar, sumir; altura 104) e do
+      Fobétor (`chefes/fobetor`: parado = flutuar, arranhao, dardos, caldeirao, pesadelo, fraco com os quadros 1 a 7;
+      altura 230). Zips originais em `originais/` de cada pasta. Cada ataque do Fobétor toca a animação uma vez
+      (`quadroFob`); com a arte, a máscara (golpe crítico) fica mais alta. A mão com arte sobe de dentro do chão no
+      surgir e só mostra a mancha do jogo enquanto está escondida (a arte traz a própria).
+    - **Escada como rampa:** o herói sobe e desce andando pelo meio dos degraus, sem cair de degrau em degrau. Um
+      piso com 4 números (`[x0, x1, y0, y1]`) é uma rampa; quem está nela (ou vem do topo da mesma escada) acompanha.
+    - **Vão do sonho aberto:** o vazio pintado saiu da imagem e o jogo não desenha a vala escura (`semVala`): pelo vão
+      aparece o fundo do sonho, como uma ponte quebrada sobre o abismo.
+    - **Fundo da caverna:** pelos buracos da parede aparece a escuridão da caverna funda (`fundoEscuro`), sem céu nem
+      floresta, e a parede fica mais escura que o chão (`pertoTom`), para o chão ficar na frente.
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
