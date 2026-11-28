@@ -458,6 +458,35 @@ Pessoal (família).
   PixelLab segue pendente (prompt 4.9 de `04-prompts-sprites.md`, agora com GIFs `dormir`, `acordar`,
   `pular`, `morder`; a ferramenta já aceita esses nomes). Até lá o jogo usa o baú cortado na tampa e o
   bestiário mostra a estrela.
+- **Equipamentos e magias (plano do Erick, aprovado pela Milena em 2026-11-28; ajustes vão sendo feitos):**
+  - A Lança não vem do RPG: foi criada no jogo (prêmio do Mímico, 2026-11-14). Do caderno vem a regra (p. 34):
+    no máximo 2 itens, um deles de ataque -> espaços `ataque` e `livre`.
+  - **Regras:** cada fase esconde 1 item que **facilita, sem ser obrigatório**, um chefe mais à frente; só
+    cabem 2, então o jogador escolhe o que levar (troca nos altares); a pista vem em **anotações** pelo
+    caminho, nunca dita com todas as letras.
+  - **Quem deixa as pistas:** páginas do **diário de quem tentou há 50 anos** (a última vez em que todos
+    nasceram juntos; nenhum signo venceu), as **letras que aparecem na Lista** a cada dog tag (caderno, p. 15)
+    e o **barqueiro encapuzado** (enigmas).
+  - **Itens planejados** (`jogo/dados/itens.js`): Brasa eterna (floresta do Boitatá; contra a Hidra, que só
+    para de criar cabeças com o corte queimado), Lança (já existe), Gibão de couro (pasto da Vaca; contra o
+    Robin Hood), Bolha de ar (lago da Nessie; atravessa o gás da Vaca), Chocalho (lugar a definir; acorda do
+    pesadelo, contra Fobétor), Ferradura (Mula; contra a maldição do azar), Pena de grifo (planar; abre áreas
+    secretas das fases antigas), Trevo dourado (Leprechaun; golpe forte), Excalibur (só para quem foi digno,
+    por exemplo quem não matou a Nessie). Robin Hood ainda não está no mapa (no caderno é o 2º/3º combate):
+    chefe surpresa numa segunda floresta ou chefe secreto.
+  - **Magias:** os 3 ataques da ficha de cada herói viram os 3 níveis do poder, liberados a cada dog tag ou
+    pingente (Jane: manipulação de água, facada, ataque de gelo; Angi: espada de fogo, círculo de fogo, arco
+    dourado; José: adrenalina, pedra do chão, pedra no corpo; Sam: imobilização, gancho, rasteira e depois
+    o vento da virada de Câncer).
+  - **Telas:** Mochila (feita) e Anotações no bestiário (a fazer). Ordem combinada: Mochila → Gibão no pasto
+    → primeira anotação.
+- **Mochila (2026-11-28, Erick):** abre com **↑ (ou W) parado perto de um altar aceso** (no lugar do pulo ali;
+  Espaço continua pulando) ou tocando no botão "Mochila" que aparece em cima do altar. Mostra os 2 espaços e
+  os 10 itens do catálogo (`EQUIPAMENTOS`): encontrados com nome e texto, os outros como "?". Tocar/Enter
+  equipa; no espaço livre, de novo tira. O `tdl_itens` ganhou `tem` (itens encontrados); quem já tinha a
+  lança equipada continua com ela e agora pode voltar para a espada. Pegar um item novo (`equipar`) guarda
+  na Mochila e equipa (o livre só se o espaço estiver vazio). Itens livres ainda não têm efeito (nenhum
+  existe no jogo ainda).
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

@@ -192,6 +192,7 @@ addEventListener('keydown', e => {
   keys[e.code] = true;
   if (state !== 'play') { menuKey(e.code); return; }
   if (e.code === 'Escape' || e.code === 'KeyP') { pausar(); return; }
+  if ((e.code === 'ArrowUp' || e.code === 'KeyW') && altarPerto() >= 0) { keys[e.code] = false; abrirMochila(); return; }
   if (PASTO && params.has('limpo') && /^Digit[1-7]$/.test(e.code)) trocarEstilo(+e.code[5] - 1);   // teste de estilos (só na tela de teste)
   if (JUMP_KEYS.includes(e.code)) jumpPressed = true;
   if (SWORD_KEYS.includes(e.code)) swordPressed = true;
@@ -228,6 +229,7 @@ cv.addEventListener('pointerdown', e => {
   const p = toVirtual(e);
   if (state !== 'play' || portrait) { menuTap(p); return; }
   if (overlap({ x: p.x, y: p.y, w: 1, h: 1 }, { x: BOTAO_PAUSA.x - 6, y: BOTAO_PAUSA.y - 6, w: BOTAO_PAUSA.w + 12, h: BOTAO_PAUSA.h + 12 })) { pausar(); return; }
+  { const B = botaoMochilaAltar(); if (B && overlap({ x: p.x, y: p.y, w: 1, h: 1 }, B)) { abrirMochila(); return; } }
   const id = showTouch ? btnAt(p) : null;
   pointers.set(e.pointerId, id);
   if (id) press(id);
@@ -299,15 +301,25 @@ function guardiaoDaSala() {
 }
 
 // ---------- itens (2 espaços: ataque e livre; guardados no navegador) ----------
-function carregarItens() { try { return { ataque: 'espada', livre: null, ...JSON.parse(localStorage.getItem('tdl_itens') || '{}') }; } catch (_) { return { ataque: 'espada', livre: null }; } }
+function carregarItens() {
+  let it; try { it = { ataque: 'espada', livre: null, ...JSON.parse(localStorage.getItem('tdl_itens') || '{}') }; } catch (_) { it = { ataque: 'espada', livre: null }; }
+  // (2026-11-28) tem = itens já encontrados (a Mochila); quem já tinha a lança equipada continua com ela
+  it.tem = Array.isArray(it.tem) ? it.tem : [];
+  for (const id of ['espada', it.ataque, it.livre]) if (id && !it.tem.includes(id)) it.tem.push(id);
+  return it;
+}
 let itens = carregarItens();
+function salvarItens() { try { localStorage.setItem('tdl_itens', JSON.stringify(itens)); } catch (_) { /* sem armazenamento */ } }
+const EQUIPS = window.EQUIPAMENTOS || [];
+const equipDe = id => EQUIPS.find(q => q.id === id);
 if (params.has('espada')) itens.ataque = 'espada';   // teste: começa sem a lança
 const arma = () => ARMAS[itens.ataque] || ARMAS.espada;
-function equipar(id) {
-  const A = ARMAS[id]; if (!A) return;
-  itens.ataque = id;
-  try { localStorage.setItem('tdl_itens', JSON.stringify(itens)); } catch (_) { /* sem armazenamento */ }
-  floatText(player.x - 80, player.y - 50, A.texto || A.nome + '!', '#ffe28a');
+function equipar(id) {   // pegou um item: vai para a Mochila e já é equipado (o livre, só se o espaço estiver vazio)
+  const A = ARMAS[id], Q = equipDe(id); if (!A && !Q) return;
+  if (!itens.tem.includes(id)) itens.tem.push(id);
+  if (A) itens.ataque = id; else if (!itens.livre) itens.livre = id;
+  salvarItens();
+  floatText(player.x - 80, player.y - 50, (A && A.texto) || (A || Q).nome + '!', '#ffe28a');
   burst(player.x + 14, player.y + 20, 30, ['#ffe28a', '#f5c542', '#fff6d0'], 220, 1, 60, 3);
 }
 let drops = [];   // prêmios caídos no chão esperando o herói pegar
@@ -2486,6 +2498,7 @@ function menuTap(p) {
   if (portrait) return;
   if (state === 'title') { if (overlap({ x: p.x, y: p.y, w: 1, h: 1 }, BOTAO_BEST)) { abrirBestiario('title'); return; } goFullscreen(); abrirHerois(); }
   else if (state === 'pausa') tocarPausa(p);
+  else if (state === 'mochila') tocarMochila(p);
   else if (state === 'herois') { tocarHerois(p); }
   else if (state === 'intro') { state = 'play'; }
   else if (state === 'mapa') { tocarMapa(p); }
@@ -2497,6 +2510,7 @@ function menuTap(p) {
 function menuKey(code) {
   if (state === 'title' && code === 'KeyB') { abrirBestiario('title'); return; }
   if (state === 'pausa') { teclaPausa(code); return; }
+  if (state === 'mochila') { teclaMochila(code); return; }
   if (state === 'mapa') { teclaMapa(code); return; }
   if (state === 'bestiario') { teclaBestiario(code); return; }
   if (state === 'herois') { teclaHerois(code); return; }
@@ -5112,6 +5126,130 @@ function drawBotaoPausa() {
   ctx.fillStyle = '#f5d48a'; ctx.fillRect(B.x + 15, B.y + 10, 5, 18); ctx.fillRect(B.x + 25, B.y + 10, 5, 18);
 }
 
+// ---------- Mochila (2026-11-28, Erick; plano de equipamentos aprovado pela Milena) ----------
+// Abre com a seta para cima (↑/W) parado perto de um altar aceso; no celular, tocando no botão que
+// aparece em cima do altar. Mostra os 2 espaços (ataque e livre, regra do caderno) e os itens: os
+// encontrados com nome e texto, os outros como "?". Tocar num item encontrado equipa (ou tira o livre).
+function altarPerto() {
+  const p = player; if (!p.onGround || p.onPlat || naSala(p)) return -1;
+  const cx = p.x + p.w / 2;
+  for (let i = 0; i <= checkpoint && i < CHECKS.length; i++) if (Math.abs(cx - CHECKS[i]) < 56) return i;
+  return -1;
+}
+function botaoMochilaAltar() {
+  const i = altarPerto(); if (i < 0) return null;
+  return { x: Math.round(CHECKS[i] - camX) - 58, y: GROUND - 150 - Math.round(camY), w: 116, h: 32 };
+}
+function drawDicaAltar() {
+  const B = botaoMochilaAltar(); if (!B) return;
+  const a = .75 + Math.sin(time * 3) * .2;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(14,10,20,.78)'; roundRect(B.x, B.y, B.w, B.h, 9); ctx.fill();
+  ctx.strokeStyle = '#c9a24e'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = '#f5d48a'; ctx.textAlign = 'center'; ctx.font = 'bold 14px Cinzel, serif';
+  ctx.fillText(showTouch ? 'Mochila' : '↑ Mochila', B.x + B.w / 2, B.y + 21);
+  ctx.restore();
+}
+let mochilaSel = 0, mochilaFlash = -9;
+const MOCH_COLS = 5;
+const tileMochila = i => ({ x: 372 + (i % MOCH_COLS) * 112, y: 96 + Math.floor(i / MOCH_COLS) * 104, w: 100, h: 92 });
+const slotMochila = k => ({ x: 48, y: k === 'ataque' ? 110 : 236, w: 280, h: 104 });
+const BOTAO_MOCH_FECHAR = { x: 48, y: H - 70, w: 150, h: 42 }, BOTAO_MOCH_ACAO = { x: 740, y: H - 70, w: 172, h: 42 };
+function abrirMochila() {
+  if (state !== 'play') return;
+  state = 'mochila'; pointers.clear(); keys.ArrowLeft = keys.ArrowRight = keys.KeyA = keys.KeyD = false;
+  mochilaSel = Math.max(0, EQUIPS.findIndex(q => q.id === itens.ataque));
+}
+function fecharMochila() { state = 'play'; pointers.clear(); }
+function acaoMochila() {   // equipa o item escolhido; no espaço livre, tocar no que está equipado tira
+  const q = EQUIPS[mochilaSel]; if (!q || !itens.tem.includes(q.id)) return;
+  if (q.espaco === 'ataque') { if (!ARMAS[q.id] || itens.ataque === q.id) return; itens.ataque = q.id; }
+  else itens.livre = itens.livre === q.id ? null : q.id;
+  salvarItens(); mochilaFlash = time;
+}
+function tocarMochila(p) {
+  const pt = { x: p.x, y: p.y, w: 1, h: 1 };
+  if (overlap(pt, BOTAO_MOCH_FECHAR)) { fecharMochila(); return; }
+  if (overlap(pt, BOTAO_MOCH_ACAO)) { acaoMochila(); return; }
+  EQUIPS.forEach((q, i) => { if (overlap(pt, tileMochila(i))) { if (i === mochilaSel) acaoMochila(); else mochilaSel = i; } });
+  for (const k of ['ataque', 'livre']) if (overlap(pt, slotMochila(k)) && itens[k]) mochilaSel = Math.max(0, EQUIPS.findIndex(q => q.id === itens[k]));
+}
+function teclaMochila(code) {
+  const n = EQUIPS.length;
+  if (['Escape', 'Backspace', 'KeyI', 'KeyM'].includes(code)) fecharMochila();
+  else if (code === 'ArrowRight' || code === 'KeyD') mochilaSel = (mochilaSel + 1) % n;
+  else if (code === 'ArrowLeft' || code === 'KeyA') mochilaSel = (mochilaSel + n - 1) % n;
+  else if (code === 'ArrowDown' || code === 'KeyS') mochilaSel = Math.min(n - 1, mochilaSel + MOCH_COLS);
+  else if (code === 'ArrowUp' || code === 'KeyW') mochilaSel = Math.max(0, mochilaSel - MOCH_COLS);
+  else if (['Enter', 'Space', 'KeyJ', 'KeyZ'].includes(code)) acaoMochila();
+}
+// ícones dos itens em pixel (blocos de 2 px), desenhados pelo jogo até haver arte
+function iconeItem(id, cx, cy, k = 1) {
+  ctx.save(); ctx.translate(Math.round(cx), Math.round(cy)); ctx.scale(k, k);
+  if (id === 'lanca') { ctx.rotate(-.78); ctx.translate(-32, 0); desenhaLanca(64); }
+  else if (id === 'espada' || id === 'excalibur') {
+    ctx.rotate(-.78); const ex = id === 'excalibur';
+    ctx.fillStyle = '#1a1420'; ctx.fillRect(-24, -5, 50, 10);
+    ctx.fillStyle = ex ? '#e8f4ff' : '#c9d1dc'; ctx.fillRect(-6, -3, 30, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(-6, -3, 30, 2);
+    ctx.fillStyle = ex ? '#ffd76a' : '#c8a24a'; ctx.fillRect(-10, -9, 4, 18);
+    ctx.fillStyle = '#6a3e1c'; ctx.fillRect(-22, -2, 12, 4); ctx.fillStyle = ex ? '#ffd76a' : '#c8a24a'; ctx.fillRect(-24, -3, 3, 6);
+  } else {   // genérico: pedra lapidada dourada
+    ctx.fillStyle = '#2a1a06'; ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(16, 0); ctx.lineTo(0, 18); ctx.lineTo(-16, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e3b75a'; ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(12, 0); ctx.lineTo(0, 14); ctx.lineTo(-12, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff1b8'; ctx.fillRect(-4, -8, 4, 6);
+  }
+  ctx.restore();
+}
+function drawMochila() {
+  ctx.fillStyle = 'rgba(10,6,16,.82)'; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 30px Cinzel, serif'; ctx.fillText('Mochila', 48, 58);
+  const achados = EQUIPS.filter(q => itens.tem.includes(q.id)).length;
+  ctx.fillStyle = '#b3a88f'; ctx.font = '14px "Crimson Pro", serif'; ctx.fillText(`${achados} de ${EQUIPS.length} encontrados · 2 espaços: um de ataque e um livre`, 196, 56);
+  // os 2 espaços
+  for (const k of ['ataque', 'livre']) {
+    const S = slotMochila(k), id = itens[k], q = id && equipDe(id);
+    panel(S.x, S.y, S.w, S.h);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#b3a88f'; ctx.font = 'bold 13px Cinzel, serif'; ctx.fillText(k === 'ataque' ? 'Ataque' : 'Livre', S.x + 14, S.y + 22);
+    if (q) { iconeItem(id, S.x + 54, S.y + 62, 1.1); ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 18px Cinzel, serif'; ctx.fillText(q.nome, S.x + 100, S.y + 68); }
+    else { ctx.fillStyle = '#6a6272'; ctx.font = 'italic 16px "Crimson Pro", serif'; ctx.fillText('vazio', S.x + 100, S.y + 68); }
+  }
+  // os itens
+  EQUIPS.forEach((q, i) => {
+    const T = tileMochila(i), tem = itens.tem.includes(q.id), sel = i === mochilaSel, usando = itens.ataque === q.id || itens.livre === q.id;
+    ctx.fillStyle = tem ? 'rgba(40,30,52,.9)' : 'rgba(20,16,28,.9)'; roundRect(T.x, T.y, T.w, T.h, 10); ctx.fill();
+    if (sel && time - mochilaFlash < .35) { ctx.fillStyle = `rgba(255,226,138,${.5 * (1 - (time - mochilaFlash) / .35)})`; ctx.fill(); }
+    ctx.strokeStyle = sel ? '#f5d48a' : usando ? 'rgba(227,183,90,.8)' : 'rgba(201,162,78,.3)'; ctx.lineWidth = sel ? 2.5 : 1.2; ctx.stroke();
+    if (tem) iconeItem(q.id, T.x + T.w / 2, T.y + 38, .9);
+    else { ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(227,183,90,.45)'; ctx.font = 'bold 34px Cinzel, serif'; ctx.fillText('?', T.x + T.w / 2, T.y + 50); }
+    ctx.textAlign = 'center'; ctx.fillStyle = tem ? '#ece4d4' : '#6a6272'; ctx.font = '12px "Crimson Pro", serif';
+    ctx.fillText(tem ? q.nome : '???', T.x + T.w / 2, T.y + T.h - 10);
+    if (usando) { ctx.fillStyle = '#f5d48a'; ctx.beginPath(); ctx.arc(T.x + T.w - 12, T.y + 12, 5, 0, Math.PI * 2); ctx.fill(); }
+  });
+  // detalhe do escolhido
+  const q = EQUIPS[mochilaSel], tem = q && itens.tem.includes(q.id);
+  const yD = tileMochila(EQUIPS.length - 1).y + 112;
+  if (q) {
+    ctx.textAlign = 'left'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 18px Cinzel, serif';
+    ctx.fillText(tem ? q.nome : '???', 372, yD + 4);
+    ctx.fillStyle = '#b3a88f'; ctx.font = 'italic 13px "Crimson Pro", serif';
+    ctx.fillText(q.espaco === 'ataque' ? 'Espaço de ataque' : 'Espaço livre', 372, yD + 24);
+    ctx.fillStyle = '#ece4d4'; ctx.font = '15px "Crimson Pro", serif'; ctx.textAlign = 'center';
+    const txt = tem ? q.d : 'Ainda não encontrado. Talvez alguma anotação pelo caminho diga onde procurar...';
+    ctx.save(); ctx.textAlign = 'left';
+    let line = '', y = yD + 48; for (const w of txt.split(' ')) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > 540 && line) { ctx.fillText(line, 372, y); line = w; y += 20; } else line = t; }
+    if (line) ctx.fillText(line, 372, y); ctx.restore();
+  }
+  botaoMenu(BOTAO_MOCH_FECHAR, 'Fechar');
+  if (q && tem) {
+    const equipado = itens.ataque === q.id || itens.livre === q.id;
+    const rot = q.espaco === 'livre' && equipado ? 'Tirar' : equipado ? 'Equipado' : 'Equipar';
+    if (q.espaco === 'ataque' && !ARMAS[q.id]) botaoMenu(BOTAO_MOCH_ACAO, 'Em breve');
+    else botaoMenu(BOTAO_MOCH_ACAO, rot, rot === 'Equipar');
+  }
+  ctx.textAlign = 'center'; ctx.fillStyle = '#8a8296'; ctx.font = '13px "Crimson Pro", serif';
+  ctx.fillText(showTouch ? 'Toque num item para escolher; toque de novo para equipar' : 'Setas escolhem · Enter equipa · Esc fecha', W / 2, H - 44);
+}
+
 // apresentação da fase (2026-11-28): ao entrar, o nome, o guardião e a descrição do caderno; toque começa
 function drawIntroFase() {
   ctx.fillStyle = 'rgba(10,6,16,.66)'; ctx.fillRect(0, 0, W, H);
@@ -5239,7 +5377,8 @@ function draw() {
     const agora = performance.now() / 1000; fpsN++; if (agora - fpsT >= 1) { fps = Math.round(fpsN / (agora - fpsT)); fpsN = 0; fpsT = agora; }
     ctx.fillStyle = '#9f9'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(fps + ' fps', W - 12, 46);
   }
-  if (state === 'play') drawBotaoPausa();
+  if (state === 'play') { drawBotaoPausa(); drawDicaAltar(); }
+  if (state === 'mochila') drawMochila();
   if (state === 'pausa') drawPausa();
   if (state === 'intro') drawIntroFase();
   if (state === 'levelup') drawLevelUp();
