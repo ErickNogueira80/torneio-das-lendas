@@ -519,6 +519,16 @@ Pessoal (família).
   espada 1, lança 3, Excalibur 5, brasa 1, ferradura 6, bolha 3, gibão 4, chocalho 2, pena 1, trevo 1). Recortes em
   `img/sprites/objetos/itens/<id>.png`, originais em `originais/`. A ferramenta trata a pasta `itens` à parte
   (só corta a sobra, sem repixelizar). Aparecem na Mochila e nos prêmios do chão (`drawDrops`).
+- **Fase da caverna: a noite e o pesadelo (começada em 2026-11-28, Erick):** dois mundos. A **caverna acordada**
+  (curta: entrada no fim do dia, fogueira = altar; o herói dorme ali) e o **sonho** do Fobétor (escadas e livros
+  flutuantes como plataformas, caldeirões de veneno no lugar do chão em chamas, mãos de sombra e dardos;
+  "controle do sonho": escadas fantasmas que viram sólidas). Base no caderno (p. 18; notas da mestre: "eles têm
+  TOTAL controle do sonho, mas não sabem ainda"; vence-se "tomando controle do sonho ou forçando sair dele").
+  Ataques do Fobétor: Pesadelo (tela escura, controles invertidos), Arranhão, Caldeirão, Dardo envenenado.
+  Prompts na seção 4.16 de `04-prompts-sprites.md` (11 do Gemini em `fundos/caverna/`, mão de sombra e Fobétor
+  no PixelLab). **Pendentes com a Milena** (tarefa no assistente): duas formas de vencer (3 luzes ou acordar
+  várias vezes) ou uma só; Chocalho caindo da Vaca adormecida; tampões de cera de vela como item da caverna
+  (contra o "Ruído sonoro" do Grifo).
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

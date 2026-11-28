@@ -2007,6 +2007,215 @@ right edges of the image must stay exactly as in the original. Keep the plain wh
 the ground. Same aspect ratio as the attached image.
 ```
 
+## 4.16 Fase da caverna: a noite e o pesadelo (Gemini e PixelLab) — 2026-11-28
+
+Fase em **dois mundos** (caderno, p. 18 e notas da mestre): a **caverna acordada** (curta: entrada no fim do
+dia, interior iluminado pela fogueira, que é o altar) e o **sonho**, onde mora o Fobétor (escadas impossíveis,
+livros voando, engrenagens, névoa verde e roxa). Referências de cor: a pintura do local
+`web/locais/09-a-caverna-a-noite.jpg` e a ilustração do chefe `web/bestiario/fobetor.jpg`.
+Salvar tudo em `img/sprites/fundos/caverna/` (Gemini, JPG) ou `img/sprites/inimigos/<nome>/` e
+`img/sprites/chefes/fobetor/` (PixelLab). Mesmo esquema do pasto e do chão do Boitatá: **pintado, sem pixel
+art** no cenário; personagens em pixel art no PixelLab. Ordem sugerida: as 5 da caverna, depois as 6 do sonho,
+depois o PixelLab.
+
+### Caverna (acordado)
+
+**`ceu`** (16:9; o céu visto pela boca da caverna)
+
+```
+Create an image. The sky layer of a 2D side-scrolling game background, a fantasy night just after
+dusk. Only SKY: deep violet at the top fading to a softer purple and a dusty lavender near the
+bottom, a few long thin dark clouds, many small twinkling stars, some brighter ones in cyan and white.
+No moon. Painterly hand-painted 2D game art with soft visible brush strokes, like a dark cozy modern
+fantasy indie platformer. The left and right edges must match so it repeats seamlessly. No ground, no
+trees, no mountains, no text. Wide image, aspect ratio 16:9.
+```
+
+**`longe`** (21:9; o que se vê lá fora, ao longe)
+
+```
+Create an image. The far background layer of a 2D side-scrolling game at night: a dark pine forest on
+rolling hills seen from far away, in layered silhouettes of deep blue-purple, with low silvery mist
+lying between the trees and a few rocky outcrops. The tops of the trees make a soft jagged edge.
+Painterly hand-painted 2D game art with soft visible brush strokes and rich texture (not flat, not
+vector, not pixel art), like a dark cozy modern fantasy indie platformer. Cool night light from the
+sky, equally lit from the left edge to the right edge (no moon glow, no bright spot on either side).
+No characters, no animals, no text. The left and right edges must match so it repeats seamlessly.
+Plain solid #FF00FF magenta background everywhere above the forest (the whole sky area pure flat
+magenta). Very wide image, aspect ratio 21:9.
+```
+
+**`perto`** (21:9; as paredes da caverna, com aberturas para o céu)
+
+```
+Create an image. The middle background layer of a 2D side-scrolling game: the inside walls of a big
+rocky cave seen from inside, with huge rough rock pillars and arches in warm brown and grey, thick
+twisted tree roots growing through the rock, long strands of pale green moss hanging from above, and
+two or three wide openings in the rock where the night sky would show through. Warm orange firelight
+softly touches the lower parts of the rock, cooler purple shadows higher up, all evenly lit from the
+left edge to the right edge. Faint shadow shapes on the walls that look a little like claws and
+reaching hands, very subtle. Painterly hand-painted 2D game art with soft visible brush strokes and
+rich detailed texture (not flat, not vector, not pixel art), like a dark cozy modern fantasy indie
+platformer. No characters, no animals, no text. The left and right edges must match so it repeats
+seamlessly. Plain solid #FF00FF magenta inside the openings and everywhere the sky would be (pure
+flat magenta, no glow on it). Very wide image, aspect ratio 21:9.
+```
+
+**`prado`** (4:1; o chão da caverna, onde o herói anda)
+
+```
+Create an image. A long flat strip of cave floor for a 2D side-scrolling game, seen from the side and
+slightly from above, where the character walks. Packed brown earth and flat grey stones, small
+pebbles, a few thin roots crossing the ground, little tufts of pale moss and tiny glowing blue
+mushrooms here and there. The top edge is a ragged line of stones and moss. It gets darker toward the
+bottom, almost black. Painterly hand-painted 2D game art with soft visible brush strokes and rich
+detailed texture (not flat, not vector, not pixel art), like a dark cozy modern fantasy indie
+platformer. Night inside a cave: warm orange firelight on the top surface, deep purple-brown shadows
+below, equally lit from the left edge to the right edge (no big bright spot on either side). No
+characters, no animals, no text. The same colors and light on the left side and on the right side, so
+the left and right edges match and it repeats seamlessly. Plain solid white background above the
+ground. Very wide image, aspect ratio 4:1.
+```
+
+**`prado_vala`** (o mesmo chão com uma fenda; anexar **só** o `prado.jpg` aprovado)
+
+```
+Create an image. Edit the attached image. Keep EVERYTHING exactly the same: same size, same framing,
+same ground texture, same brush strokes, same colors and the same light. Only add one thing: in the
+exact center of the image, a narrow crack in the cave floor that crosses the whole strip from the top
+edge to the bottom edge, about one tenth of the image width. On both sides the rocky ground breaks
+over a rough edge, with roots and moss hanging into it; inside the crack, dark rock walls getting
+darker toward the bottom until completely black. The left and right edges of the image must stay
+exactly as in the original. Keep the plain white background above the ground. Same aspect ratio as the
+attached image.
+```
+
+**`fogueira`** (4:3; a fogueira do acampamento, que é o altar da fase; o fogo o jogo desenha)
+
+```
+Create an image. A campfire for a 2D side-scrolling game: a ring of round grey stones with a few
+crossed logs in the middle, charred at the tips, glowing embers between them, and next to it a rolled
+sleeping bag and a small travel backpack. NO flames (the game draws the fire). Seen from the side and
+slightly from above. Painterly hand-painted 2D game art with soft visible brush strokes, warm orange
+light on the stones. No characters, no text. Plain solid #FF00FF magenta background. Image aspect
+ratio 4:3.
+```
+
+### Sonho (o mundo do Fobétor)
+
+**`sonho_fundo`** (21:9; fundo inteiro, sem recorte)
+
+```
+Create an image. The background layer of a 2D side-scrolling game: a surreal dream world. Endless
+impossible stone staircases twisting in every direction and floating in the air, broken stone columns,
+giant faint clockwork gears turning in the distance, old books floating with their pages open, spiral
+symbols glowing softly, all in a deep teal and green mist with touches of purple and magenta, tiny
+stars like dust in the air. Dreamy and a little creepy, not gory. Painterly hand-painted 2D game art
+with soft visible brush strokes and rich detail, like a dark modern fantasy indie platformer. Evenly
+lit from the left edge to the right edge. No characters, no text. The left and right edges must match
+so it repeats seamlessly. Very wide image, aspect ratio 21:9.
+```
+
+**`sonho_chao`** (4:1; o chão do sonho)
+
+```
+Create an image. A long flat strip of floor for a 2D side-scrolling game, seen from the side and
+slightly from above, where the character walks, in a surreal dream world: old dark stone tiles, some
+cracked and slightly tilted, thin glowing teal lines in the cracks, small wisps of green mist on top,
+a few scattered loose book pages. The top edge is the uneven line of the tiles. It fades into dark
+teal and then almost black toward the bottom. Painterly hand-painted 2D game art with soft visible
+brush strokes and rich detailed texture (not flat, not vector, not pixel art), like a dark modern
+fantasy indie platformer. Cool teal and purple dream light, equally lit from the left edge to the
+right edge. No characters, no text. The same colors and light on the left and right sides, so the
+edges match and it repeats seamlessly. Plain solid white background above the floor. Very wide image,
+aspect ratio 4:1.
+```
+
+**`sonho_vala`** (o mesmo chão com um vão; anexar **só** o `sonho_chao.jpg` aprovado)
+
+```
+Create an image. Edit the attached image. Keep EVERYTHING exactly the same: same size, same framing,
+same texture, same colors and the same light. Only add one thing: in the exact center of the image, a
+gap where the stone tiles have broken off and fallen into a bottomless void, crossing the whole strip
+from the top edge to the bottom edge, about one tenth of the image width. On both sides the broken
+tiles end in a jagged edge with a few small stone pieces floating loose; inside, a dark teal void with
+tiny stars, getting darker toward the bottom until black. The left and right edges must stay exactly as
+in the original. Keep the plain white background above the floor. Same aspect ratio as the attached image.
+```
+
+**`escada`** (2:1; plataforma: um lance de escada flutuando)
+
+```
+Create an image. A short floating staircase of old dark stone for a 2D side-scrolling game, seen from
+the side and slightly from above: five wide steps going up from left to right, the top of each step
+flat and clearly visible (a character stands on them), the underside broken and rough with small
+stones crumbling off and a faint teal glow underneath. Painterly hand-painted 2D game art with soft
+visible brush strokes. No characters, no text. Plain solid #FF00FF magenta background. Image aspect
+ratio 2:1.
+```
+
+**`livro`** (2:1; plataforma: um livro enorme aberto, flutuando)
+
+```
+Create an image. A huge old open book floating in the air, for a 2D side-scrolling game, seen from the
+side and slightly from above, lying open and almost flat so its pages make a wide flat surface a
+character can stand on: dark red leather cover, yellowed pages with faint unreadable scribbles (no
+real letters), a ribbon bookmark hanging down, a soft teal glow under it. Painterly hand-painted 2D
+game art with soft visible brush strokes. No characters, no text, no readable letters. Plain solid
+#FF00FF magenta background. Image aspect ratio 2:1.
+```
+
+**`caldeirao`** (1:1; perigo no chão: caldeirão de veneno; as bolhas o jogo anima)
+
+```
+Create an image. A black iron witch cauldron on three short legs for a 2D side-scrolling game, full of
+bubbling bright poison-green liquid with a soft green glow on the rim, a few bubbles on the surface,
+green drips running down the outside. Seen from the side and slightly from above. Painterly
+hand-painted 2D game art with soft visible brush strokes. No smoke, no characters, no text. Plain solid
+#FF00FF magenta background. Image aspect ratio 1:1.
+```
+
+### PixelLab
+
+**Mão de sombra** (inimigo; Create Character, Sidescroller, East, ~64 px; pasta `inimigos/mao_sombra`)
+
+```
+A creepy shadow hand monster for a dark fantasy game: a long black smoky arm rising from the ground
+with a big clawed hand of living shadow, thin bony fingers, wisps of dark purple smoke around it, two
+tiny glowing teal eyes on the back of the hand. Spooky but not gory. Side view, 16-bit detailed pixel
+art, black outline, transparent background.
+```
+
+| Jogo | Quadros | Descrição |
+|---|---|---|
+| `parado` | 4 | `The shadow hand sways slowly from side to side, fingers twitching.` |
+| `surgir` | 5 | `The shadow hand rises out of the ground from nothing, fingers opening.` |
+| `agarrar` | 5 | `The shadow hand lunges forward and snaps its fingers shut, grabbing.` |
+| `sumir` | 4 | `The shadow hand sinks back into the ground and fades into smoke.` |
+
+**Fobétor** (chefe; Create Character, Sidescroller, East, o maior tamanho possível, ~128 px; pasta
+`chefes/fobetor`; anexar `web/bestiario/fobetor.jpg` como referência se o PixelLab aceitar)
+
+```
+Fobetor, the god of nightmares, a tall floating ghostly figure for a dark fantasy game boss: a smooth
+white porcelain mask with empty black eyes and a sad expression, long wild dark purple hair full of
+tiny stars flowing upward like smoke, a tattered dark blue and deep red hooded robe in long ragged
+strips, very long thin dark arms with sharp clawed fingers, no visible legs (the robe fades into dark
+mist). Eerie and elegant, not gory. Side view, 16-bit detailed pixel art, black outline, transparent
+background.
+```
+
+| Jogo | Quadros | Descrição |
+|---|---|---|
+| `flutuar` | 6 | `Floating in place, robe strips and hair drifting slowly, gently bobbing up and down.` |
+| `arranhao` | 6 | `Lunges forward and slashes downward with the long clawed hand.` |
+| `dardos` | 6 | `Raises one hand and flicks it forward, throwing a fan of small poison darts.` |
+| `caldeirao` | 6 | `Spreads both arms wide and pulls them up, as if summoning something from the ground.` |
+| `pesadelo` | 6 | `Throws the head back and opens the arms, the hair and robe swelling with darkness.` |
+| `fraco` | 4 | `Hunched and flickering, the mask cracked, robe drooping, losing its shape.` |
+
+O dardo, as bolhas do caldeirão, a névoa e as 3 luzes o jogo desenha.
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos
