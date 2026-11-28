@@ -970,8 +970,11 @@ partir da imagem do baú: `img/sprites/objetos/bau/bau_fechado.jpg` (arte nossa,
    - `pular`: `The treasure chest mimic hops forward, lid wide open like a mouth, rows of sharp
      white teeth, a long red tongue hanging out`.
    - `morder`: `The treasure chest mimic snaps its lid shut hard like a biting mouth, sharp teeth`.
-3. Salvar as folhas em `img/sprites/inimigos/mimico/` (`dormir_folha.png`, `acordar_folha.png`,
-   ...). O Claude troca o desenho atual (baú cortado na tampa) pelas animações.
+3. Baixar os GIFs (como o besouro e o pombo) e salvar em `img/sprites/inimigos/mimico/` como
+   `dormir.gif`, `acordar.gif`, `pular.gif` e `morder.gif` (ou mandar o zip do PixelLab: o Claude
+   renomeia). O Claude troca o desenho atual (baú cortado na tampa) pelas animações.
+   (2026-11-28) O baú do jogo tem só 23 x 24 px: anexar `jogo/sprites/objetos/bau/fechado.png` ampliado,
+   ou o `img/sprites/objetos/bau/bau_fechado.jpg`, e conferir que o mímico fechado ficou igual a ele.
 
 Descrição do personagem (se o PixelLab pedir texto além da imagem):
 

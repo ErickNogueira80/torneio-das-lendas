@@ -453,6 +453,11 @@ Pessoal (família).
   nos locais liberados** (bloqueados abrem tocando); (4) o jogo **lembra o último herói e o último local**
   (`localStorage` `tdl_heroi` e `tdl_fase`; parâmetro na URL tem prioridade); (5) **Bestiário na tela
   inicial** (botão ou B), e o "voltar" dele leva para onde veio (início ou mapa).
+- **Bestiário com a Vaca (2026-11-28):** a Ageláda usa a arte do PixelLab (pose `parado` de `chefes/vaca`) e
+  o texto começa pela cena do caderno (p. 17: asas de pombo, não deixa passar, muge). **Mímico:** a arte do
+  PixelLab segue pendente (prompt 4.9 de `04-prompts-sprites.md`, agora com GIFs `dormir`, `acordar`,
+  `pular`, `morder`; a ferramenta já aceita esses nomes). Até lá o jogo usa o baú cortado na tampa e o
+  bestiário mostra a estrela.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

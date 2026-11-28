@@ -30,8 +30,9 @@ window.BESTIARIO = [
   { id: 'nessie', nome: "Nessie", tipo: 'chefe',
     d: "Nessie é o famoso monstro do lago Ness. Segundo as várias lendas desse lago um monstro vindo das profundezas do inferno protege todos os seres vivos do lago. Ninguém nunca viu ele (até agora), ninguém sabe a real aparência dele, apenas sabem que é um monstro gigante que nunca se fez presente diante de ninguém.",
     at: ["Jato d'água", "Onda matadora", "Tufão merengue", "Redemoinho"] },
-  { id: 'vaca', nome: "Ageláda (Vaca)", tipo: 'chefe',
-    d: "Na Índia as vacas são consideradas deusas/entidades sagradas. Para eles a vaca representa a vida, a fertilidade, a generosidade e a pureza. Ela também é associada à bondade e à maternidade, já que ela é capaz de fornecer leite e outros recursos para os seres humanos.",
+  // (2026-11-28) arte do PixelLab (pose parada) e a cena do caderno (p. 17) antes do texto do bestiário
+  { id: 'vaca', nome: "Ageláda (Vaca)", tipo: 'chefe', sprite: 'chefes/vaca',
+    d: "Uma vaca com pequenas asas de pombo brancas, que não deixa ninguém passar. Ela muge. Na Índia as vacas são consideradas deusas/entidades sagradas. Para eles a vaca representa a vida, a fertilidade, a generosidade e a pureza. Ela também é associada à bondade e à maternidade, já que ela é capaz de fornecer leite e outros recursos para os seres humanos.",
     at: ["Gás mortal", "Terremoto"] },
   { id: 'fobetor', nome: "Fobétor (o pesadelo)", tipo: 'chefe',
     d: "Um ser dos pesadelos que ataca quando os aventureiros dormem. Entra nos sonhos e transforma o descanso em medo.",
