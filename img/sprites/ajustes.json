@@ -1,36 +1,4 @@
 {
- "herois/humano/pular": {
-  "quadros": [
-   2,
-   3,
-   4
-  ]
- },
- "herois/humano/cair": {
-  "quadros": [
-   5,
-   6
-  ]
- },
- "herois/humano/espada": {
-  "quadros": [
-   3,
-   4,
-   5
-  ]
- },
- "herois/humano/poder": {
-  "quadros": [
-   6
-  ]
- },
- "herois/humano/dano": {
-  "quadros": [
-   3,
-   4,
-   5
-  ]
- },
  "fundos/boitata/chao": {
   "corteTopo": 0.25
  },
@@ -39,42 +7,6 @@
  },
  "inimigos/vagalume": {
   "altura": 40
- },
- "herois/humano_lanca": {
-  "altura": 64.4
- },
- "herois/humano_lanca/pular": {
-  "quadros": [
-   2,
-   3,
-   4
-  ]
- },
- "herois/humano_lanca/cair": {
-  "quadros": [
-   5,
-   6
-  ]
- },
- "herois/humano_lanca/espada": {
-  "quadros": [
-   3,
-   4,
-   5,
-   6
-  ]
- },
- "herois/humano_lanca/poder": {
-  "quadros": [
-   5
-  ]
- },
- "herois/humano_lanca/dano": {
-  "quadros": [
-   3,
-   4,
-   5
-  ]
  },
  "fundos/vaca/chao": {
   "corteTopo": 0.29
@@ -223,5 +155,341 @@
  "chefes/vaca": {
   "altura": 165,
   "suavizar": 2
+ },
+ "inimigos/pombo": {
+  "altura": 44,
+  "suavizar": 2
+ },
+ "inimigos/pombo/investida": {
+  "quadros": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "herois/humano/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/humano/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/humano/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/humano/espada": {
+  "quadros": [
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "herois/humano_lanca/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/humano_lanca/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/humano_lanca/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/humano_lanca/espada": {
+  "quadros": [
+   1,
+   2,
+   3
+  ]
+ },
+ "herois/jane/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jane/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/jane/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jane/espada": {
+  "quadros": [
+   3,
+   4,
+   5
+  ]
+ },
+ "herois/jane_lanca/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jane_lanca/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/jane_lanca/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jane_lanca/espada": {
+  "quadros": [
+   1,
+   2,
+   3
+  ]
+ },
+ "herois/angi/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/angi/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/angi/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/angi/espada": {
+  "quadros": [
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "herois/angi/poder": {
+  "quadros": [
+   5
+  ]
+ },
+ "herois/angi_lanca/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/angi_lanca/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/angi_lanca/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/angi_lanca/espada": {
+  "quadros": [
+   1,
+   2,
+   3
+  ]
+ },
+ "herois/angi_lanca/poder": {
+  "quadros": [
+   5
+  ]
+ },
+ "herois/jose/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jose/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/jose/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jose/espada": {
+  "quadros": [
+   4,
+   5,
+   6
+  ]
+ },
+ "herois/jose_lanca/pular": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jose_lanca/cair": {
+  "quadros": [
+   5,
+   6
+  ]
+ },
+ "herois/jose_lanca/dano": {
+  "quadros": [
+   2,
+   3,
+   4
+  ]
+ },
+ "herois/jose_lanca/espada": {
+  "quadros": [
+   1,
+   2,
+   3
+  ]
+ },
+ "fundos/boitata/prado": {
+  "emendar": 0.12,
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/boitata/prado_vala": {
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/caverna/ceu": {
+  "semPixel": true,
+  "altura": 540
+ },
+ "fundos/caverna/prado": {
+  "emendar": 0.12,
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/caverna/prado_vala": {
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/sonho/ceu": {
+  "semPixel": true,
+  "altura": 540
+ },
+ "fundos/sonho/prado": {
+  "emendar": 0.12,
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/sonho/prado_vala": {
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "corteTopo": 0.08
+ },
+ "fundos/caverna/longe": {
+  "semPixel": true,
+  "altura": 400,
+  "bordaCor": 3,
+  "semMagenta": 12
+ },
+ "fundos/caverna/perto": {
+  "semPixel": true,
+  "altura": 520,
+  "chave": [
+   255,
+   0,
+   255
+  ],
+  "bordaCor": 2
+ },
+ "fundos/caverna/fogueira": {
+  "semRosa": true,
+  "semPixel": true,
+  "semMagenta": 12,
+  "bordaCor": 2,
+  "altura": 120
+ },
+ "fundos/sonho/escada": {
+  "semRosa": false,
+  "semPixel": true,
+  "semMagenta": 12,
+  "bordaCor": 2,
+  "altura": 180
+ },
+ "fundos/sonho/livro": {
+  "semRosa": false,
+  "semPixel": true,
+  "semMagenta": 12,
+  "bordaCor": 2,
+  "altura": 150
+ },
+ "fundos/sonho/caldeirao": {
+  "semRosa": true,
+  "semPixel": true,
+  "semMagenta": 12,
+  "bordaCor": 2,
+  "altura": 90
  }
 }

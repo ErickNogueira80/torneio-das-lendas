@@ -15,7 +15,7 @@ window.MAPA = {
       img: '../web/locais/05-o-lago-e-a-ilha.jpg', x: 0.42, y: 0.8 },
     { id: 'vaca', nome: 'O pasto', chefe: 'Ageláda (a vaca)', fase: 'vaca',
       img: '../web/locais/08-o-pasto-da-vaca-e-o-ovni.jpg', x: 0.435, y: 0.45 },
-    { id: 'caverna', nome: 'A caverna à noite', chefe: 'Fobétor (o pesadelo)', fase: null,
+    { id: 'caverna', nome: 'A caverna à noite', chefe: 'Fobétor (o pesadelo)', fase: 'caverna', depois: 'sonho',   // depois: a 2ª parte (o sonho)
       img: '../web/locais/09-a-caverna-a-noite.jpg', x: 0.335, y: 0.21 },
     { id: 'grifo', nome: 'A clareira do grifo', chefe: 'Grifo', fase: null,
       img: '../web/locais/10-a-clareira-do-grifo.jpg', x: 0.55, y: 0.12 },

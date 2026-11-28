@@ -22,6 +22,10 @@ window.INIMIGOS = {
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1.3, espada: 1 } },
   // guardião de sala secreta: parece um baú; acorda quando o herói chega perto e pula atrás dele.
   // Vencido, solta o prêmio da sala (sala.guardiao.premio). Cada sala pode ter um guardião diferente.
+  // sonho do Fobétor (2026-11-28): mão de sombra que mora embaixo do chão (só a mancha escura aparece); surge quando
+  // o herói chega perto, agarra para a frente e afunda de novo. Só dá para bater nela enquanto está para fora.
+  mao: { nome: 'Mão de sombra', mov: 'mao', w: 44, h: 96, dano: 10, xp: 18, sprite: 'inimigos/mao_sombra', luz: 50, corLuz: '140,100,230',
+    resist: { agua: 1, fogo: 1.3, terra: 1, ar: 1, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -251,5 +255,117 @@ window.FASES = {
       conquista: 'Dog tag dourada conquistada',
     },
     proximas: 'Mula sem cabeça, Robin Hood, Nessie... (em breve)',
+  },
+  // A caverna à noite (2026-11-28, Erick): fase em dois mundos. Esta é a caverna acordada (curta): a entrada no
+  // fim do dia, duas fendas no chão e a fogueira do acampamento, que é o altar. Na fogueira, ↓ = dormir: a tela
+  // escurece e o jogo segue para o sonho (fase 'sonho'), onde mora o Fobétor. Imagens em fundos/caverna (Gemini).
+  caverna: {
+    tema: 'caverna',
+    id: 'caverna',
+    nome: 'A caverna à noite',
+    subtitulo: 'Um abrigo para a noite',
+    escuridao: 0.6,
+    semFrente: true, pertoAltura: 520, pertoDesce: 30,   // as paredes da caverna cobrem a tela inteira
+    chaoPintado: true, pradoPes: 64, pradoFundo: '#120b0c',
+    pv: { centro: 540, abre: 90, meio: 80, fade: 220, subida: 0 },
+    imagemTitulo: '../web/locais/09-a-caverna-a-noite.jpg',
+    descricao: '"Os dias no mundo espiritual são muito mais longos do que na terra e finalmente está escurecendo. Vocês resolvem procurar uma caverna para se abrigarem e se aquecerem durante a noite."',
+    fonte: 'do caderno da Milena, página 18',
+    cores: { ceu: ['#1a1030', '#2e1a46', '#4a2c5e', '#1a0f18'], lua: 'rgba(220,210,255,.4)', morros: '#1a1020',
+      arvoreLonge: '#140c18', arvorePerto: '#0e080c', chao: '#2a1a12', chaoTopo: '#6a4a30' },
+    fundo: 'fundos/caverna',
+    fim: 2880,
+    solidos: [
+      { x: -300, y: 460, w: 1200, h: 140 },
+      { x: 1010, y: 460, w: 690, h: 140 },
+      { x: 1820, y: 460, w: 1200, h: 140 },
+    ],
+    plataformas: [],
+    baus: [],
+    perigos: [],
+    controles: [80, 2500],
+    fogueira: 2500,   // o 2º altar é a fogueira (acende quando o herói chega)
+    dormir: 'sonho',  // ↓ na fogueira: vai para esta fase
+    inimigos: [
+      { tipo: 'vagalume', x: 1300, y: 300, vida: 10, t: 0 },
+      { tipo: 'vagalume', x: 2050, y: 280, vida: 12, t: 2 },
+    ],
+    arena: { x0: 2880, x1: 2880 },
+    gatilhoChefe: 1e9,
+    chefe: null,
+  },
+
+  // O sonho (2026-11-28, Erick): o mundo do Fobétor. Escadas e livros flutuando são as plataformas, caldeirões de
+  // veneno no lugar do chão em chamas, mãos de sombra saindo do chão e vãos para o vazio. 10 telas, 3 altares.
+  sonho: {
+    tema: 'sonho',
+    id: 'sonho',
+    nome: 'O pesadelo',
+    subtitulo: 'Dentro do sonho',
+    escuridao: 0.4,
+    soCeu: true, semFrente: true,   // o fundo inteiro é a pintura do céu (sem as camadas longe e perto)
+    chaoPintado: true, pradoPes: 64, pradoFundo: '#06120f',
+    pv: { centro: 542, abre: 190, meio: 110, fade: 220, subida: 0 },
+    placa: {
+      titulo: 'Fobétor',
+      subtitulo: 'O deus dos pesadelos',
+      texto: 'Um ser dos pesadelos que ataca quando os aventureiros dormem. Entra nos sonhos e transforma o descanso em medo. Dentro do sonho ele controla praticamente tudo... ou é o que ele quer que vocês pensem.',
+    },
+    imagemTitulo: '../web/locais/09-a-caverna-a-noite.jpg',
+    descricao: '"Ele transforma os sonhos das pessoas nos maiores pesadelos delas, onde ele é capaz de controlar praticamente tudo, e suas vítimas ficam extremamente vulneráveis."',
+    fonte: 'do bestiário da Milena, página 27',
+    cores: { ceu: ['#06221e', '#0c3a32', '#1c4a4a', '#0a1a18'], lua: 'rgba(160,255,230,.3)', morros: '#0a2a26',
+      arvoreLonge: '#08201c', arvorePerto: '#061612', chao: '#1a2a2a', chaoTopo: '#3a6a6a' },
+    fundo: 'fundos/sonho',
+    fim: 9600,
+    solidos: [
+      { x: -300, y: 460, w: 1500, h: 140 },
+      { x: 1350, y: 460, w: 1150, h: 140 },
+      { x: 2650, y: 460, w: 1050, h: 140 },
+      { x: 3850, y: 460, w: 1250, h: 140 },
+      { x: 5250, y: 460, w: 1150, h: 140 },
+      { x: 6550, y: 460, w: 1150, h: 140 },
+      { x: 7850, y: 460, w: 1850, h: 140 },
+    ],
+    // escadas e livros flutuando (y = topo da imagem; os degraus e as páginas são plataformas)
+    objetos: [
+      { tipo: 'escada', x: 700, y: 300 }, { tipo: 'livro', x: 1030, y: 250 },
+      { tipo: 'livro', x: 1880, y: 330 },
+      { tipo: 'escada', x: 2330, y: 290 }, { tipo: 'livro', x: 2700, y: 230 },
+      { tipo: 'livro', x: 3260, y: 330 }, { tipo: 'escada', x: 3560, y: 300 }, { tipo: 'livro', x: 3900, y: 250 },
+      { tipo: 'livro', x: 4650, y: 320 }, { tipo: 'escada', x: 4980, y: 300 }, { tipo: 'livro', x: 5330, y: 240 },
+      { tipo: 'escada', x: 6230, y: 300 }, { tipo: 'livro', x: 6600, y: 250 },
+      { tipo: 'livro', x: 7080, y: 330 }, { tipo: 'escada', x: 7540, y: 300 }, { tipo: 'livro', x: 7900, y: 250 },
+    ],
+    baus: [   // no livro mais alto, depois da 2ª escada
+      { x: 2870, y: 246, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
+    ],
+    perigoTipo: 'caldeirao',
+    perigos: [{ x: 1650, w: 82 }, { x: 3150, w: 82 }, { x: 4600, w: 82 }, { x: 5800, w: 82 }, { x: 6950, w: 82 }, { x: 7960, w: 82 }],
+    controles: [80, 4250, 8300],
+    inimigos: [
+      { tipo: 'mao', x: 950, vida: 20 }, { tipo: 'mao', x: 2050, vida: 20 }, { tipo: 'mao', x: 3000, vida: 22 },
+      { tipo: 'mao', x: 3450, vida: 22 }, { tipo: 'mao', x: 4850, vida: 24 }, { tipo: 'mao', x: 5600, vida: 24 },
+      { tipo: 'mao', x: 6150, vida: 26 }, { tipo: 'mao', x: 7250, vida: 26 }, { tipo: 'mao', x: 8150, vida: 28 },
+    ],
+    arena: { x0: 8640, x1: 9600 },
+    gatilhoChefe: 8780,
+    chefe: {
+      tipo: 'fobetor',
+      nome: 'FOBÉTOR',
+      vida: 170,
+      rotuloVida: 'pesadelo',
+      sprite: 'chefes/fobetor',   // arte do PixelLab (quando houver); sem ela, o jogo desenha
+      resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 },
+      frase: ['"Ele transforma os sonhos das pessoas', 'nos maiores pesadelos delas."'],
+      dica: 'Quando ele desce para arranhar, fica ao alcance · fuja do chão que borbulha',
+      dano: { dardo: 7, venenoSeg: 3, arranhao: 12, caldeirao: 14, corpo: 6 },
+    },
+    vitoria: {
+      citacao: '"Após a intensa batalha contra o monstro vocês se recuperam e partem rumo à próxima batalha."',
+      fonte: 'do caderno, página 18',
+      premio: 'Pingente do Fobétor',
+    },
+    proximas: 'O Grifo, o Kallikántzaros... (em breve)',
   },
 };

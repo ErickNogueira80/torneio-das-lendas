@@ -2014,7 +2014,9 @@ dia, interior iluminado pela fogueira, que é o altar) e o **sonho**, onde mora 
 livros voando, engrenagens, névoa verde e roxa). Referências de cor: a pintura do local
 `web/locais/09-a-caverna-a-noite.jpg` e a ilustração do chefe `web/bestiario/fobetor.jpg`.
 Salvar tudo em `img/sprites/fundos/caverna/` (Gemini, JPG) ou `img/sprites/inimigos/<nome>/` e
-`img/sprites/chefes/fobetor/` (PixelLab). Mesmo esquema do pasto e do chão do Boitatá: **pintado, sem pixel
+`img/sprites/chefes/fobetor/` (PixelLab). (2026-11-28: as do sonho foram para `img/sprites/fundos/sonho/` com os nomes
+que a ferramenta lê: `sonho_fundo` → `ceu`, `sonho_chao` → `prado`, `sonho_vala` → `prado_vala`; escada, livro e
+caldeirão com o mesmo nome. Se refizer uma delas, salvar direto lá.) Mesmo esquema do pasto e do chão do Boitatá: **pintado, sem pixel
 art** no cenário; personagens em pixel art no PixelLab. Ordem sugerida: as 5 da caverna, depois as 6 do sonho,
 depois o PixelLab.
 

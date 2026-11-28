@@ -80,9 +80,13 @@ FUNDO_ALTURA = {"ceu": 270, "longe": 180, "perto": 210, "chao": 128,
                 # beirada da vala do pasto de dia (2026-11-21): o jogo espelha para o outro lado
                 "vala_beirada": 150,
                 # sala secreta do pasto (2026-11-21): fundo da caverna verde, chão de musgo e cogumelo-mola
-                "sala_fundo": 420, "sala_chao": 160, "sala_mola": 70}
+                "sala_fundo": 420, "sala_chao": 160, "sala_mola": 70,
+                # caverna e sonho do Fobétor (2026-11-28): fogueira (altar da caverna), escada e livro
+                # flutuantes (plataformas do sonho) e caldeirão de veneno (perigo no chão)
+                "fogueira": 60, "escada": 90, "livro": 75, "caldeirao": 45}
 # peças recortadas no conteúdo (a altura de FUNDO_ALTURA é a do objeto, não a da imagem)
-RECORTADAS = {"bloco_beirada", "vala_beirada", "sala_mola", "feno", "feno_pilha", "cerca", "carroca", "tronco_caido", "pedra"}
+RECORTADAS = {"bloco_beirada", "vala_beirada", "sala_mola", "feno", "feno_pilha", "cerca", "carroca", "tronco_caido", "pedra",
+              "fogueira", "escada", "livro", "caldeirao"}
 # As peças da árvore são escaladas pela medida que importa para o encaixe (em px da arte):
 TRONCO_LARGURA = 40   # largura do tronco
 GALHO_ESPESSURA = 12  # espessura do galho (o topo dele é onde se pisa)

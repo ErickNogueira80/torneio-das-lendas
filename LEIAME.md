@@ -529,6 +529,27 @@ Pessoal (família).
   no PixelLab). **Pendentes com a Milena** (tarefa no assistente): duas formas de vencer (3 luzes ou acordar
   várias vezes) ou uma só; Chocalho caindo da Vaca adormecida; tampões de cera de vela como item da caverna
   (contra o "Ruído sonoro" do Grifo).
+- **Fase da caverna montada (2026-11-28, Erick; no mapa: "A caverna à noite"):** são duas fases ligadas.
+  - **`caverna` (acordada, 3 telas):** imagens do Gemini em `fundos/caverna` (céu, floresta longe, paredes da caverna
+    na tela inteira com `pertoAltura` 520, chão `prado`/`prado_vala` e a `fogueira`). Duas fendas no chão, dois
+    vaga-lumes, sem chefe (`chefe: null`; o motor aceita fase sem chefe). O 2º altar é a fogueira (`fogueira: 2500`):
+    acende quando o herói chega; ali ↑ abre a Mochila e **↓ Dormir** (no toque, botão "Dormir") escurece a tela e
+    abre a fase do sonho (`dormir: 'sonho'`).
+  - **`sonho` (10 telas, 3 altares):** imagens em `fundos/sonho` (a ferramenta lê esta pasta: `ceu` = `sonho_fundo`,
+    `prado` = `sonho_chao`, `prado_vala` = `sonho_vala`, mais `escada`, `livro` e `caldeirao`; os JPGs que chegaram
+    com o nome `sonho_*` estão em `img/avatares/caverna_gemini/`). O vazio do `prado_vala` foi limpo acima da linha
+    dos ladrilhos (o original está em `sonho_vala_original.jpg`). Fundo de uma pintura só (`soCeu`), sem a frente da
+    floresta (`semFrente`). Escadas e livros flutuando são objetos com `y` (degraus e páginas viram plataformas),
+    6 caldeirões de veneno (`perigoTipo: 'caldeirao'`: machucam e envenenam), 9 mãos de sombra e um baú no livro alto.
+  - **Mão de sombra** (`mao`, novo inimigo): só a mancha escura aparece no chão; quando o herói chega perto ela surge,
+    agarra para a frente, balança um pouco (dá para bater) e afunda. Desenhada pelo jogo até chegar a arte do
+    PixelLab (`inimigos/mao_sombra`: parado, surgir, agarrar, sumir). Entrou no bestiário.
+  - **Fobétor** (`CHEFES.fobetor`, vida 170): flutua no alto; Dardos envenenados (3, ou 5 quando fraco), Arranhão (sobe
+    com a garra erguida, mergulha no herói e fica 1 s embaixo: a hora de bater), Caldeirão (o chão borbulha embaixo do
+    herói e sobe uma coluna de veneno; 2 quando fraco) e Pesadelo (tudo escuro em volta do herói e os lados invertidos
+    por 4,5 s; 6 s quando fraco). Vence-se pela vida, **por enquanto** (o jeito de vencer está com a Milena). Desenhado
+    pelo jogo até chegar a arte do PixelLab (`chefes/fobetor`). Prêmio provisório: "Pingente do Fobétor".
+
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

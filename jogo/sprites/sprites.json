@@ -2990,6 +2990,32 @@
   },
   "ver": "02f53490"
  },
+ "fundos/caverna": {
+  "tipo": "fundo",
+  "pixel": 2,
+  "camadas": {
+   "ceu": "fundos/caverna/ceu.png",
+   "fogueira": "fundos/caverna/fogueira.png",
+   "longe": "fundos/caverna/longe.png",
+   "perto": "fundos/caverna/perto.png",
+   "prado": "fundos/caverna/prado.png",
+   "prado_vala": "fundos/caverna/prado_vala.png"
+  },
+  "ver": "4545de2f"
+ },
+ "fundos/sonho": {
+  "tipo": "fundo",
+  "pixel": 2,
+  "camadas": {
+   "caldeirao": "fundos/sonho/caldeirao.png",
+   "ceu": "fundos/sonho/ceu.png",
+   "escada": "fundos/sonho/escada.png",
+   "livro": "fundos/sonho/livro.png",
+   "prado": "fundos/sonho/prado.png",
+   "prado_vala": "fundos/sonho/prado_vala.png"
+  },
+  "ver": "f5d96599"
+ },
  "fundos/vaca": {
   "tipo": "fundo",
   "pixel": 2,

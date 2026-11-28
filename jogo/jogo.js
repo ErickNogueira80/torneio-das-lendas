@@ -54,13 +54,16 @@ const OBJETOS_PASTO = {   // (2026-11-21) objetos de dia, sem base de capim: med
   carroca: { w: 138, h: 70, pisos: [[10, 82, 8]] },
   tronco_caido: { w: 206, h: 65, base: 22, pisos: [[12, 160, 16]] },   // maior e mais para dentro do capim (Erick)
   pedra: { w: 124, h: 85, base: 44, pisos: [[28, 86, 8]] },   // pedra nova, uma rocha só; maior e mais para dentro do capim (Erick)
+  // sonho do Fobétor (2026-11-28): escada e livro flutuantes. O objeto com y fica no ar (y = topo da imagem)
+  escada: { w: 159, h: 90, pisos: [[3, 22, 52], [23, 43, 42], [44, 63, 32], [64, 83, 22], [84, 103, 13], [104, 134, 5]] },
+  livro: { w: 171, h: 75, pisos: [[14, 158, 8]] },
 };
 const OBJ_BASE = 6;   // o pé do objeto fica no meio da faixa de capim, junto da linha dos pés (Erick, 2026-11-21: centralizar)
 function platsDosObjetos(objs) {
   const out = [];
   for (const o of objs) {
     const O = OBJETOS_PASTO[o.tipo]; if (!O) continue;
-    const topo = 460 + (O.base ?? OBJ_BASE) - O.h * 2;
+    const topo = o.y !== undefined ? o.y : 460 + (O.base ?? OBJ_BASE) - O.h * 2;
     for (const [a, b, y] of O.pisos) out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x });
   }
   return out;
@@ -81,7 +84,9 @@ if (FASES[FASE_ID].objetos && !params.has('limpo')) FASES[FASE_ID].plataformas =
 const FASE = FASES[FASE_ID];
 const GROUND = 460;
 const SOLIDS = FASE.solidos, PLATS = FASE.plataformas, CHECKS = FASE.controles, ARENA = FASE.arena;
-const HAZARDS = FASE.perigos.map(p => ({ x: p.x, y: GROUND - 14, w: p.w, h: 14 }));
+// (2026-11-28) sonho do Fobétor: caldeirões de veneno (x = canto esquerdo da imagem, 82 px de largura)
+const CALDEIRAO = FASE.perigoTipo === 'caldeirao';
+const HAZARDS = FASE.perigos.map(p => CALDEIRAO ? { x: p.x + 14, y: GROUND - 60, w: (p.w || 82) - 28, h: 60, img: p.x } : { x: p.x, y: GROUND - 14, w: p.w, h: 14 });
 const LEVEL_END = FASE.fim;
 // sala secreta embaixo de um buraco (opcional na ficha da fase): piso, paredes e o teto é o próprio
 // chão da fase (que vai até GROUND + 140). Só a colisão do herói e dos tiros enxerga a sala.
@@ -233,6 +238,7 @@ cv.addEventListener('pointerdown', e => {
   if (state !== 'play' || portrait) { menuTap(p); return; }
   if (overlap({ x: p.x, y: p.y, w: 1, h: 1 }, { x: BOTAO_PAUSA.x - 6, y: BOTAO_PAUSA.y - 6, w: BOTAO_PAUSA.w + 12, h: BOTAO_PAUSA.h + 12 })) { pausar(); return; }
   { const B = botaoMochilaAltar(); if (B && overlap({ x: p.x, y: p.y, w: 1, h: 1 }, B)) { abrirMochila(); return; } }
+  if (podeDormir() && overlap({ x: p.x, y: p.y, w: 1, h: 1 }, botaoDormir())) { dormir(); return; }
   const id = showTouch ? btnAt(p) : null;
   pointers.set(e.pointerId, id);
   if (id) press(id);
@@ -291,6 +297,7 @@ function makeEnemies() {
     const T = INIMIGOS[d.tipo];
     const e = { tipo: d.tipo, T, w: T.w, h: T.h, hp: d.vida, max: d.vida, flash: 0 };
     if (T.mov === 'patrulha') Object.assign(e, { x: d.x, y: GROUND - T.h, x1: d.x1, x2: d.x2, vx: d.vel });
+    else if (T.mov === 'mao') Object.assign(e, { x: d.x - T.w / 2, y: GROUND + 10, base: d.x - T.w / 2, estado: 'escondida', t: 0, espera: 0, face: -1 });
     else Object.assign(e, { bx: d.x, by: d.y, x: d.x, y: d.y, t: d.t || 0 });
     return e;
   }).concat(guardiaoDaSala());
@@ -366,7 +373,7 @@ function burst(x, y, n, colors, spd = 220, life = .7, grav = 300, size = 4) {
 const FIRE = ['#ffd36b', '#ff9a2e', '#ff5a1a', '#c2260e'];
 const SILVER = ['#ffffff', '#e2e6ee', '#b9c0cc', '#d8dce6'];
 const GOLD = ['#fff6d0', '#ffe28a', '#f5c542', '#d9a52e'];
-const OURO = CHEFE_CFG.corPremio === 'ouro';   // prêmio dourado (a dog tag da Vaca)
+const OURO = !!CHEFE_CFG && CHEFE_CFG.corPremio === 'ouro';   // prêmio dourado (a dog tag da Vaca)
 function floatText(x, y, txt, c = '#fff') { texts.push({ x, y, txt, c, life: 1 }); }
 
 // besouro grande do pasto (paz e amor): encostar nele, ou bater nele, deixa o herói com 1 de vida
@@ -2124,7 +2131,212 @@ CHEFES.vaca = (() => {
     },
   };
 })();
-const CHEFE = CHEFES[CHEFE_CFG.tipo];
+CHEFES.fobetor = (() => {
+  // Fobétor, o deus dos pesadelos (2026-11-28). No caderno é o 6º combate (p. 18 e 27: "transforma os sonhos
+  // das pessoas nos maiores pesadelos delas"); ataques Pesadelo, Arranhão, Caldeirão e Dardo envenenado.
+  // Flutua no alto do sonho; desce para arranhar (aí fica ao alcance da espada). Pesadelo: tudo escuro em volta
+  // do herói e os lados invertidos. Caldeirão: o chão borbulha embaixo do herói e sobe uma coluna de veneno.
+  // Vencer: por enquanto só pela vida (o jeito de vencer está em aberto com a Milena). Sem a arte do PixelLab
+  // (chefes/fobetor: flutuar, arranhao, dardos, caldeirao, pesadelo, fraco), o desenho é feito aqui.
+  const ease = t => t * t * (3 - 2 * t);
+  const enraged = b => b.fire < b.max * .4;
+  const PADRAO = ['dardos', 'arranhao', 'caldeirao', 'dardos', 'pesadelo', 'arranhao', 'caldeirao', 'arranhao'];
+  const ALTO = GROUND - 200;   // altura do centro do corpo flutuando
+  const corpo = b => ({ x: b.x - 30, y: b.y - 74, w: 60, h: 150 });
+  const NOMES = { arranhao: ['Arranhão!', '#ff9a9a'], dardos: ['Dardos envenenados!', '#b6ff6a'], caldeirao: ['Caldeirão!', '#9dff6a'], pesadelo: ['Pesadelo!', '#c9a0ff'] };
+  function proximo(b) {
+    const atk = PADRAO[b.passo++ % PADRAO.length];
+    b.state = atk; b.st = 0; b.feito = 0; b.mergulho = null;
+    const [txt, cor] = NOMES[atk];
+    texts.push({ x: b.x - txt.length * 4, y: b.y - 130, txt, c: cor, life: 1.6 });
+  }
+  const volta = b => { b.state = 'flutua'; b.st = 0; b.mergulho = null; };
+
+  // ---- desenho feito pelo jogo (até chegar a arte do PixelLab) ----
+  function braco(ox, oy, mx, my, ex, ey, garras) {
+    ctx.strokeStyle = '#120d20'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+    const a = Math.atan2(ey - my, ex - mx);
+    ctx.strokeStyle = '#d6d8e6'; ctx.lineWidth = 2.2;
+    for (let k = -1.5; k <= 1.5; k++) {   // 4 garras compridas
+      const g = a + k * .28 * garras;
+      ctx.beginPath(); ctx.moveTo(ex, ey); ctx.quadraticCurveTo(ex + Math.cos(g) * 12, ey + Math.sin(g) * 12, ex + Math.cos(g + .3) * 22, ey + Math.sin(g + .3) * 22); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
+  }
+  function figura(b) {
+    const T = b.state, t = time, fraco = b.dead;
+    // cabelo de estrelas subindo como fumaça
+    for (let k = 0; k < 7; k++) {
+      const fx = -20 + k * 7, sw = Math.sin(t * 2 + k) * 10;
+      ctx.strokeStyle = k % 2 ? 'rgba(70,42,120,.9)' : 'rgba(46,28,90,.9)'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(fx * .6, -66); ctx.bezierCurveTo(fx, -100, fx + sw, -120, fx * 1.4 + sw * 1.5, -150 - (k % 3) * 10); ctx.stroke();
+    }
+    for (let k = 0; k < 10; k++) {   // estrelinhas no cabelo
+      const sx = Math.sin(k * 7.3) * 28 + Math.sin(t + k) * 4, sy = -84 - (k * 37 % 60);
+      ctx.fillStyle = (Math.sin(t * 4 + k * 2) > 0) ? '#ffffff' : '#8fe8ff'; ctx.fillRect(Math.round(sx), Math.round(sy), 2, 2);
+    }
+    // manto em tiras (azul-escuro em cima, vermelho-escuro embaixo), que some numa névoa
+    const gr = ctx.createLinearGradient(0, -60, 0, 90);
+    gr.addColorStop(0, '#1d1a3c'); gr.addColorStop(.55, '#3a1226'); gr.addColorStop(1, 'rgba(40,10,30,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(-26, -50);
+    ctx.quadraticCurveTo(-46, 10, -50, 60);
+    for (let k = 0; k <= 8; k++) { const x = -50 + k * 12.5, y = 70 + (k % 2 ? -18 : 14) + Math.sin(t * 3 + k) * 8; ctx.lineTo(x, y); }
+    ctx.quadraticCurveTo(46, 10, 26, -50); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(120,40,70,.55)'; ctx.lineWidth = 1.5;
+    for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(k * 9, -30); ctx.quadraticCurveTo(k * 13 + Math.sin(t * 2 + k) * 4, 20, k * 17, 60); ctx.stroke(); }
+    // capuz
+    ctx.fillStyle = '#100c22'; ctx.beginPath(); ctx.ellipse(0, -62, 27, 32, 0, 0, Math.PI * 2); ctx.fill();
+    // braços: a pose muda com o ataque
+    const prep = T === 'arranhao' && !b.mergulho, mergulha = T === 'arranhao' && b.mergulho, abre = T === 'caldeirao' || T === 'pesadelo' || T === 'enter';
+    if (fraco) { braco(-20, -40, -34, 0, -24, 30, .6); braco(18, -40, 30, 0, 22, 34, .6); }
+    else if (abre) { const up = Math.min(1, b.st * 2); braco(-20, -42, -60, -50 - up * 20, -74, -90 * up - 10, 1.2); braco(18, -42, 58, -50 - up * 20, 72, -90 * up - 10, 1.2); }
+    else {
+      braco(-20, -42, -40, 0, -30 + Math.sin(t * 2) * 4, 34, .8);   // braço de trás, solto
+      if (prep) braco(18, -42, 40, -90, 30, -118, 1.2);
+      else if (mergulha) braco(18, -42, 60, -30, 86, 10, 1);
+      else if (T === 'dardos') braco(18, -42, 50, -50, 78, -44, b.feito ? 1.3 : .7);
+      else braco(18, -42, 40, 0, 32 + Math.sin(t * 2 + 1) * 4, 36, .8);
+    }
+    // máscara de porcelana branca, olhos vazios e cara triste
+    ctx.fillStyle = '#f2efe8'; ctx.beginPath(); ctx.ellipse(6, -60, 14, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(160,150,170,.5)'; ctx.beginPath(); ctx.ellipse(1, -56, 8, 14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#05030a';
+    ctx.beginPath(); ctx.ellipse(1, -64, 3.5, 5, -.3, 0, Math.PI * 2); ctx.ellipse(13, -64, 3.5, 5, .3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#05030a'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-2, -71); ctx.lineTo(4, -69); ctx.moveTo(16, -71); ctx.lineTo(10, -69); ctx.stroke();   // sobrancelhas tristes
+    ctx.beginPath(); ctx.arc(7, -46, 4, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();   // boca triste
+    if (enraged(b) || fraco) { ctx.strokeStyle = '#3a3040'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(10, -78); ctx.lineTo(7, -68); ctx.lineTo(11, -60); ctx.lineTo(8, -50); ctx.stroke(); }   // rachadura
+  }
+
+  return {
+    enraged,
+    criar(cfg) {
+      return { cfg, x: ARENA.x0 + 700, y: ALTO, face: -1, fire: cfg.vida, max: cfg.vida, state: 'espera', st: 0, flash: 0, dead: false, deadT: 0,
+        passo: 0, feito: 0, dardos: [], caldeiroes: [], pesadeloT: 0, pesadeloMax: 1, alpha: .3, hx: 0, hy: 0, mergulho: null };
+    },
+    atualizar(b, dt) {
+      b.st += dt; b.flash = Math.max(0, b.flash - dt); b.pesadeloT = Math.max(0, b.pesadeloT - dt);
+      const D = b.cfg.dano, fur = enraged(b), sp = fur ? 1.25 : 1, pcx = player.x + player.w / 2, pcy = player.y + player.h / 2;
+      for (const d of b.dardos) {   // dardos envenenados
+        d.x += d.vx * dt; d.y += d.vy * dt; d.vida -= dt;
+        if (!b.dead && circleRect(d.x, d.y, 5, player)) { hurtPlayer(D.dardo, d.x, D.venenoSeg); d.vida = 0; }
+        if (d.y > GROUND - 2) { d.vida = 0; burst(d.x, GROUND - 4, 5, ['#9dff6a', '#4a8a2a'], 80, .3); }
+      }
+      b.dardos = b.dardos.filter(d => d.vida > 0);
+      for (const c of b.caldeiroes) {   // o chão borbulha (aviso) e depois sobe a coluna de veneno
+        c.t += dt;
+        if (c.t > .9 && c.t < 1.7 && !b.dead && overlap(player, { x: c.x - 30, y: GROUND - 180, w: 60, h: 180 })) hurtPlayer(D.caldeirao, c.x, D.venenoSeg);
+        if (Math.random() < dt * (c.t > .9 ? 50 : 14)) particles.push({ x: c.x + rnd(-26, 26), y: GROUND - (c.t > .9 ? rnd(0, 170) : 4), vx: rnd(-10, 10), vy: rnd(-120, -40), life: .6, max: .6, c: Math.random() < .5 ? '#9dff6a' : '#d6ffb0', s: rnd(2, 5), g: -30 });
+      }
+      b.caldeiroes = b.caldeiroes.filter(c => c.t < 1.9);
+
+      if (b.dead) {   // fraco: a máscara racha, ele cai devagar e vira névoa; cai o prêmio
+        b.deadT += dt; b.pesadeloT = 0;
+        b.y = Math.min(GROUND - 90, b.y + 40 * dt);
+        b.alpha = 1 - clamp((b.deadT - 1.6) / 1.2, 0, 1);
+        if (Math.random() < dt * 30) particles.push({ x: b.x + rnd(-40, 40), y: b.y + rnd(-60, 60), vx: rnd(-20, 20), vy: rnd(-60, -20), life: 1, max: 1, c: Math.random() < .5 ? '#5a3a9a' : '#9fe7ff', s: rnd(2, 4), g: -10 });
+        if (b.deadT > 2.6 && !pendant) pendant = { x: b.x, y: b.y, vy: 0, t: 0 };
+        b.hx = b.x + 6; b.hy = b.y - 60;
+        return;
+      }
+      const T = b.state;
+      if (T === 'espera') {   // longe, meio transparente, esperando o herói entrar
+        b.y = ALTO + Math.sin(time * 1.5) * 10; b.alpha = .3 + Math.sin(time * 2) * .08;
+      } else if (T === 'enter') {
+        b.alpha = Math.min(1, .3 + b.st);
+        if (b.st < dt * 1.5) { floatText(b.x - 50, b.y - 140, 'Durma bem...', '#c9a0ff'); shake = .3; }
+        if (b.st > 1.6) volta(b);
+      } else if (T === 'flutua') {   // fica no alto, a uns 260 px do herói
+        b.face = pcx < b.x ? -1 : 1;
+        const alvo = clamp(pcx + (pcx < b.x ? 260 : -260), ARENA.x0 + 120, ARENA.x1 - 120);
+        b.x += clamp(alvo - b.x, -120 * sp * dt, 120 * sp * dt);
+        b.y += (ALTO + Math.sin(time * 2) * 14 - b.y) * Math.min(1, dt * 3);
+        if (b.st > (fur ? 1.1 : 1.7)) proximo(b);
+      } else if (T === 'arranhao') {   // sobe um pouco com a garra erguida, mergulha no herói e fica embaixo um tempo
+        const prep = .65 / sp;
+        if (b.st < prep) { b.face = pcx < b.x ? -1 : 1; b.y += (ALTO - 30 - b.y) * Math.min(1, dt * 4); }
+        else {
+          if (!b.mergulho) b.mergulho = { x0: b.x, y0: b.y, x1: clamp(pcx - b.face * 30, ARENA.x0 + 60, ARENA.x1 - 60), y1: GROUND - 84, acertou: false };
+          const M = b.mergulho, k = clamp((b.st - prep) / .45, 0, 1);
+          b.x = M.x0 + (M.x1 - M.x0) * ease(k); b.y = M.y0 + (M.y1 - M.y0) * ease(k);
+          if (k < 1 && !M.acertou && overlap(player, { x: b.x + (b.face > 0 ? 0 : -90), y: b.y - 40, w: 90, h: 100 })) { M.acertou = true; hurtPlayer(D.arranhao, b.x); }
+          if (b.st > prep + 1.5) volta(b);   // depois do mergulho fica 1 s embaixo: a chance de bater
+        }
+      } else if (T === 'dardos') {
+        b.face = pcx < b.x ? -1 : 1;
+        if (b.st > .55 / sp && !b.feito) {
+          b.feito = 1;
+          const n = fur ? 5 : 3, ox = b.x + b.face * 60, oy = b.y - 44, a0 = Math.atan2(pcy - oy, pcx - ox);
+          for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * .17; b.dardos.push({ x: ox, y: oy, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, vida: 2.5, a }); }
+        }
+        if (b.st > 1.3) volta(b);
+      } else if (T === 'caldeirao') {
+        if (b.st > .6 / sp && !b.feito) {
+          b.feito = 1; b.caldeiroes.push({ x: pcx, t: 0 });
+          if (fur) b.caldeiroes.push({ x: clamp(pcx + (Math.random() < .5 ? -220 : 220), ARENA.x0 + 60, ARENA.x1 - 60), t: -.3 });
+        }
+        if (b.st > 1.5) volta(b);
+      } else if (T === 'pesadelo') {
+        if (b.st > .8 && !b.feito) { b.feito = 1; b.pesadeloT = b.pesadeloMax = fur ? 6 : 4.5; shake = .4; }
+        if (b.st > 1.6) volta(b);
+      }
+      if (T !== 'enter' && T !== 'espera' && overlap(player, corpo(b))) hurtPlayer(D.corpo, b.x);
+      b.hx = b.x + b.face * 6; b.hy = b.y - 60;
+      if (Math.random() < dt * 10) particles.push({ x: b.x + rnd(-40, 40), y: b.y + 60 + rnd(-10, 10), vx: rnd(-20, 20), vy: rnd(-30, -5), life: .8, max: .8, c: Math.random() < .5 ? '#2a1a4a' : '#3a1226', s: rnd(3, 6), g: 0 });
+    },
+    acertoCirculo(b, x, y, r) {
+      if (b.dead) return null;
+      if (Math.hypot(x - b.hx, y - b.hy) < 18 + r) return { x: b.hx, y: b.hy, mult: 1.4 };
+      if (circleRect(x, y, r, corpo(b))) return { x, y, mult: 1 };
+      return null;
+    },
+    acertoRet(b, rr) {
+      if (b.dead) return null;
+      if (circleRect(b.hx, b.hy, 18, rr)) return { x: b.hx, y: b.hy, mult: 1.4 };
+      const c = corpo(b);
+      if (overlap(rr, c)) return { x: clamp(rr.x + rr.w / 2, c.x, c.x + c.w), y: rr.y + rr.h / 2, mult: 1 };
+      return null;
+    },
+    luzes(b) {
+      const L = b.alpha > .05 ? [[b.x, b.y - 20, 190 * b.alpha, '120,90,220']] : [];
+      for (const c of b.caldeiroes) L.push([c.x, GROUND - (c.t > .9 ? 90 : 10), c.t > .9 ? 170 : 70, '120,255,90']);
+      for (const d of b.dardos) L.push([d.x, d.y, 50, '150,255,110']);
+      return L;
+    },
+    desenhar(b) {
+      for (const c of b.caldeiroes) {   // aviso no chão e a coluna de veneno
+        const x = c.x - camX; if (c.t < 0) continue;
+        if (c.t < .9) {
+          const k = c.t / .9, im = layer(FASE.fundo, 'caldeirao');
+          ctx.fillStyle = `rgba(120,255,90,${.25 + .25 * Math.sin(time * 20)})`; ctx.beginPath(); ctx.ellipse(x, GROUND + 2, 36, 7, 0, 0, Math.PI * 2); ctx.fill();
+          if (im) { ctx.save(); ctx.beginPath(); ctx.rect(x - 60, GROUND - 200, 120, 206); ctx.clip(); ctx.drawImage(im, Math.round(x - im.naturalWidth / 2), Math.round(GROUND + 8 - im.naturalHeight * ease(k))); ctx.restore(); }
+        } else {
+          const a = clamp(1 - (c.t - 1.5) / .4, 0, 1), g = ctx.createLinearGradient(0, GROUND - 180, 0, GROUND);
+          g.addColorStop(0, 'rgba(150,255,110,0)'); g.addColorStop(.3, `rgba(130,255,90,${.55 * a})`); g.addColorStop(1, `rgba(90,200,60,${.8 * a})`);
+          ctx.fillStyle = g; ctx.fillRect(x - 28 + Math.sin(time * 30) * 2, GROUND - 180, 56, 180);
+        }
+      }
+      if (b.alpha > 0) {
+        const S = b.cfg.sprite && sprite(b.cfg.sprite);
+        ctx.save(); ctx.globalAlpha = b.alpha;
+        if (b.flash > 0) ctx.filter = 'brightness(2.2)';
+        const anim = b.dead ? 'fraco' : { espera: 'flutuar', enter: 'pesadelo', flutua: 'flutuar', arranhao: 'arranhao', dardos: 'dardos', caldeirao: 'caldeirao', pesadelo: 'pesadelo' }[b.state];
+        if (S && temAnim(S, anim)) drawFrame(S, anim, b.dead ? Math.min(b.deadT * 4, 3.99) : time * 8, b.x - camX, b.y + 80, b.face);
+        else { ctx.translate(Math.round(b.x - camX), Math.round(b.y)); ctx.scale(b.face, 1); figura(b); }
+        ctx.restore();
+      }
+      for (const d of b.dardos) {   // dardo: agulha com pena verde
+        ctx.save(); ctx.translate(d.x - camX, d.y); ctx.rotate(d.a);
+        ctx.fillStyle = '#d6d8e6'; ctx.fillRect(-2, -1, 14, 2);
+        ctx.fillStyle = '#7dff4a'; ctx.beginPath(); ctx.moveTo(-2, 0); ctx.lineTo(-10, -4); ctx.lineTo(-8, 0); ctx.lineTo(-10, 4); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    },
+  };
+})();
+
+const CHEFE = CHEFE_CFG ? CHEFES[CHEFE_CFG.tipo] : null;   // (2026-11-28) a caverna acordada não tem chefe
 
 function startBoss() {
   encontrar(FASE_ID);
@@ -2211,6 +2423,13 @@ function updatePlayer(dt) {
   let jumpHeld = JUMP_KEYS.some(k => keys[k]) || held('jump');
   if (DEMO) { const f = demoInput(dt); left = f.left; right = f.right; jumpHeld = true; }
 
+  if (boss && boss.pesadeloT > 0) [left, right] = [right, left];   // pesadelo do Fobétor: os lados se invertem
+  if (downPressed && podeDormir()) dormir();
+  if (sono) {   // dormindo na fogueira: depois de escurecer, a fase do sonho
+    sono.t += dt; p.vx = 0; p.inv = 99;
+    if (sono.t > 3.4 && !sono.foi) { sono.foi = true; lembrar('fase', FASE.dormir); location.search = '?heroi=' + HEROI_ID + '&fase=' + FASE.dormir + '&play'; }
+    return;
+  }
   const dir = (right ? 1 : 0) - (left ? 1 : 0);
   if (p.noFeno && ficarNoFeno(p, dir, dt)) return;
   if (dir) p.face = dir;
@@ -2281,7 +2500,7 @@ function updatePlayer(dt) {
     floatText(CHECKS[i] - 60, GROUND - 110, 'Altar aceso · vida restaurada', '#ffe08a');
     break;
   }
-  for (const hz of HAZARDS) if (overlap(p, hz)) hurtPlayer(6, hz.x + hz.w / 2);
+  for (const hz of HAZARDS) if (overlap(p, hz)) hurtPlayer(CALDEIRAO ? 8 : 6, hz.x + hz.w / 2, CALDEIRAO ? 3 : 0);
 
   if (p.poison > 0) {
     p.poison -= dt; p.hp -= 2.5 * dt;
@@ -2344,6 +2563,65 @@ function damageEnemy(e, dmg, kind) {
   }
 }
 // Mímico: dorme como um baú; acorda (treme) quando o herói chega perto e pula atrás dele
+// mão de sombra (sonho do Fobétor, 2026-11-28): fica embaixo do chão (só a mancha escura aparece); quando o herói
+// chega perto ela surge, agarra para a frente, fica um pouco balançando (dá para bater) e afunda de novo
+const MAO_H = 96;
+function atualizarMao(e, dt) {
+  e.t += dt;
+  const pcx = player.x + player.w / 2, d = pcx - (e.base + e.w / 2), sm = k => k * k * (3 - 2 * k);
+  if (e.estado === 'escondida') {
+    e.y = GROUND + 10; e.x = e.base; e.espera -= dt;
+    if (e.espera <= 0 && Math.abs(d) < 160 && player.y + player.h > GROUND - 160 && !escondido()) { e.estado = 'surgir'; e.t = 0; e.face = d < 0 ? -1 : 1; }
+  } else if (e.estado === 'surgir') {
+    e.y = GROUND + 10 - (MAO_H + 10) * sm(Math.min(1, e.t / .55));
+    if (e.t > .55) { e.estado = 'agarrar'; e.t = 0; }
+  } else if (e.estado === 'agarrar') {
+    e.y = GROUND - MAO_H;
+    if (e.t < .35) e.x = clamp(e.x + e.face * 170 * dt, e.base - 60, e.base + 60);
+    if (e.t > .6) { e.estado = 'parada'; e.t = 0; }
+  } else if (e.estado === 'parada') {
+    e.y = GROUND - MAO_H;
+    if (e.t > 1.4) { e.estado = 'sumir'; e.t = 0; }
+  } else if (e.estado === 'sumir') {
+    e.y = GROUND - MAO_H + (MAO_H + 10) * sm(Math.min(1, e.t / .5));
+    if (e.t > .5) { e.estado = 'escondida'; e.t = 0; e.espera = 1.6; }
+  }
+}
+function drawMao(e, x) {
+  const bx = e.base + e.w / 2 - camX;
+  // a mancha de sombra no chão (aviso de onde ela sai)
+  ctx.fillStyle = 'rgba(8,4,16,.7)'; ctx.beginPath(); ctx.ellipse(bx, GROUND + 2, 40, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(120,80,200,.25)'; ctx.beginPath(); ctx.ellipse(bx, GROUND + 2, 28 + Math.sin(time * 3 + e.base) * 4, 5, 0, 0, Math.PI * 2); ctx.fill();
+  if (Math.random() < .06) particles.push({ x: e.base + e.w / 2 + rnd(-24, 24), y: GROUND - 2, vx: rnd(-6, 6), vy: rnd(-40, -20), life: .9, max: .9, c: '#4a3480', s: rnd(2, 4), g: 0 });
+  if (e.estado === 'escondida') return;
+  const S = sprite('inimigos/mao_sombra'), cx = x + e.w / 2, topo = e.y;
+  ctx.save(); ctx.beginPath(); ctx.rect(-50, -600, W + 100, GROUND + 4 + 600); ctx.clip();   // sai de dentro do chão
+  if (e.flash > 0) ctx.filter = 'brightness(2.2)';
+  const anim = { surgir: 'surgir', agarrar: 'agarrar', parada: 'parado', sumir: 'sumir' }[e.estado];
+  const dur = { surgir: .55, agarrar: .6, sumir: .5 }[e.estado];
+  if (S && temAnim(S, anim)) {
+    const n = S.quadros[anim].length, tq = dur ? Math.min(.999, e.t / dur) * n : time * 7;
+    drawFrame(S, anim, tq, cx, GROUND + 4, e.face);
+  } else {   // desenhada pelo jogo: braço de fumaça preta, mão com garras e dois olhinhos verde-água
+    const f = e.face, sway = Math.sin(time * 3 + e.base) * 5, fecha = e.estado === 'agarrar' ? Math.min(1, e.t / .3) : e.estado === 'parada' ? .3 + Math.sin(time * 6) * .15 : 0;
+    const hx = cx + sway + f * 8, hy = topo + 22;
+    ctx.fillStyle = '#120a1c'; ctx.strokeStyle = '#3a2458'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - 14, GROUND + 4);
+    ctx.quadraticCurveTo(cx - 16 + sway * .5, (topo + GROUND) / 2, hx - 12, hy + 8);
+    ctx.lineTo(hx + 12, hy + 8); ctx.quadraticCurveTo(cx + 16 + sway * .5, (topo + GROUND) / 2, cx + 14, GROUND + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(hx, hy, 17, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 4; k++) {   // dedos compridos que abrem e fecham
+      const a = -Math.PI / 2 + f * (-.9 + k * .45) * (1 - fecha * .6), L = 26 - Math.abs(k - 1.5) * 3;
+      const mx = hx + Math.cos(a) * L * .6, my = hy - 6 + Math.sin(a) * L * .6, ex = hx + Math.cos(a + f * fecha * 1.2) * L, ey = hy - 6 + Math.sin(a + f * fecha * 1.2) * L;
+      ctx.strokeStyle = '#120a1c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(hx, hy - 4); ctx.lineTo(mx, my); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = '#8f86a8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex - Math.cos(a) * 4, ey - Math.sin(a) * 4); ctx.lineTo(ex + Math.cos(a) * 3, ey + Math.sin(a) * 3); ctx.stroke();
+    }
+    ctx.fillStyle = '#5fffe0'; ctx.fillRect(Math.round(hx - 7), Math.round(hy + 1), 4, 3); ctx.fillRect(Math.round(hx + 3), Math.round(hy + 1), 4, 3);
+    ctx.lineCap = 'butt';
+  }
+  ctx.filter = 'none'; ctx.restore();
+}
 function atualizarMimico(e, dt) {
   e.t += dt;
   const pcx = player.x + player.w / 2, ex = e.x + e.w / 2, chao = SALA ? SALA.chao : GROUND;
@@ -2393,6 +2671,7 @@ function update(dt) {
       if (e.x < e.x1) { e.x = e.x1; e.vx = Math.abs(e.vx); }
       if (e.x > e.x2) { e.x = e.x2; e.vx = -Math.abs(e.vx); }
     } else if (e.T.mov === 'mimico') atualizarMimico(e, dt);
+    else if (e.T.mov === 'mao') atualizarMao(e, dt);
     else { e.t += dt; e.x = e.bx + Math.sin(e.t * .8) * 90; e.y = e.by + Math.sin(e.t * 2.1) * 35; }
     if (e.T.paz) {   // não ataca; encostar deixa com 1 de vida; a investida só vem se for atacado
       if (overlap(player, e)) {
@@ -2404,7 +2683,7 @@ function update(dt) {
           } else umDeVida(e.x + e.w / 2, e.tipo === 'pombo' ? 'O pombo te derrubou!' : 'O besouro te empurrou!');
         }
       }
-    } else if (overlap(player, e) && e.estado !== 'dorme') hurtPlayer(e.T.dano, e.x + e.w / 2);
+    } else if (overlap(player, e) && e.estado !== 'dorme' && !(e.T.mov === 'mao' && e.estado !== 'agarrar' && e.estado !== 'parada')) hurtPlayer(e.T.dano, e.x + e.w / 2);
   }
   enemies = enemies.filter(e => !e.dead);
 
@@ -2438,9 +2717,9 @@ function update(dt) {
   }
   fireballs = fireballs.filter(f => f.life > 0 && f.x > ARENA.x0 - 200 && f.x < ARENA.x1 + 200);
 
-  if (!bossActive && !bossDefeated && player.x > FASE.gatilhoChefe) startBoss();
+  if (CHEFE && !bossActive && !bossDefeated && player.x > FASE.gatilhoChefe) startBoss();
   // o chefe já fica na arena esperando: criado quando o herói chega perto (antes da placa)
-  if (!boss && !bossDefeated && player.x > ARENA.x0 - 1500) boss = CHEFE.criar(CHEFE_CFG);
+  if (CHEFE && !boss && !bossDefeated && player.x > ARENA.x0 - 1500) boss = CHEFE.criar(CHEFE_CFG);
   const chefeVisivel = boss && (bossActive || boss.state === 'espera');
   if (chefeVisivel) CHEFE.atualizar(boss, dt);
   banner = Math.max(0, banner - dt);
@@ -2529,7 +2808,7 @@ function menuKey(code) {
 // Os locais vêm de MAPA (dados/mapa.js). Só os que têm fase ficam liberados; os outros mostram
 // um cadeado. Toque num marcador para ver o cartão; "Entrar" abre a fase.
 const LOCAIS = (window.MAPA && MAPA.locais) || [];
-let mapaSel = Math.max(0, LOCAIS.findIndex(l => l.fase === FASE_ID));
+let mapaSel = Math.max(0, LOCAIS.findIndex(l => l.fase === FASE_ID || l.depois === FASE_ID));
 const mapaImgs = {};
 function imgLocal(l) {
   if (!mapaImgs[l.id] && typeof Image === 'function') { const im = new Image(); im.src = l.img; mapaImgs[l.id] = im; }
@@ -2972,8 +3251,8 @@ function faixas() {
   fog.addColorStop(0, 'rgba(120,60,40,0)'); fog.addColorStop(1, 'rgba(120,60,40,.35)');
   gl.fillStyle = fog; gl.fillRect(0, 300, L.width, H - 300);
   const M = nova(parM), gm = M.getContext('2d');
-  pinta(gm, tom(perto, '26,12,22', .3), GROUND + 6, 360, .37);
-  pinta(gm, perto, GROUND + 10, 430);
+  if (!FASE.pertoAltura) pinta(gm, tom(perto, '26,12,22', .3), GROUND + 6, 360, .37);
+  pinta(gm, perto, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);   // caverna: paredes da tela inteira
   return (faixasProntas = { longe: L, meio: M, parL, parM });
 }
 // cópia escurecida (ou tingida) de uma camada, guardada para não refazer a cada quadro
@@ -3004,6 +3283,11 @@ function drawChao() {
 function drawFrente() {
   // primeiro plano em pixel (blocos de 4 px): moitas escuras embaixo e cipós pendurados no alto
   const par = 1.3, B = 4;
+  if (FASE.semFrente) {   // caverna e sonho (2026-11-28): sem moitas e cipós da floresta; só uma sombra embaixo
+    const g = ctx.createLinearGradient(0, H - 60, 0, H);
+    g.addColorStop(0, 'rgba(4,2,6,0)'); g.addColorStop(1, 'rgba(4,2,6,.7)');
+    ctx.fillStyle = g; ctx.fillRect(0, H - 60, W, 60); return;
+  }
   ctx.fillStyle = PASTO ? '#0b160a' : '#08040b';
   if (PASTO) {
     drawMoitas(); drawEnemies(true); drawCapim(true);
@@ -3073,6 +3357,12 @@ function drawBackground() {
     ctx.drawImage(ceu, x0, 0, w, ceu.naturalHeight * k);
     ctx.imageSmoothingEnabled = true;
     if (FASE.luaNoCeu) luaTela = [x0 + FASE.luaNoCeu[0] * w, FASE.luaNoCeu[1] * ceu.naturalHeight * k];
+    if (FASE.soCeu) {   // (2026-11-28) sonho: o fundo inteiro é uma pintura só; névoa verde subindo
+      const g = ctx.createLinearGradient(0, 260, 0, H);
+      g.addColorStop(0, 'rgba(40,120,100,0)'); g.addColorStop(1, 'rgba(40,120,100,.28)');
+      ctx.fillStyle = g; ctx.fillRect(0, 260, W, H - 260);
+      return;
+    }
   } else {
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, C.ceu[0]); g.addColorStop(.55, C.ceu[1]); g.addColorStop(.8, C.ceu[2]); g.addColorStop(1, C.ceu[3]);
@@ -3103,8 +3393,8 @@ function drawBackground() {
   }
   if (fx) { /* troncos já estão na faixa do meio */ }
   else if (perto) {
-    tiled(tom(perto, '26,12,22', .3), .48, GROUND + 6, 360, .37);   // troncos do meio
-    tiled(perto, .62, GROUND + 10, 430);
+    if (!FASE.pertoAltura) tiled(tom(perto, '26,12,22', .3), .48, GROUND + 6, 360, .37);   // troncos do meio
+    tiled(perto, .62, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);
   }
   else for (const t of MID) {
     const x = t.x - camX * .6; const sx = ((x % 9000) + 9000) % 9000 - 200; if (sx < -120 || sx > W + 120) continue;
@@ -3512,7 +3802,7 @@ function drawObjetos() {
     const im = layer(FASE.fundo, o.tipo), O = OBJETOS_PASTO[o.tipo]; if (!im || !O) continue;
     // medidas em px da arte em pixel (a tela é o dobro); a arte lisa (sem pixel art, 2026-11-21) tem o dobro de linhas: k = 2
     const k = im.naturalHeight / (O.hi || O.h), sx = (O.corte || 0) * k, sw = O.corte ? O.w * k : im.naturalWidth, sh = Math.min(O.h * k, im.naturalHeight);
-    const w = Math.round(sw * 2 / k), h = Math.round(sh * 2 / k), x = Math.round(o.x - camX), yB = GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
+    const w = Math.round(sw * 2 / k), h = Math.round(sh * 2 / k), x = Math.round(o.x - camX), yB = o.y !== undefined ? o.y + h : GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
     ctx.imageSmoothingEnabled = k < 1.5 ? false : true; ctx.drawImage(im, sx, 0, sw, sh, x, yB - h, w, h); ctx.imageSmoothingEnabled = true;
   }
 }
@@ -4171,6 +4461,50 @@ function drawBaus() {
 const relevoDe = b => (Math.abs(b.y - GROUND) < 2 ? relevo(b.x) : 0);
 const caiGalho = b => perfilGalho.get(Math.floor(b.x / 4) * 4 + '|' + b.y) || 0;   // baú em cima de galho: desce com ele
 
+// ---------- fogueira: o altar da caverna (2026-11-28). Acende quando o herói chega; ↓ ali = dormir ----------
+const FOGUEIRA_I = FASE.fogueira !== undefined ? CHECKS.indexOf(FASE.fogueira) : -1;
+function drawFogueira(i) {
+  const c = FASE.fogueira, x = Math.round(c - camX); if (x < -200 || x > W + 200) return;
+  const im = layer(FASE.fundo, 'fogueira'), lit = i <= checkpoint;
+  // o centro do círculo de pedras fica em 42% da largura e 52% da altura da imagem
+  const w = im ? im.naturalWidth : 260, h = im ? im.naturalHeight : 110, x0 = x - Math.round(w * .42), y0 = GROUND + 34 - h;
+  if (im) ctx.drawImage(im, x0, y0);
+  else { ctx.fillStyle = '#6a6470'; for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * 44, y0 + 60 + Math.sin(a) * 14, 12, 8, 0, 0, Math.PI * 2); ctx.fill(); } }
+  const fy = y0 + Math.round(h * .5);
+  if (lit) {
+    if (!drawFogo(x, fy, 110, 3)) for (let k = -16; k <= 16; k += 16) flame(x + k, fy, 22, 46 + Math.sin(time * 9 + k) * 8, time * 12 + k);
+    if (Math.random() < .3) particles.push({ x: c + rnd(-14, 14), y: fy - 30, vx: rnd(-12, 12), vy: rnd(-90, -50), life: 1, max: 1, c: Math.random() < .5 ? '#ffb347' : '#ffe28a', s: 2, g: -10 });
+  } else if (Math.random() < .05) particles.push({ x: c + rnd(-10, 10), y: fy - 4, vx: 0, vy: -30, life: .8, max: .8, c: '#ff7a2e', s: 2, g: 0 });   // brasas
+}
+let sono = null;   // dormindo na fogueira: a tela escurece e o jogo segue para o sonho (FASE.dormir)
+const podeDormir = () => !!FASE.dormir && FOGUEIRA_I >= 0 && !sono && altarPerto() === FOGUEIRA_I;
+function dormir() {
+  sono = { t: 0 }; player.vx = 0; player.inv = 99; pointers.clear();
+  floatText(player.x - 110, player.y - 40, 'Vocês adormecem perto do fogo...', '#cfe8ff');
+}
+function drawSono() {
+  if (!sono) return;
+  const a = clamp(sono.t / 2.6, 0, 1);
+  ctx.fillStyle = `rgba(4,3,10,${a})`; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center'; ctx.font = 'bold 26px Cinzel, serif';
+  for (let k = 0; k < 3; k++) {
+    const t = (sono.t * .8 + k / 3) % 1;
+    ctx.fillStyle = `rgba(207,232,255,${(1 - t) * (1 - a * .5)})`;
+    ctx.fillText('z', player.x + 30 + t * 30 + k * 6 - camX, player.y - 10 - t * 70 - camY);
+  }
+  if (sono.t > 1.6) { ctx.globalAlpha = clamp((sono.t - 1.6) / .8, 0, 1); ctx.fillStyle = '#c9a0ff'; ctx.font = 'italic 24px "Crimson Pro", serif'; ctx.fillText('...e o sonho começa a mudar.', W / 2, H / 2); ctx.globalAlpha = 1; }
+}
+// pesadelo do Fobétor: tudo escuro em volta do herói (e os controles invertidos, em updatePlayer)
+function drawPesadelo() {
+  const t = boss && boss.pesadeloT; if (!t) return;
+  const a = clamp(t / .5, 0, 1) * clamp((boss.pesadeloMax - t) / .4, 0, 1) * .92, cx = player.x + player.w / 2 - camX, cy = player.y + player.h / 2 - camY;
+  const g = ctx.createRadialGradient(cx, cy, 60, cx, cy, 230);
+  g.addColorStop(0, 'rgba(10,4,20,0)'); g.addColorStop(1, `rgba(10,4,20,${a})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(201,160,255,${.6 * a})`; ctx.textAlign = 'center'; ctx.font = 'bold 18px Cinzel, serif';
+  ctx.fillText('Pesadelo: os lados se invertem!', W / 2, 92);
+}
+
 function drawWorld() {
   const C = FASE.cores, chao = layer(FASE.fundo, 'chao');
   if (chao && !groundPattern) groundPattern = ctx.createPattern(chao, 'repeat');
@@ -4232,6 +4566,13 @@ function drawWorld() {
   }
   for (const hz of HAZARDS) {
     const x = hz.x - camX; if (x > W || x + hz.w < 0) continue;
+    if (CALDEIRAO) {   // caldeirão de veneno (arte do Gemini em fundos/sonho; sem ela, desenhado aqui)
+      const im = layer(FASE.fundo, 'caldeirao'), cx = hz.x + hz.w / 2 - camX;
+      if (im) ctx.drawImage(im, Math.round(cx - im.naturalWidth / 2), GROUND + 8 - im.naturalHeight);
+      else { ctx.fillStyle = '#16141c'; ctx.beginPath(); ctx.ellipse(cx, GROUND - 26, 36, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#7dff4a'; ctx.beginPath(); ctx.ellipse(cx, GROUND - 52, 30, 7, 0, 0, Math.PI * 2); ctx.fill(); }
+      if (Math.random() < .2) particles.push({ x: hz.x + hz.w / 2 + rnd(-22, 22), y: GROUND - 74, vx: rnd(-10, 10), vy: rnd(-60, -30), life: .7, max: .7, c: Math.random() < .5 ? '#9dff6a' : '#d6ffb0', s: rnd(2, 4), g: -20 });
+      continue;
+    }
     if (FASE.perigoTipo === 'cardo') {   // cardos espinhentos no pasto
       const fr = quadroCardo(hz.w); ctx.imageSmoothingEnabled = false;
       ctx.drawImage(fr, Math.round(x) - 4, Math.round(GROUND + relevo(hz.x + hz.w / 2) - fr.height * 2 + 6), fr.width * 2, fr.height * 2);
@@ -4244,6 +4585,7 @@ function drawWorld() {
   const altar = sprite('objetos/altar') || SPR['objetos/altar'];
   const apagado = layer('objetos/altar', 'apagado'), aceso = layer('objetos/altar', 'aceso');
   if (apagado && aceso) CHECKS.forEach((c, i) => {
+    if (c === FASE.fogueira) return drawFogueira(i);
     const x = Math.round(c - camX); if (x < -80 || x > W + 80) return;
     const lit = i <= checkpoint, im = lit ? aceso : apagado, z = (altar && altar.pixel) || 2;
     const w = im.naturalWidth * z, h = im.naturalHeight * z, y = Math.round(GROUND + relevo(c) + 6 - h);
@@ -4255,6 +4597,7 @@ function drawWorld() {
     }
   });
   else CHECKS.forEach((c, i) => {
+    if (c === FASE.fogueira) return drawFogueira(i);
     if (i === 0) return;
     const x = c - camX; if (x < -20 || x > W + 20) return;
     ctx.fillStyle = '#5b4a3c'; ctx.fillRect(x, GROUND - 46, 4, 46);
@@ -4262,7 +4605,8 @@ function drawWorld() {
     ctx.beginPath(); ctx.arc(x + 2, GROUND - 50, 7, 0, Math.PI * 2); ctx.fill();
   });
   const placaS = SPR['objetos/placa'], placa = placaS && placaS.camadas && layer('objetos/placa', Object.keys(placaS.camadas)[0]);
-  if (placa) {
+  if (!CHEFE) { /* fase sem chefe: sem placa */ }
+  else if (placa) {
     const z = placaS.pixel || 2, w = placa.naturalWidth * z, h = placa.naturalHeight * z, px = ARENA.x0 + 40;
     const x = Math.round(px - camX - w / 2);
     if (x > -w && x < W + w) { ctx.imageSmoothingEnabled = false; ctx.drawImage(placa, x, Math.round(GROUND + relevo(px) + 4 - h), w, h); ctx.imageSmoothingEnabled = true; }
@@ -4473,7 +4817,8 @@ function luzes() {
   for (const o of shots) L.push([o.x - camX, o.y, 90, PODER.corLuz || '150,210,255', .5]);
   for (const b of fireballs) L.push([b.x - camX, b.y, 130, '255,140,40', .55]);
   for (const e of enemies) if (!e.dead && e.T.luz) { const anda = e.T.mov === 'patrulha' && e.y + e.h >= GROUND - 2; L.push([e.x + e.w / 2 - camX, e.y + e.h / 2 + (anda ? deslocDesenho(e.x + e.w / 2, true, null, 1).dy : 0), e.T.luz + f, e.T.corLuz || '255,150,60', .4]); }
-  if (FASE.perigoTipo !== 'cardo') for (const hz of HAZARDS) for (let x = hz.x + 25; x < hz.x + hz.w; x += 50) L.push([x - camX, GROUND - 10, 95 + f, '255,120,30', .4]);
+  if (CALDEIRAO) for (const hz of HAZARDS) L.push([hz.x + hz.w / 2 - camX, GROUND - 60, 110 + f, '120,255,90', .45]);
+  else if (FASE.perigoTipo !== 'cardo') for (const hz of HAZARDS) for (let x = hz.x + 25; x < hz.x + hz.w; x += 50) L.push([x - camX, GROUND - 10, 95 + f, '255,120,30', .4]);
   const comAltar = !!layer('objetos/altar', 'aceso');
   CHECKS.forEach((c, i) => {
     if (comAltar) L.push([c - camX, GROUND - 40, i <= checkpoint ? 150 + f : 55, i <= checkpoint ? '255,205,110' : null, .5]);
@@ -4481,7 +4826,7 @@ function luzes() {
   });
   if (boss && (bossActive || boss.state === 'espera') && CHEFE.luzes) for (const [x, y, r, cor] of CHEFE.luzes(boss)) L.push([x - camX, y, r, cor, .45]);
   if (pendant) L.push([pendant.x - camX, pendant.y, 120, OURO ? '255,220,120' : '220,230,255', .45]);
-  if (SPR['objetos/placa']) L.push([ARENA.x0 + 40 - camX, GROUND - 40, 80 + f, '255,130,50', .35]);
+  if (CHEFE && SPR['objetos/placa']) L.push([ARENA.x0 + 40 - camX, GROUND - 40, 80 + f, '255,130,50', .35]);
   for (const b of baus) L.push([b.x - camX, b.y - 10, b.aberto ? 110 : 70, '255,210,90', b.aberto ? .5 : .3]);
   for (const e of enemies) if (e.T.mov === 'mimico') L.push([e.x + e.w / 2 - camX, e.y + e.h - 10, e.estado === 'dorme' ? 70 : 90, e.estado === 'dorme' ? '255,210,90' : '255,90,70', .3]);
   for (const d of drops) L.push([d.x - camX, d.y, 110, '255,220,120', .5]);
@@ -4724,12 +5069,13 @@ function drawEnemies(frente = false) {
   for (const e of enemies) {
     if (!!e.T.paz !== frente) continue;   // besouro grande: desenhado depois do mato alto (drawFrente)
     const x = e.x - camX; if (x < -e.w - 60 || x > W + 60) continue;
-    if (x > 0 && x < W && e.estado !== 'dorme') encontrar(e.tipo);   // o mímico dormindo ainda é "um baú"
+    if (x > 0 && x < W && e.estado !== 'dorme' && e.estado !== 'escondida') encontrar(e.tipo);   // o mímico dormindo ainda é "um baú"
     const anda = e.T.mov === 'patrulha' && e.y + e.h >= GROUND - 2;
     const dE = anda ? deslocDesenho(e.x + e.w / 2, true, null, 1).dy : 0;
     ctx.save(); ctx.translate(0, Math.round(dE));
     const S = e.T.sprite ? sprite(e.T.sprite) : null;
     if (e.T.mov === 'mimico') drawMimico(e, x);
+    else if (e.T.mov === 'mao') drawMao(e, x);
     else if (S) {
       const face = e.T.mov === 'patrulha' ? (e.vx > 0 ? 1 : -1) : (player.x > e.x ? 1 : -1);
       // besouro (PixelLab, 2026-11-21): andar; ao ser atacado, preparar (a cabeça desce e ele treme) e investida
@@ -4763,7 +5109,7 @@ function drawEnemies(frente = false) {
       ctx.fillStyle = '#fff1c2'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
     }
     // (Erick, 2026-11-21) sem o retângulo branco do tamanho da caixa de colisão: quem pisca é o próprio desenho
-    if (e.hp < e.max && !e.T.paz) {
+    if (e.hp < e.max && !e.T.paz && e.estado !== 'escondida') {
       ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, e.y - 14, e.w, 4);
       ctx.fillStyle = '#ffb36b'; ctx.fillRect(x, e.y - 14, e.w * e.hp / e.max, 4);
     }
@@ -5150,6 +5496,7 @@ function botaoMochilaAltar() {
   const i = altarPerto(); if (i < 0) return null;
   return { x: Math.round(CHECKS[i] - camX) - 58, y: GROUND - 150 - Math.round(camY), w: 116, h: 32 };
 }
+const botaoDormir = () => { const B = botaoMochilaAltar(); return B && { ...B, y: B.y - 40 }; };
 function drawDicaAltar() {
   const B = botaoMochilaAltar(); if (!B) return;
   const a = .75 + Math.sin(time * 3) * .2;
@@ -5158,6 +5505,11 @@ function drawDicaAltar() {
   ctx.strokeStyle = '#c9a24e'; ctx.lineWidth = 1.2; ctx.stroke();
   ctx.fillStyle = '#f5d48a'; ctx.textAlign = 'center'; ctx.font = 'bold 14px Cinzel, serif';
   ctx.fillText(showTouch ? 'Mochila' : '↑ Mochila', B.x + B.w / 2, B.y + 21);
+  if (podeDormir()) {   // fogueira da caverna: dormir leva ao sonho
+    const D = botaoDormir();
+    ctx.fillStyle = 'rgba(14,10,20,.78)'; roundRect(D.x, D.y, D.w, D.h, 9); ctx.fill(); ctx.strokeStyle = '#9a86d8'; ctx.stroke();
+    ctx.fillStyle = '#d8c8ff'; ctx.fillText(showTouch ? 'Dormir' : '↓ Dormir', D.x + D.w / 2, D.y + 21);
+  }
   ctx.restore();
 }
 let mochilaSel = 0, mochilaFlash = -9;
@@ -5267,8 +5619,8 @@ function drawIntroFase() {
   ctx.fillStyle = 'rgba(10,6,16,.66)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 40px Cinzel, serif'; ctx.fillText(FASE.nome, W / 2, 112);
-  const chefe = CHEFE_CFG.nome.charAt(0) + CHEFE_CFG.nome.slice(1).toLowerCase();
-  ctx.fillStyle = '#ece4d4'; ctx.font = '19px "Crimson Pro", serif'; ctx.fillText(`Guardião: ${chefe} · com ${HEROI.nome}`, W / 2, 146);
+  const chefe = CHEFE_CFG ? CHEFE_CFG.nome.charAt(0) + CHEFE_CFG.nome.slice(1).toLowerCase() : null;
+  ctx.fillStyle = '#ece4d4'; ctx.font = '19px "Crimson Pro", serif'; ctx.fillText(chefe ? `Guardião: ${chefe} · com ${HEROI.nome}` : `${FASE.subtitulo || ''} · com ${HEROI.nome}`, W / 2, 146);
   ctx.font = 'italic 17px "Crimson Pro", serif';
   const n = linhasTexto(FASE.descricao, 600);
   panel(W / 2 - 330, 172, 660, 62 + n * 22);
@@ -5389,7 +5741,8 @@ function draw() {
     const agora = performance.now() / 1000; fpsN++; if (agora - fpsT >= 1) { fps = Math.round(fpsN / (agora - fpsT)); fpsN = 0; fpsT = agora; }
     ctx.fillStyle = '#9f9'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(fps + ' fps', W - 12, 46);
   }
-  if (state === 'play') { drawBotaoPausa(); drawDicaAltar(); }
+  drawPesadelo(); drawSono();
+  if (state === 'play' && !sono) { drawBotaoPausa(); drawDicaAltar(); }
   if (state === 'mochila') drawMochila();
   if (state === 'pausa') drawPausa();
   if (state === 'intro') drawIntroFase();
