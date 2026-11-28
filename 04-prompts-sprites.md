@@ -1866,6 +1866,147 @@ desenho; o resto entra quando chegar.
 `web/locais/08-o-pasto-da-vaca-e-o-ovni.jpg` também é do pôr do sol. O prompt novo está em
 `03-prompts-imagens.md` (nº 08).
 
+## 4.15 Armas e equipamentos (PixelLab) — 2026-11-28
+
+Ícones dos itens da Mochila (`jogo/dados/itens.js`). Um por imagem, no **PixelLab → Create image**,
+**64×64**, fundo transparente. O jogo mostra o ícone na Mochila (até ~60 px) e, mais adiante, no chão quando
+o item aparece. Salvar em `img/sprites/objetos/itens/<id>.png` (nomes da tabela). Sem a imagem, o jogo
+desenha um ícone simples (espada, lança ou uma pedra dourada).
+
+Todos terminam com o mesmo trecho de estilo, para combinarem entre si:
+`Single item icon for a fantasy RPG inventory, centered, slight three-quarter view, 16-bit detailed
+pixel art, black outline, rich colors, transparent background, no text.`
+
+| Arquivo | Item |
+|---|---|
+| `espada.png` | Espada |
+| `lanca.png` | Lança |
+| `excalibur.png` | Excalibur |
+| `brasa.png` | Brasa eterna |
+| `ferradura.png` | Ferradura |
+| `bolha.png` | Bolha de ar |
+| `gibao.png` | Gibão de couro |
+| `chocalho.png` | Chocalho |
+| `pena.png` | Pena de grifo |
+| `trevo.png` | Trevo dourado |
+
+**Espada** (`espada.png`)
+```
+A short steel sword lying diagonally, blade pointing up-right: simple straight blade with a bright
+edge, a plain brass crossguard, a brown leather-wrapped grip and a round brass pommel. Simple and
+sturdy, a traveler's first weapon. Single item icon for a fantasy RPG inventory, centered, slight
+three-quarter view, 16-bit detailed pixel art, black outline, rich colors, transparent background,
+no text.
+```
+
+**Lança** (`lanca.png`; igual à que o jogo já desenha)
+```
+A spear lying diagonally, tip pointing up-right: a long wooden shaft, a small red cloth ribbon tied
+just below the head, and a leaf-shaped bronze spearhead with a bright edge. Single item icon for a
+fantasy RPG inventory, centered, slight three-quarter view, 16-bit detailed pixel art, black outline,
+rich colors, transparent background, no text.
+```
+
+**Excalibur** (`excalibur.png`)
+```
+A legendary longsword lying diagonally, blade pointing up-right: a long gleaming silver blade with a
+faint pale-blue glow and a thin engraved line down the middle, an ornate golden crossguard, a deep
+blue grip and a golden pommel with a small blue gem. Majestic and ancient. Single item icon for a
+fantasy RPG inventory, centered, slight three-quarter view, 16-bit detailed pixel art, black outline,
+rich colors, transparent background, no text.
+```
+
+**Brasa eterna** (`brasa.png`)
+```
+A small round clay pot with a cork lid half open, and inside it a glowing ember that never goes out:
+bright orange and yellow core, red edges, a few tiny sparks floating up. Warm light on the rim of the
+pot. Single item icon for a fantasy RPG inventory, centered, slight three-quarter view, 16-bit detailed
+pixel art, black outline, rich colors, transparent background, no text.
+```
+
+**Ferradura** (`ferradura.png`)
+```
+An old iron horseshoe, open side up, worn and slightly rusty, with its nail holes, still glowing a
+little red-hot on one end as if it came out of a fire, with a thin wisp of smoke. Single item icon for
+a fantasy RPG inventory, centered, slight three-quarter view, 16-bit detailed pixel art, black outline,
+rich colors, transparent background, no text.
+```
+
+**Bolha de ar** (`bolha.png`)
+```
+A magical air bubble the size of a fist: a clear sphere with a soft blue-green shimmer and a bright
+white highlight, a tiny swirl of fresh air inside and two little bubbles floating next to it, as if
+taken from the bottom of a lake. Single item icon for a fantasy RPG inventory, centered, 16-bit
+detailed pixel art, black outline, rich colors, transparent background, no text.
+```
+
+**Gibão de couro** (`gibao.png`)
+```
+A thick sleeveless leather vest (a medieval gambeson-style jerkin) in brown cured leather, with
+stitched panels, a high collar, three small buckles on the front, and a few straws of golden hay stuck
+to it. Single item icon for a fantasy RPG inventory, centered, front view, 16-bit detailed pixel art,
+black outline, rich colors, transparent background, no text.
+```
+
+**Chocalho** (`chocalho.png`)
+```
+An old cow bell (a cowbell) made of dark bronze, worn and dented, hanging from a short brown leather
+strap, with a small clapper visible inside and two tiny sound lines next to it. Single item icon for a
+fantasy RPG inventory, centered, slight three-quarter view, 16-bit detailed pixel art, black outline,
+rich colors, transparent background, no text.
+```
+
+**Pena de grifo** (`pena.png`)
+```
+One huge feather of a griffin, lying diagonally: golden-brown with a white tip and darker brown
+stripes, a light shimmer of wind around it. Single item icon for a fantasy RPG inventory, centered,
+16-bit detailed pixel art, black outline, rich colors, transparent background, no text.
+```
+
+**Trevo dourado** (`trevo.png`)
+```
+A four-leaf clover made of shiny gold, like a pendant, with a small gold ring at the top, sparkling
+with two little stars. Single item icon for a fantasy RPG inventory, centered, front view, 16-bit
+detailed pixel art, black outline, rich colors, transparent background, no text.
+```
+
+### Chão da floresta do Boitatá no jeito do pasto (Gemini) — 2026-11-28
+
+O Erick gostou do chão da Vaca (uma faixa de chão pintada inteira, `prado`, e a mesma faixa com a vala
+pintada em cada buraco, `prado_vala`) e quer o Boitatá igual. São 2 imagens, na ordem. Salvar em
+`img/sprites/fundos/boitata/` (JPG). O Claude adapta o código (hoje o chão pintado só vale para o pasto) e
+mede a linha dos pés quando elas chegarem.
+
+**`prado`** (o chão da floresta queimada, onde o herói anda; 4:1; sem anexo)
+
+```
+Create an image. A long flat strip of forest ground for a 2D side-scrolling game, seen from the side
+and slightly from above, where the character walks. A forest floor after a great fire, at night: dark
+scorched earth and grey ash, burnt grass stubs, charred twigs and small black roots, a few small
+stones, scattered glowing embers in orange and red, and here and there a few brave little sprouts of
+green grass. The top edge is a ragged row of burnt grass stubs and ash. It gets darker toward the
+bottom, almost black. Painterly hand-painted 2D game art with soft visible brush strokes and rich
+detailed texture (not flat, not vector, not pixel art), like a dark modern fantasy indie platformer.
+Night light: deep purple-blue shadows and a warm orange glow coming only from the embers, equally lit
+from the left edge to the right edge (no big bright spot on either side). No characters, no animals,
+no text. The same colors and light on the left side and on the right side, so the left and right edges
+match and it repeats seamlessly. Plain solid white background above the ground. Very wide image,
+aspect ratio 4:1.
+```
+
+**`prado_vala`** (o mesmo chão com o buraco; anexar **só** o `prado.jpg` aprovado acima)
+
+```
+Create an image. Edit the attached image. Keep EVERYTHING exactly the same: same size, same framing,
+same ground texture, same brush strokes, same colors and the same light. Only add one thing: in the
+exact center of the image, a narrow pit that crosses the whole strip from the top edge to the bottom
+edge, about one tenth of the image width. On both sides of the pit the scorched ground curves down
+over a rounded edge, with burnt roots and a few glowing embers hanging into it; inside the pit, dark
+earth walls with ash and roots, getting darker toward the bottom until completely black. The left and
+right edges of the image must stay exactly as in the original. Keep the plain white background above
+the ground. Same aspect ratio as the attached image.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

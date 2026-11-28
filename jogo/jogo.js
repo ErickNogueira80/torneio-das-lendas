@@ -61,7 +61,7 @@ function platsDosObjetos(objs) {
   for (const o of objs) {
     const O = OBJETOS_PASTO[o.tipo]; if (!O) continue;
     const topo = 460 + (O.base ?? OBJ_BASE) - O.h * 2;
-    for (const [a, b, y] of O.pisos) out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo });
+    for (const [a, b, y] of O.pisos) out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x });
   }
   return out;
 }
@@ -314,12 +314,12 @@ const EQUIPS = window.EQUIPAMENTOS || [];
 const equipDe = id => EQUIPS.find(q => q.id === id);
 if (params.has('espada')) itens.ataque = 'espada';   // teste: começa sem a lança
 const arma = () => ARMAS[itens.ataque] || ARMAS.espada;
-function equipar(id) {   // pegou um item: vai para a Mochila e já é equipado (o livre, só se o espaço estiver vazio)
+function equipar(id, texto) {   // pegou um item: vai para a Mochila e já é equipado (o livre, só se o espaço estiver vazio)
   const A = ARMAS[id], Q = equipDe(id); if (!A && !Q) return;
   if (!itens.tem.includes(id)) itens.tem.push(id);
   if (A) itens.ataque = id; else if (!itens.livre) itens.livre = id;
   salvarItens();
-  floatText(player.x - 80, player.y - 50, (A && A.texto) || (A || Q).nome + '!', '#ffe28a');
+  floatText(player.x - (texto ? 120 : 80), player.y - 50, texto || (A && A.texto) || (A || Q).nome + '!', '#ffe28a');
   burst(player.x + 14, player.y + 20, 30, ['#ffe28a', '#f5c542', '#fff6d0'], 220, 1, 60, 3);
 }
 let drops = [];   // prêmios caídos no chão esperando o herói pegar
@@ -2178,6 +2178,10 @@ const FENO_CORES = ['#f2d27a', '#d9a940', '#b8862c', '#fff0b8'];
 function entrarNoFeno(p) {
   p.noFeno = p.onPlat; p.fenoT = 0; p.vx = 0; p.vy = 0; p.dropT = 0;
   burst(p.x + p.w / 2, p.noFeno.y, 16, FENO_CORES, 150, .6, 260, 3);
+  // (2026-11-28, Erick) item escondido no feno de uma carroça (FASE.escondidos: { tipo, carroca: x do objeto })
+  for (const it of FASE.escondidos || []) if (it.carroca === p.noFeno.ox && !itens.tem.includes(it.tipo)) {
+    const q = equipDe(it.tipo); equipar(it.tipo, 'Tinha algo no meio do feno: ' + (q ? q.nome : it.tipo) + '!');
+  }
 }
 function ficarNoFeno(p, dir, dt) {
   const pl = p.noFeno;
@@ -5185,6 +5189,8 @@ function teclaMochila(code) {
 }
 // ícones dos itens em pixel (blocos de 2 px), desenhados pelo jogo até haver arte
 function iconeItem(id, cx, cy, k = 1) {
+  const im = layer('objetos/itens', id);   // arte do PixelLab (prompts na seção 4.15 de 04-prompts-sprites.md)
+  if (im) { const t = 60 * k, r = t / Math.max(im.naturalWidth, im.naturalHeight); ctx.imageSmoothingEnabled = false; ctx.drawImage(im, Math.round(cx - im.naturalWidth * r / 2), Math.round(cy - im.naturalHeight * r / 2), Math.round(im.naturalWidth * r), Math.round(im.naturalHeight * r)); ctx.imageSmoothingEnabled = true; return; }
   ctx.save(); ctx.translate(Math.round(cx), Math.round(cy)); ctx.scale(k, k);
   if (id === 'lanca') { ctx.rotate(-.78); ctx.translate(-32, 0); desenhaLanca(64); }
   else if (id === 'espada' || id === 'excalibur') {
@@ -5204,12 +5210,12 @@ function drawMochila() {
   ctx.fillStyle = 'rgba(10,6,16,.82)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'left'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 30px Cinzel, serif'; ctx.fillText('Mochila', 48, 58);
   const achados = EQUIPS.filter(q => itens.tem.includes(q.id)).length;
-  ctx.fillStyle = '#b3a88f'; ctx.font = '14px "Crimson Pro", serif'; ctx.fillText(`${achados} de ${EQUIPS.length} encontrados · 2 espaços: um de ataque e um livre`, 196, 56);
+  ctx.fillStyle = '#b3a88f'; ctx.font = '14px "Crimson Pro", serif'; ctx.fillText(`${achados} de ${EQUIPS.length} encontrados · 2 espaços: um de ataque e um de equipamento`, 196, 56);
   // os 2 espaços
   for (const k of ['ataque', 'livre']) {
     const S = slotMochila(k), id = itens[k], q = id && equipDe(id);
     panel(S.x, S.y, S.w, S.h);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#b3a88f'; ctx.font = 'bold 13px Cinzel, serif'; ctx.fillText(k === 'ataque' ? 'Ataque' : 'Livre', S.x + 14, S.y + 22);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#b3a88f'; ctx.font = 'bold 13px Cinzel, serif'; ctx.fillText(k === 'ataque' ? 'Ataque' : 'Equipamento', S.x + 14, S.y + 22);
     if (q) { iconeItem(id, S.x + 54, S.y + 62, 1.1); ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 18px Cinzel, serif'; ctx.fillText(q.nome, S.x + 100, S.y + 68); }
     else { ctx.fillStyle = '#6a6272'; ctx.font = 'italic 16px "Crimson Pro", serif'; ctx.fillText('vazio', S.x + 100, S.y + 68); }
   }
@@ -5232,7 +5238,7 @@ function drawMochila() {
     ctx.textAlign = 'left'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 18px Cinzel, serif';
     ctx.fillText(tem ? q.nome : '???', 372, yD + 4);
     ctx.fillStyle = '#b3a88f'; ctx.font = 'italic 13px "Crimson Pro", serif';
-    ctx.fillText(q.espaco === 'ataque' ? 'Espaço de ataque' : 'Espaço livre', 372, yD + 24);
+    ctx.fillText(q.espaco === 'ataque' ? 'Espaço de ataque' : 'Espaço de equipamento', 372, yD + 24);
     ctx.fillStyle = '#ece4d4'; ctx.font = '15px "Crimson Pro", serif'; ctx.textAlign = 'center';
     const txt = tem ? q.d : 'Ainda não encontrado. Talvez alguma anotação pelo caminho diga onde procurar...';
     ctx.save(); ctx.textAlign = 'left';

@@ -487,6 +487,18 @@ Pessoal (família).
   lança equipada continua com ela e agora pode voltar para a espada. Pegar um item novo (`equipar`) guarda
   na Mochila e equipa (o livre só se o espaço estiver vazio). Itens livres ainda não têm efeito (nenhum
   existe no jogo ainda).
+- **Mochila: "Livre" vira "Equipamento" (2026-11-28, Erick)** só na tela (o dado continua `livre`).
+- **Gibão de couro no jogo (2026-11-28):** escondido no feno da **2ª carroça do pasto** (x 6880; `escondidos`
+  na fase): entrando no feno (▼) aparece "Tinha algo no meio do feno: Gibão de couro!" e ele vai para a
+  Mochila (equipado se o espaço de equipamento estiver vazio). Ainda sem efeito: o efeito (menos dano de
+  flecha) entra junto com o Robin Hood. Pista combinada para a 1ª anotação: algo como "quem se esconde no
+  feno às vezes acha mais do que palha".
+- **Ícones dos itens:** prompts do PixelLab na seção 4.15 de `04-prompts-sprites.md` (64×64, salvar em
+  `img/sprites/objetos/itens/<id>.png`); o jogo já usa a imagem quando existir (`iconeItem`).
+- **Chão do Boitatá no jeito do pasto (pedido do Erick, 2026-11-28):** prompts `prado` (chão da floresta
+  queimada, 4:1) e `prado_vala` (o mesmo com o buraco, anexando o prado) na seção 4.15. Falta: gerar as
+  imagens e adaptar o código (hoje `prado`/`prado_vala` só valem com `tema: 'pasto'`; a floresta tem relevo,
+  raízes das árvores-plataforma e chão em chamas, que precisam conviver com o chão pintado).
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

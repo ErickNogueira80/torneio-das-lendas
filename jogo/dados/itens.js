@@ -3,7 +3,7 @@
    Cada fase esconde 1 item que facilita (sem ser obrigatório) um chefe mais à frente; a pista fica em
    anotações pelo caminho, nunca dita com todas as letras. A Mochila (seta para cima num altar aceso)
    mostra os itens: os ainda não encontrados aparecem como "?" (o nome e o texto só depois de achar).
-   - espaco: 'ataque' (as armas, ver ARMAS em fases.js) ou 'livre'
+   - espaco: 'ataque' (as armas, ver ARMAS em fases.js) ou 'livre' (na tela: "Equipamento")
    - pronto: o item já existe no jogo (dá para encontrar). Os outros estão planejados.
    - d: texto da Mochila, sem dizer para que serve contra quem (isso é a pista das anotações). */
 window.EQUIPAMENTOS = [
@@ -17,8 +17,8 @@ window.EQUIPAMENTOS = [
     d: 'Uma ferradura velha e ainda quente. Dizem que o que a mula perde, a sorte acha.' },
   { id: 'bolha', nome: 'Bolha de ar', espaco: 'livre', pronto: false,   // lago da Nessie; contra o gás da Vaca
     d: 'Uma bolha que não estoura, tirada do fundo do lago. Dentro dela o ar é sempre limpo.' },
-  { id: 'gibao', nome: 'Gibão de couro', espaco: 'livre', pronto: false,   // pasto da Vaca; contra o Robin Hood
-    d: 'Um colete grosso de couro curtido, esquecido na cerca do pasto.' },
+  { id: 'gibao', nome: 'Gibão de couro', espaco: 'livre', pronto: true,   // no feno da 2ª carroça do pasto; contra o Robin Hood (flechas)
+    d: 'Um colete grosso de couro curtido. Alguém o escondeu no meio do feno e nunca voltou para buscar.' },
   { id: 'chocalho', nome: 'Chocalho', espaco: 'livre', pronto: false,   // (lugar a definir); contra Fobétor
     d: 'Um sino de vaca, gasto de tanto tocar. O som atravessa até o sono mais fundo.' },
   { id: 'pena', nome: 'Pena de grifo', espaco: 'livre', pronto: false,   // clareira do Grifo; planar (abre áreas antigas)

@@ -195,6 +195,8 @@ window.FASES = {
       { tipo: 'carroca', x: 6880 }, { tipo: 'feno', x: 7330 },
       { tipo: 'pedra', x: 7760 }, { tipo: 'feno_pilha', x: 8020 },
     ],
+    // (2026-11-28, Erick) Gibão de couro escondido no feno da 2ª carroça (▼ em cima dela para entrar no feno)
+    escondidos: [{ tipo: 'gibao', carroca: 6880 }],
     baus: [   // no alto da pilha de feno do meio
       { x: 5900, y: 330, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
     ],
