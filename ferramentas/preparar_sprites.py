@@ -887,6 +887,18 @@ def preparar_objeto(pasta: Path) -> dict | None:
     """Objetos com estados (ex.: altar apagado/aceso): mesma caixa para todos os estados, para
     não pularem ao trocar. Aceita "altar_aceso.png" ou "aceso.png"."""
     chave = f"objetos/{pasta.name}"
+    if pasta.name == "itens":   # (2026-11-28) ícones da Mochila: já vêm em pixel art (PixelLab); só corta a sobra
+        camadas = {}
+        for arq in sorted(pasta.iterdir()):
+            if arq.suffix.lower() != ".png":
+                continue
+            im = Image.open(arq).convert("RGBA"); im = im.crop(im.getbbox() or (0, 0, im.width, im.height))
+            saida = DESTINO / chave / f"{arq.stem.lower()}.png"
+            saida.parent.mkdir(parents=True, exist_ok=True)
+            im.save(saida, optimize=True)
+            camadas[arq.stem.lower()] = f"{chave}/{arq.stem.lower()}.png"
+            print(f"  {chave}/{arq.stem.lower()}: {im.width}x{im.height} (sem mexer)")
+        return {"tipo": "objeto", "pixel": 1, "camadas": camadas} if camadas else None
     estados = {}
     for arq in sorted(pasta.iterdir()):
         if arq.suffix.lower() not in EXTS:

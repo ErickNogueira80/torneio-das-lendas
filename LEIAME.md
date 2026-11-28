@@ -515,6 +515,10 @@ Pessoal (família).
   na parte de trás do chão e o buraco ficava abaixo dos pés), `pradoFundo` (cor embaixo da imagem) e `pv`
   (o buraco na `prado_vala`: centro 530, abertura 120, sem subida). Com o chão pintado o piso fica plano
   (`relevo` = 0). Árvores, raízes, chão em chamas, sala secreta e arena continuam iguais.
+- **Ícones dos itens (2026-11-28):** os 10 do PixelLab (cada arquivo veio com 16 variações em 4×4; escolhidas:
+  espada 1, lança 3, Excalibur 5, brasa 1, ferradura 6, bolha 3, gibão 4, chocalho 2, pena 1, trevo 1). Recortes em
+  `img/sprites/objetos/itens/<id>.png`, originais em `originais/`. A ferramenta trata a pasta `itens` à parte
+  (só corta a sobra, sem repixelizar). Aparecem na Mochila e nos prêmios do chão (`drawDrops`).
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

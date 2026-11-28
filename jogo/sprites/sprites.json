@@ -3171,6 +3171,23 @@
   },
   "ver": "a4292f62"
  },
+ "objetos/itens": {
+  "tipo": "objeto",
+  "pixel": 1,
+  "camadas": {
+   "bolha": "objetos/itens/bolha.png",
+   "brasa": "objetos/itens/brasa.png",
+   "chocalho": "objetos/itens/chocalho.png",
+   "espada": "objetos/itens/espada.png",
+   "excalibur": "objetos/itens/excalibur.png",
+   "ferradura": "objetos/itens/ferradura.png",
+   "gibao": "objetos/itens/gibao.png",
+   "lanca": "objetos/itens/lanca.png",
+   "pena": "objetos/itens/pena.png",
+   "trevo": "objetos/itens/trevo.png"
+  },
+  "ver": "3f33f662"
+ },
  "objetos/pingente": {
   "tipo": "objeto",
   "pixel": 2,

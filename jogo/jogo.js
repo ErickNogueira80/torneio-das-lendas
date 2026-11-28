@@ -4716,7 +4716,7 @@ function drawMimico(e, x) {
 function drawDrops() {
   for (const d of drops) {
     ctx.save(); ctx.translate(Math.round(d.x - camX), Math.round(d.y + Math.sin(d.t * 3) * 4)); ctx.rotate(-.8); ctx.translate(-32, 0);
-    if (d.tipo === 'lanca') desenhaLanca(64); else { ctx.fillStyle = '#ffe28a'; ctx.fillRect(20, -8, 16, 16); }
+    if (d.tipo === 'lanca' && !layer('objetos/itens', 'lanca')) desenhaLanca(64); else { ctx.rotate(.8); iconeItem(d.tipo, 32, 0, .7); }   // ícone do PixelLab quando existir
     ctx.restore();
   }
 }
