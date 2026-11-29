@@ -3712,7 +3712,8 @@
    "longe": "fundos/boitata/longe.png",
    "perto": "fundos/boitata/perto.png",
    "prado": "fundos/boitata/prado.png",
-   "prado_vala": "fundos/boitata/prado_vala.png"
+   "prado_vala": "fundos/boitata/prado_vala.png",
+   "sala_fundo": "fundos/boitata/sala_fundo.png"
   },
   "meta": {
    "arvore_galho": {
@@ -3722,7 +3723,7 @@
     "centro": 0.498
    }
   },
-  "ver": "02f53490"
+  "ver": "86c3120b"
  },
  "fundos/caverna": {
   "tipo": "fundo",
@@ -3736,7 +3737,7 @@
    "prado": "fundos/caverna/prado.png",
    "prado_vala": "fundos/caverna/prado_vala.png"
   },
-  "ver": "5dfb48a6"
+  "ver": "83a399bb"
  },
  "fundos/sonho": {
   "tipo": "fundo",
@@ -3748,9 +3749,10 @@
    "livro": "fundos/sonho/livro.png",
    "nevoa": "fundos/sonho/nevoa.png",
    "prado": "fundos/sonho/prado.png",
-   "prado_vala": "fundos/sonho/prado_vala.png"
+   "prado_vala": "fundos/sonho/prado_vala.png",
+   "sala_fundo": "fundos/sonho/sala_fundo.png"
   },
-  "ver": "a31ca7be"
+  "ver": "f2699b7d"
  },
  "fundos/vaca": {
   "tipo": "fundo",

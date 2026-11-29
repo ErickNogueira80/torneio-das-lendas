@@ -344,6 +344,7 @@ window.FASES = {
       { tipo: 'livro', x: 4650, y: 320 }, { tipo: 'escada', x: 4980, y: 300 }, { tipo: 'livro', x: 5330, y: 240 },
       { tipo: 'escada', x: 6230, y: 300 }, { tipo: 'livro', x: 6600, y: 250 },
       { tipo: 'livro', x: 7080, y: 330 }, { tipo: 'escada', x: 7540, y: 300 }, { tipo: 'livro', x: 7900, y: 250 },
+      { tipo: 'livro', x: 8660, y: 320 }, { tipo: 'livro', x: 9410, y: 320 },   // arena: um livro em cada canto (ele voa)
     ],
     baus: [   // no livro mais alto, depois da 2ª escada; e o da sala secreta (no fundo do caldeirão)
       { x: 2870, y: 246, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },

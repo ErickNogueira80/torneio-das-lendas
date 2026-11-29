@@ -583,6 +583,17 @@ Pessoal (família).
       direita e não cai de novo nele). Os outros caldeirões continuam envenenando. Na sala: um mímico (80 de vida) e
       um baú (+80 XP e vida cheia). O item da sala fica para quando a Milena decidir o item da caverna. O fundo
       pintado da sala (`sala_fundo`) agora vale em qualquer fase que tiver a imagem (prompt opcional na seção 4.18).
+  - **4ª rodada (2026-11-28):**
+    - **Sala do caldeirão com fundo pintado:** a imagem dos cogumelos azuis (prompt da seção 4.18) virou
+      `fundos/sonho/sala_fundo`. O caldeirão da sala secreta não dá dano (só os outros envenenam).
+    - **Salas secretas sem pixel** (vaca, Boitatá e sonho): com o fundo pintado, saem os cogumelinhos e as pedras em
+      pixel da frente, e o cogumelo-mola é o pintado do pasto (nas salas azuis, o mesmo pintado de azul). O fundo em
+      pixel `objetos/fundo_sala` não é mais usado. O Boitatá usa por enquanto a mesma pintura do sonho
+      (`fundos/boitata/sala_fundo`); prompt próprio opcional na seção 4.19.
+    - **Boca da caverna:** saiu o sumiço do teto à direita; uma coluna preta na frente do herói fecha o arco.
+    - **Fundo de dentro da caverna:** novo pedido, sombrio e de pedra (prompt na seção 4.19, `fundos/caverna/interior`).
+    - **Fobétor:** mais fumaça preta (22 rolos maiores e mais escuros, rastro mais denso) e um livro flutuante em
+      cada canto da arena, para alcançar o chefe no ar.
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

@@ -89,7 +89,7 @@ const GROUND = 460;
 const SOLIDS = FASE.solidos, PLATS = FASE.plataformas, CHECKS = FASE.controles, ARENA = FASE.arena;
 // (2026-11-28) sonho do Fobétor: caldeirões de veneno (x = canto esquerdo da imagem, 82 px de largura)
 const CALDEIRAO = FASE.perigoTipo === 'caldeirao';
-const HAZARDS = FASE.perigos.map(p => CALDEIRAO ? { x: p.x + 14, y: GROUND - 60, w: (p.w || 82) - 28, h: 60, img: p.x } : { x: p.x, y: GROUND - 14, w: p.w, h: 14 });
+const HAZARDS = FASE.perigos.map(p => CALDEIRAO ? { x: p.x + 14, y: GROUND - 60, w: (p.w || 82) - 28, h: 60, img: p.x, segredo: !!FASE.sala && FASE.sala.caldeirao === p.x } : { x: p.x, y: GROUND - 14, w: p.w, h: 14 });
 const LEVEL_END = FASE.fim;
 // sala secreta embaixo de um buraco (opcional na ficha da fase): piso, paredes e o teto é o próprio
 // chão da fase (que vai até GROUND + 140). Só a colisão do herói e dos tiros enxerga a sala.
@@ -2171,14 +2171,14 @@ CHEFES.fobetor = (() => {
   // (2026-11-28, Erick) névoa preta envolvendo o Fobétor: rolos de fumaça girando em volta do corpo, uns atrás e
   // outros na frente (na barra do manto). Com a imagem fundos/sonho/nevoa (Gemini: fumaça preta no fundo branco),
   // cada rolo é a imagem girando, desenhada em "multiplicar" (o branco some); sem ela, manchas escuras do jogo.
-  const ROLOS = Array.from({ length: 12 }, (_, i) => ({ a: i * 2.4, v: .25 + (i % 4) * .08, r: 48 + (i * 7) % 26, f: i % 3 === 0 }));
+  const ROLOS = Array.from({ length: 22 }, (_, i) => ({ a: i * 2.4, v: .22 + (i % 5) * .07, r: 54 + (i * 7) % 34, f: i % 3 === 0, d: .75 + (i % 4) * .15 }));   // mais fumaça (Erick)
   function nevoa(b, frente) {
     const im = layer(FASE.fundo, 'nevoa'), cx = b.x - camX, cy = b.y + 14, mexe = b.state === 'pesadelo' ? 1.5 : 1;
     ctx.save();
     for (const R of ROLOS) {
       if (R.f !== frente) continue;
-      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 58, y = cy - 10 + Math.sin(a) * 80 + (frente ? 40 : 0);
-      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .7 : .9), al = b.alpha * (frente ? .45 : .7);
+      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 66 * R.d, y = cy - 10 + Math.sin(a) * 95 * R.d + (frente ? 45 : 0);
+      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .8 : 1.05), al = b.alpha * (frente ? .55 : .85);
       if (im) {
         ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = al;
         ctx.save(); ctx.translate(x, y); ctx.rotate(a * .6); ctx.drawImage(im, -r * 1.3, -r * 1.3, r * 2.6, r * 2.6); ctx.restore();
@@ -2323,7 +2323,7 @@ CHEFES.fobetor = (() => {
       }
       if (T !== 'enter' && T !== 'espera' && overlap(player, corpo(b))) hurtPlayer(D.corpo, b.x);
       b.hx = b.x + b.face * (comArte(b) ? 14 : 6); b.hy = b.y - (comArte(b) ? 92 : 60);
-      if (Math.random() < dt * 18) particles.push({ x: b.x + rnd(-50, 50), y: b.y + rnd(-60, 90), vx: rnd(-25, 25), vy: rnd(-40, -10), life: .9, max: .9, c: Math.random() < .6 ? '#07040c' : '#1a0f26', s: rnd(4, 8), g: 0 });
+      if (Math.random() < dt * 40) particles.push({ x: b.x + rnd(-70, 70), y: b.y + rnd(-80, 110), vx: rnd(-30, 30), vy: rnd(-50, -10), life: 1.3, max: 1.3, c: Math.random() < .6 ? '#07040c' : '#1a0f26', s: rnd(5, 11), g: 0 });
     },
     acertoCirculo(b, x, y, r) {
       if (b.dead) return null;
@@ -2564,7 +2564,7 @@ function updatePlayer(dt) {
     floatText(CHECKS[i] - 60, GROUND - 110, 'Altar aceso · vida restaurada', '#ffe08a');
     break;
   }
-  for (const hz of HAZARDS) if (overlap(p, hz)) hurtPlayer(CALDEIRAO ? 8 : 6, hz.x + hz.w / 2, CALDEIRAO ? 3 : 0);
+  for (const hz of HAZARDS) if (!hz.segredo && overlap(p, hz)) hurtPlayer(CALDEIRAO ? 8 : 6, hz.x + hz.w / 2, CALDEIRAO ? 3 : 0);
 
   if (p.poison > 0) {
     p.poison -= dt; p.hp -= 2.5 * dt;
@@ -3350,6 +3350,7 @@ function drawFrente() {
   // primeiro plano em pixel (blocos de 4 px): moitas escuras embaixo e cipós pendurados no alto
   const par = 1.3, B = 4;
   if (FASE.semFrente) {   // caverna e sonho (2026-11-28): sem moitas e cipós da floresta; só uma sombra embaixo
+    drawColunaBoca();
     const g = ctx.createLinearGradient(0, H - 60, 0, H);
     g.addColorStop(0, 'rgba(4,2,6,0)'); g.addColorStop(1, 'rgba(4,2,6,.7)');
     ctx.fillStyle = g; ctx.fillRect(0, H - 60, W, 60); return;
@@ -3414,6 +3415,25 @@ let luaTela = [760, 120];
 
 // boca da caverna (2026-11-28): a imagem fundos/caverna/entrada (Gemini) presa no chão, com a beira da direita na
 // entrada; sem ela, uma parede de pedra escura desenhada aqui (o teto avança para dentro da caverna)
+// (2026-11-28, Erick) a coluna preta que fecha o arco da boca: fica na frente do herói, no fim do teto da imagem
+function drawColunaBoca() {
+  if (FASE.entrada === undefined) return;
+  const im = layer(FASE.fundo, 'entrada'); if (!im) return;
+  const fim = FASE.entrada - im.naturalWidth * (FASE.entradaAncora ?? .5) + im.naturalWidth;   // borda direita do teto
+  const cx = Math.round(fim - 30 - camX); if (cx < -200 || cx > W + 200) return;
+  const larg = y => 30 + (y < 130 ? (130 - y) ** 2 / 130 * .8 : 0) + (y > GROUND - 50 ? (y - GROUND + 50) * .9 : 0) + Math.sin(y * .045) * 5 + Math.sin(y * .13) * 2;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(cx - larg(0), -2);
+  for (let y = 0; y <= H; y += 8) ctx.lineTo(cx - larg(y), y);
+  for (let y = H; y >= 0; y -= 8) ctx.lineTo(cx + larg(y) * .7 + Math.sin(y * .07) * 4, y);
+  ctx.closePath();
+  ctx.fillStyle = '#050307'; ctx.fill();
+  ctx.clip();   // um fio de luz roxa na beira de fora e laranja na de dentro, bem fraco
+  const g = ctx.createLinearGradient(cx - 50, 0, cx + 30, 0);
+  g.addColorStop(0, 'rgba(120,80,170,.2)'); g.addColorStop(.3, 'rgba(20,12,30,0)'); g.addColorStop(.8, 'rgba(20,10,6,0)'); g.addColorStop(1, 'rgba(255,140,60,.14)');
+  ctx.fillStyle = g; ctx.fillRect(cx - 200, 0, 300, H);
+  ctx.restore();
+}
 function drawBocaCaverna(sx) {
   const im = layer(FASE.fundo, 'entrada');
   if (im) { const h = im.naturalHeight, w = im.naturalWidth; ctx.drawImage(im, Math.round(sx - w * (FASE.entradaAncora ?? .5)), GROUND + 40 - h); return; }
@@ -4798,7 +4818,7 @@ function drawSala() {
   // Se existir a arte pintada (objetos/fundo_sala), ela entra no lugar.
   // (2026-11-21, Erick) sala do pasto: caverna de cogumelos verdes e chão de musgo, pintura lisa (Gemini)
   const verde = layer(FASE.fundo, 'sala_fundo'), chaoV = layer(FASE.fundo, 'sala_chao');   // pasto e sonho (2026-11-28)
-  const arte = verde ? null : layer('objetos/fundo_sala', 'cogumelos');
+  const arte = null;   // (2026-11-28, Erick) o fundo em pixel (objetos/fundo_sala) saiu: salas só com pintura lisa
   if (verde) {
     const aw = x1 - x0, ah = Math.round(aw * verde.naturalHeight / verde.naturalWidth), y = Math.max(topo, chao + 40 - ah);
     let fc = salaCache.get('fundo');
@@ -4840,9 +4860,9 @@ function drawSala() {
   ctx.fillStyle = '#3a2a26'; ctx.fillRect(x0, chao + 2, x1 - x0, 2);
   }
   ctx.fillStyle = '#140a0d';
-  if (!chaoV) for (const p of D.pedras) { const x = Math.round(p.x - camX); ctx.fillRect(x, chao - q(p.h), q(p.w), q(p.h)); ctx.fillRect(x + 2, chao - q(p.h) - 2, q(p.w) - 4, 2); }
+  if (!chaoV && !verde) for (const p of D.pedras) { const x = Math.round(p.x - camX); ctx.fillRect(x, chao - q(p.h), q(p.w), q(p.h)); ctx.fillRect(x + 2, chao - q(p.h) - 2, q(p.w) - 4, 2); }
   ctx.imageSmoothingEnabled = false;
-  for (const c of D.cogumelos) {
+  if (!verde) for (const c of D.cogumelos) {
     const x = Math.round(c.x - camX), im = salaVerde(layer('objetos/cogumelo_azul', c.n));
     if (im) { const w = im.naturalWidth * 2, h = im.naturalHeight * 2; ctx.drawImage(im, x - w / 2, chao - h + 2, w, h); continue; }
     const k = c.s * B, brilho = .7 + .3 * Math.sin(time * 2 + c.x);   // sem a imagem: o desenhado
@@ -4852,7 +4872,7 @@ function drawSala() {
   }
   // os pequenos dançam (9 quadros); com o herói perto dançam mais rápido (sem pular: os pés ficam no
   // chão), e alguns dançam espelhados
-  for (const c of D.dancam) {
+  if (!verde) for (const c of D.dancam) {
     const perto = naSala(player) && Math.abs(player.x + player.w / 2 - c.x) < 160;
     const qd = Math.floor(time * (perto ? 15 : 8) + c.ph) % 9, im = salaVerde(layer('objetos/cogumelo_danca', String(qd + 1)));
     if (!im) continue;
@@ -4875,11 +4895,21 @@ function salaVerde(im) {
   }
   c.naturalWidth = c.width; c.naturalHeight = c.height; return c;
 }
+function molaPintada() {
+  const pr = layer(FASE.fundo, 'sala_mola'); if (pr) return pr;
+  const vd = layer('fundos/vaca', 'sala_mola'); if (!vd) return null;
+  let c = salaCache.get('molaAzul');
+  if (!c) {
+    c = document.createElement('canvas'); c.width = vd.naturalWidth; c.height = vd.naturalHeight;
+    const g = c.getContext('2d'); g.filter = 'hue-rotate(75deg) saturate(1.15)'; g.drawImage(vd, 0, 0); salaCache.set('molaAzul', c);
+  }
+  c.naturalWidth = c.width; c.naturalHeight = c.height; return c;
+}
 function drawMola() {
   const B = 2, q = v => Math.round(v / B) * B, a = SALA.aperto, x = Math.round(SALA.mola - camX), chao = SALA.chao;
   const pisado = naSala(player) && player.naMola ? .35 : 0, sq = Math.max(a * (a > .5 ? -.4 : 1), pisado);   // estica no pulo, afunda pisado
   // cogumelo largo azul do PixelLab: afunda (achata e alarga) e estica, preso pelo pé
-  const mv = PASTO && layer(FASE.fundo, 'sala_mola');   // pasto: cogumelo-mola verde, pintura lisa
+  const mv = molaPintada();   // cogumelo-mola pintado (o verde do pasto; nas outras salas, o mesmo pintado de azul)
   if (mv) {
     const w = mv.naturalWidth * (1 + sq * .25), h = mv.naturalHeight * (1 - sq * .45);
     ctx.drawImage(mv, Math.round(x - w / 2), Math.round(chao + 4 - h), Math.round(w), Math.round(h));

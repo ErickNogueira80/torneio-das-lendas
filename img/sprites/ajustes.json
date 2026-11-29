@@ -515,8 +515,7 @@
   "semPixel": true,
   "altura": 560,
   "semMagenta": 12,
-  "bordaCor": 2,
-  "fadeDireita": 0.3
+  "bordaCor": 2
  },
  "fundos/sonho/nevoa": {
   "semPixel": true,
@@ -525,5 +524,13 @@
  "fundos/caverna/interior": {
   "semPixel": true,
   "altura": 540
+ },
+ "fundos/sonho/sala_fundo": {
+  "semPixel": true,
+  "altura": 420
+ },
+ "fundos/boitata/sala_fundo": {
+  "semPixel": true,
+  "altura": 420
  }
 }

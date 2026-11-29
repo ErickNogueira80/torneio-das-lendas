@@ -2285,6 +2285,40 @@ brush strokes and rich detail, like a dark modern fantasy indie platformer. No c
 image, aspect ratio 21:9.
 ```
 
+## 4.19 Fundo de dentro da caverna, sombrio e de pedra (Gemini) — 2026-11-28
+
+A imagem da seção 4.18 (cogumelos azuis) virou o fundo da sala secreta do sonho, no caldeirão (e, por enquanto,
+também da sala do Boitatá). Para dentro da caverna, o Erick pediu algo bem sombrio e rochoso.
+
+**`interior`** (21:9; salvar em `img/sprites/fundos/caverna/interior.jpg`). Pode anexar a `entrada` como
+referência de estilo.
+
+```
+Create an image. Use the attached image only as a style reference (same painterly look and rock texture), but
+make a new scene. The background layer of a 2D side-scrolling game: deep inside a dark, gloomy cave, seen from
+inside. Huge jagged rock walls and heavy columns of cracked dark grey and brown stone, sharp stalactites hanging
+from a low rocky ceiling, narrow crevices and black tunnels disappearing into total darkness, fallen boulders,
+a few dry dead roots coming through the cracks, wet rock with faint cold reflections. Almost no color: cold
+grey-blue and deep purple shadows, very dark, with only a faint dim light on the nearest rock edges. Ominous and
+oppressive, a little scary but not gory. Painterly hand-painted 2D game art with soft visible brush strokes and
+rich detailed rock texture (not flat, not vector, not pixel art), like a dark modern fantasy indie platformer.
+Evenly lit from the left edge to the right edge. No characters, no animals, no mushrooms, no text. The left and
+right edges must match so it repeats seamlessly. Very wide image, aspect ratio 21:9.
+```
+
+**`sala_fundo` do Boitatá** (21:9; salvar em `img/sprites/fundos/boitata/sala_fundo.jpg`; opcional). A sala secreta
+da floresta queimada, para não repetir a do sonho. Anexar a imagem dos cogumelos azuis como referência de estilo.
+
+```
+Create an image. Use the attached image only as a style reference (same painterly look and glowing mushrooms),
+but make a new scene. The background of a secret cave under a burnt forest for a 2D side-scrolling game: a
+hollow under the roots of giant charred trees, black burnt roots twisting across the ceiling and walls, glowing
+blue mushrooms covering the floor and climbing the roots, a few tiny orange embers floating in the air, ash on
+the ground, a deep tunnel in the middle fading into darkness. Blue glow from the mushrooms against warm dark
+brown and charcoal. Painterly hand-painted 2D game art with soft visible brush strokes and rich detail, like a
+dark cozy modern fantasy indie platformer. No characters, no text. Very wide image, aspect ratio 21:9.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos
