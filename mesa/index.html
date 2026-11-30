@@ -204,7 +204,7 @@ nav#barra button.novo i{display:block}
   let donos = null, bosses = null, lista = null, locais = null, primeiraVez = false;
   // Revelações da mestre: chegam só quando ela libera (mesa/constelacoes, mesa/elementos, mesa/mensagem).
   // Quem é de qual signo/elemento não fica no código desta página, só no portal trancado.
-  let elementos = null, constelacoes = null, mensagem = null;
+  let elementos = null, constelacoes = null, mensagem = null, aliados = null, aliadosAntes = null;
   const ELEM = { fogo: ['🔥', 'Fogo', '#ff7a33'], terra: ['🌿', 'Terra', '#8fd15a'], ar: ['🌪️', 'Ar', '#bfe6ff'],
     agua: ['🌊', 'Água', '#4fb3ff'], nenhum: ['✧', 'Nenhum', '#c9c2d6'] };
   // um item por jogador ({v, t}); aceita também o formato antigo (todos de uma vez, com "liberado")
@@ -347,11 +347,17 @@ nav#barra button.novo i{display:block}
     return `<div class="atual">${carta(atual, srcL)}</div>` +
       (resto.length ? `<p class="rotulo">JÁ VISITADOS</p><div class="lista">${resto.map(b => carta(b, srcL)).join('')}</div>` : '');
   }
+  // aliados que a mestre juntou ao grupo (mesa/aliados/<id> = {nome, apelido, img, t}), Milena, 2026-11-30
+  const listaAliados = () => Object.entries(aliados || {}).map(([id, a]) => ({ id, ...a })).sort((a, b) => (a.t || 0) - (b.t || 0));
+  function htmlAliados() {
+    const al = listaAliados(); if (!al.length) return '';
+    return `<p class="rotulo">NO GRUPO COM VOCÊS</p><div class="lista" style="margin-bottom:26px">${al.map(a => carta(a)).join('')}</div>`;
+  }
   function htmlCriaturas() {
     const bl = listaBosses();
-    if (!bl.length) return ESPERA('Aguardando a mestre revelar a primeira criatura…');
+    if (!bl.length) return htmlAliados() + ESPERA('Aguardando a mestre revelar a primeira criatura…');
     const [atual, ...resto] = bl;
-    return `<div class="atual">${carta(atual)}</div>` +
+    return htmlAliados() + `<div class="atual">${carta(atual)}</div>` +
       (resto.length ? `<p class="rotulo">JÁ ENCONTRADAS</p><div class="lista">${resto.map(b => carta(b)).join('')}</div>` : '');
   }
   function htmlQuem() {
@@ -439,6 +445,7 @@ nav#barra button.novo i{display:block}
     const e = meuElem(); if (e) enfileirar('tdl_elem_' + eu.id + '_' + (e.t || 0), () => montarElem(e));
     const para = mensagem && mensagem.para ? Object.values(mensagem.para) : null;   // sem "para" = todos
     if (mensagem && mensagem.txt && (!para || para.includes(eu.id))) { const g = mensagem; enfileirar('tdl_msg_' + (g.t || 0), () => montarMsg(g)); }
+    for (const a of listaAliados()) enfileirar('tdl_ali_' + a.id + '_' + (a.t || 0), () => montarAliado(a));
   }
   const rnd = (a, b) => a + Math.random() * (b - a);
   function ceu() { let h = '<div class="ceu">'; for (let i = 0; i < 70; i++) h += `<b style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(0, 100).toFixed(1)}%;--d:${rnd(1, 3.5).toFixed(1)}s;animation-delay:-${rnd(0, 3).toFixed(1)}s"></b>`; return h + '</div>'; }
@@ -464,6 +471,11 @@ nav#barra button.novo i{display:block}
     return { cor: '#e3b75a', fim: 2, vib: [150, 60, 150], sons: [['sino', .2]],
       html: fx(.3) + `<div class="wrap"><small>${esc(g.titulo || 'MENSAGEM DA MESTRE').toUpperCase()}</small><p class="msg" style="animation-delay:.5s">${esc(g.txt).replace(/\n/g, '<br>')}</p></div>` };
   }
+  function montarAliado(a) {
+    return { cor: '#5fd17a', fim: 2.4, vib: [150, 60, 150, 60, 300], sons: [['brilho', 0, 1], ['explosao', 1]],
+      html: fx(1) + `<div class="wrap"><small>NOVO ALIADO</small><img class="bicho" src="${src(a)}" alt="">
+        <h2 style="animation-delay:1.1s;font-size:clamp(24px,8vw,40px)">${esc(a.nome)}</h2><p class="msg" style="animation-delay:1.4s">${esc(a.nome)}${a.apelido ? ', ' + esc(a.apelido) + ',' : ''} se juntou à aventura!</p></div>` };
+  }
   function montarCriatura(b) {
     return { cor: '#ff6a3d', cls: 'treme', fim: 2.2, vib: [250, 60, 250, 60, 600], sons: [['rugido', 0], ['explosao', .6]],
       html: fx(.6) + `<div class="wrap"><small>NOVA CRIATURA</small><img class="bicho" src="${src(b)}" alt=""><h2 style="animation-delay:1s">${esc(b.nome)}</h2></div>` };
@@ -471,6 +483,11 @@ nav#barra button.novo i{display:block}
   db.ref('mesa/constelacoes').on('value', s => { constelacoes = s.val(); render(); verificar(); });
   db.ref('mesa/elementos').on('value', s => { elementos = s.val(); render(); verificar(); });
   db.ref('mesa/mensagem').on('value', s => { mensagem = s.val(); verificar(); });
+  db.ref('mesa/aliados').on('value', s => {
+    aliados = s.val() || {};
+    if (eu && aliadosAntes) for (const [id, a] of Object.entries(aliadosAntes)) if (!aliados[id]) { aviso(a.nome + ' deixou o grupo'); som([['falha', 0]]); }
+    aliadosAntes = aliados; render(); verificar();
+  });
 
   // ---------- locais liberados pela mestre (mesa/locais/<img> = {nome, img, t}) ----------
   let vistosL = null;

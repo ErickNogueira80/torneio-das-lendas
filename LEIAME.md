@@ -1181,6 +1181,14 @@ uma de cada vez. Quem é de qual signo/elemento fica só no portal trancado (`JO
 `fonte/portal.html`). Para acrescentar outra coisa a liberar, o caminho é o mesmo: um bloco no painel
 gravando em `mesa/<coisa>` e a página `mesa/` ouvindo esse caminho (as regras do Firebase já cobrem
 tudo dentro de `mesa`).
+**Aliados (Milena, 2026-11-30):** o Leprechaun (**Kallikántzaros**) entra como aliado do grupo. Ele não aparece
+na escolha "Quem é você?" do celular: quem joga com ele é a mestre. No painel, bloco **Aliados** (atalho no alto),
+com a ficha dele (status, ataques e perícias do bestiário) e o botão **Juntar ao grupo**, que grava
+`mesa/aliados/leprechaun = {nome, apelido, img, t}`. Todos os celulares abrem a revelação "NOVO ALIADO ·
+Kallikántzaros, o Leprechaun, se juntou à aventura!" (uma vez por celular, quem entra depois também vê), e ele fica no
+alto da aba Criaturas ("No grupo com vocês"). **Tirar do grupo** apaga o caminho e os celulares avisam "Kallikántzaros
+deixou o grupo". Outro aliado no futuro: um item na lista `ALIADOS` de `fonte/portal.html`. Nada do que já estava
+gravado na mesa mudou (a partida estava em andamento); testado com um Firebase falso, sem gravar na mesa de verdade.
 **"Toque para fechar" das revelações (2026-11-26):** no celular, a revelação (marca, elemento,
 criatura, mensagem) às vezes não fechava. Ela abre sozinha, pelo painel da mestre, sem toque do
 jogador, e o Chrome do Android pula entradas de histórico criadas assim; o `history.back()` usado

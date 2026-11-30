@@ -332,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <!-- MESA (painel da mestre) -->
 <section class="view" id="v-mesa">
   <div class="mesa-topo"><b>✦ Painel da mestre</b>
-    <a class="chip" href="#mesa" data-ir="b-jog">Jogadores</a><a class="chip" href="#mesa" data-ir="b-rev">Marcas e elementos</a>
+    <a class="chip" href="#mesa" data-ir="b-jog">Jogadores</a><a class="chip" href="#mesa" data-ir="b-ali">Aliados</a><a class="chip" href="#mesa" data-ir="b-rev">Marcas e elementos</a>
     <a class="chip" href="#mesa" data-ir="b-loc">Locais</a><a class="chip" href="#mesa" data-ir="b-cri">Criaturas</a>
     <a class="chip" href="#mesa" data-ir="b-lis">Lista</a><a class="chip" href="#mesa" data-ir="b-msg">Mensagem</a>
     <a class="chip" href="#inicio">← Portal</a></div>
@@ -583,7 +583,7 @@ function mesaRender(){
   const g = MESA.msg, paraG = g && g.para ? Object.values(g.para) : null;
   document.getElementById('msg-atual').textContent = g && g.txt ? 'No ar' + (paraG ? ' (para ' + JOG_MESA.filter(j => paraG.includes(j.id)).map(j => j.nome).join(', ') + ')' : ' (para todos)')
     + ': "' + g.txt.slice(0, 60) + (g.txt.length > 60 ? '…' : '') + '"' : 'Nenhuma mensagem no ar.';
-  box.innerHTML = jogadoresHtml() + revelacoesHtml()
+  box.innerHTML = jogadoresHtml() + aliadosHtml() + revelacoesHtml()
     + `<div class="bloco" id="b-loc"><h2>Locais <small>${nl} de ${SCENES.length} revelados · na ordem da aventura</small></h2>
     <div class="acoes"><button class="btn slot" data-loc="todos">Esconder todos os locais</button></div>
     <div class="mesa-grid">${SCENES.map((x,i) => { const on = !!(MESA.locais || {})[x.img]; return `
@@ -607,6 +607,24 @@ function jogadoresHtml(){
   return `<div class="bloco" id="b-jog"><h2>Jogadores</h2><div class="jog-grid">${jog}</div>
     <div class="acoes"><button class="btn slot" data-nova-partida>Nova partida (zerar tudo)</button><button class="btn sec" data-m="sair">Sair</button>
     <span class="note">Tudo fica salvo sozinho entre uma sessão e outra; "Nova partida" só para começar do zero.</span></div></div>`;
+}
+// Aliados (Milena, 2026-11-30): personagens que acompanham o grupo por um tempo, controlados pela mestre (não dá para
+// escolher no celular). Entrar no grupo grava mesa/aliados/<id> = {nome, img, t}; todos os celulares veem
+// "<nome> se juntou à aventura" com efeito, e o aliado fica no alto da aba Criaturas até a mestre tirar do grupo.
+const ALIADOS = [
+  { id: 'leprechaun', nome: 'Kallikántzaros', apelido: 'o Leprechaun', img: 'kallikantzaros', fera: 'Kallikántzaros (Leprechaun)' },
+];
+function aliadosHtml(){
+  const ali = MESA.aliados || {};
+  return `<div class="bloco" id="b-ali"><h2>Aliados <small>acompanham o grupo; quem joga com eles é você</small></h2>
+    <div class="mesa-grid">${ALIADOS.map(a => { const on = !!ali[a.id], f = BEASTS.find(b => b.nome === a.fera) || {};
+      return `<div class="mesa-card${on ? ' lib' : ''}"><img loading="lazy" src="${B + a.img}.jpg" alt="">
+        <div class="pad"><h3>${esc(a.nome)} <small class="note">${esc(a.apelido)}</small></h3>
+        ${f.st ? `<p class="note" style="margin:0 0 6px">${f.st.map((v, i) => `${NOMES[i]} <b>${v}</b>`).join(' · ')}</p>` : ''}
+        ${f.at ? `<ul style="margin:0 0 6px;padding-left:18px">${f.at.map(ataque).join('')}</ul>` : ''}
+        ${f.pe ? `<p class="note" style="margin:0 0 10px">Perícias: ${f.pe.map(esc).join(', ')}</p>` : ''}
+        <button class="btn${on ? ' on' : ''}" data-ali="${on ? 'sair' : 'entrar'}" data-id="${a.id}">${on ? '✓ No grupo · tirar do grupo' : 'Juntar ao grupo'}</button></div></div>`; }).join('')}</div>
+    <p class="note">Ao juntar, aparece em todos os celulares: "${esc(ALIADOS[0].nome)} se juntou à aventura". Tirar do grupo avisa que ele deixou o grupo.</p></div>`;
 }
 function revelacoesHtml(){
   const on = MESA.on || {};
@@ -695,6 +713,11 @@ document.addEventListener('click', e => {
     if (!confirm(marca ? 'Revelar a marca dos quatro agora?' : 'Revelar o elemento dos quatro agora?')) return;
     JOG_MESA.forEach(j => { up[j.id] = { v: marca ? j.marca : j.elem, t }; });
     db.ref(marca ? 'mesa/constelacoes' : 'mesa/elementos').set(up).catch(erro); return; }
+  const al = e.target.closest('[data-ali]');
+  if (al) { const a = ALIADOS.find(x => x.id === al.dataset.id), ref = db.ref('mesa/aliados/' + a.id);
+    if (al.dataset.ali === 'entrar') { if (confirm(`Juntar ${a.nome} ao grupo? Todos os celulares vão ver "${a.nome} se juntou à aventura".`)) ref.set({ nome: a.nome, apelido: a.apelido, img: a.img, t: Date.now() }).catch(erro); }
+    else if (confirm(`Tirar ${a.nome} do grupo? Os celulares avisam que ele deixou o grupo.`)) ref.remove().catch(erro);
+    return; }
   const lc = e.target.closest('[data-loc]');
   if (lc) { const ref = db.ref('mesa/locais'), m = lc.dataset.loc, x = SCENES[+lc.dataset.i];
     if (m === 'todos') { if (confirm('Esconder todos os locais dos jogadores?')) ref.remove().catch(erro); return; }
@@ -754,6 +777,7 @@ function mesaInit(){
   firebase.database().ref('mesa/constelacoes').on('value', s => { MESA.marcas = s.val(); mesaRender(); });
   firebase.database().ref('mesa/locais').on('value', s => { MESA.locais = s.val() || {}; mesaRender(); });
   firebase.database().ref('mesa/mensagem').on('value', s => { MESA.msg = s.val(); mesaRender(); });
+  firebase.database().ref('mesa/aliados').on('value', s => { MESA.aliados = s.val() || {}; mesaRender(); });
   firebase.auth().onAuthStateChanged(u => { if (u && !MESA.segredoOk) { MESA.segredoOk = true;
     firebase.database().ref('mestre/lista').on('value', s => { MESA.segredo = s.val() || {}; mesaRender(); }); } });
 }
