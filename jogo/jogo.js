@@ -67,7 +67,10 @@ function platsDosObjetos(objs) {
   for (const o of objs) {
     const O = OBJETOS_PASTO[o.tipo]; if (!O) continue;
     const topo = o.y !== undefined ? o.y : 460 + (O.base ?? OBJ_BASE) - O.h * 2;
-    for (const [a, b, y, y2] of O.pisos) out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * 2 } : {}) });
+    for (const [a, b, y, y2] of O.pisos) {
+      if (o.esp) { out.push({ x: o.x + (O.w - b) * 2, y: topo + (y2 ?? y) * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y * 2 } : {}) }); continue; }
+      out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * 2 } : {}) });
+    }
   }
   return out;
 }
@@ -2171,14 +2174,16 @@ CHEFES.fobetor = (() => {
   // (2026-11-28, Erick) névoa preta envolvendo o Fobétor: rolos de fumaça girando em volta do corpo, uns atrás e
   // outros na frente (na barra do manto). Com a imagem fundos/sonho/nevoa (Gemini: fumaça preta no fundo branco),
   // cada rolo é a imagem girando, desenhada em "multiplicar" (o branco some); sem ela, manchas escuras do jogo.
-  const ROLOS = Array.from({ length: 22 }, (_, i) => ({ a: i * 2.4, v: .22 + (i % 5) * .07, r: 54 + (i * 7) % 34, f: i % 3 === 0, d: .75 + (i % 4) * .15 }));   // mais fumaça (Erick)
+  const ROLOS = Array.from({ length: 34 }, (_, i) => ({ a: i * 2.4, v: .22 + (i % 5) * .07, r: 56 + (i * 7) % 36, f: i % 2 === 0, d: .6 + (i % 5) * .12 }));   // mais fumaça (Erick, 2026-11-30)
   function nevoa(b, frente) {
     const im = layer(FASE.fundo, 'nevoa'), cx = b.x - camX, cy = b.y + 14, mexe = b.state === 'pesadelo' ? 1.5 : 1;
     ctx.save();
     for (const R of ROLOS) {
       if (R.f !== frente) continue;
-      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 66 * R.d, y = cy - 10 + Math.sin(a) * 95 * R.d + (frente ? 45 : 0);
-      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .8 : 1.05), al = b.alpha * (frente ? .55 : .85);
+      const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 66 * R.d;
+      let y = cy - 10 + Math.sin(a) * 95 * R.d + (frente ? 30 : 0);
+      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .85 : 1.05), al = b.alpha * (frente ? .7 : .9);
+      if (frente) y = Math.max(y, b.y - 30 + r * .9);   // a da frente não cobre a máscara
       if (im) {
         ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = al;
         ctx.save(); ctx.translate(x, y); ctx.rotate(a * .6); ctx.drawImage(im, -r * 1.3, -r * 1.3, r * 2.6, r * 2.6); ctx.restore();
@@ -2363,7 +2368,17 @@ CHEFES.fobetor = (() => {
         ctx.save(); ctx.globalAlpha = b.alpha;
         if (b.flash > 0) ctx.filter = 'brightness(2.2)';
         const anim = b.dead ? 'fraco' : { espera: 'parado', enter: 'pesadelo', flutua: 'parado', arranhao: 'arranhao', dardos: 'dardos', caldeirao: 'caldeirao', pesadelo: 'pesadelo' }[b.state];
-        if (S && temAnim(S, anim)) drawFrame(S, anim, quadroFob(b, S, anim), b.x - camX, b.y + PES_FOB, b.face);   // arte do PixelLab (2026-11-28)
+        if (S && temAnim(S, anim)) {   // arte do PixelLab (2026-11-28)
+          const fr = quadroFob(b, S, anim), mx = b.x - camX + 27 * b.face, my = b.y - 62, base = b.alpha;   // máscara: 27 px à frente, 62 acima
+          if (b.dead) drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face);
+          else {   // (2026-11-30, Erick) corpo quase invisível dentro da névoa; a máscara aparece inteira (borda suave)
+            ctx.globalAlpha = base * .12; drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face);
+            for (const [rr, al] of [[32, .3], [26, .6], [20, 1]]) {
+              ctx.save(); ctx.beginPath(); ctx.ellipse(mx, my, rr, rr * 1.3, 0, 0, Math.PI * 2); ctx.clip();
+              ctx.globalAlpha = base * al; drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face); ctx.restore();
+            }
+          }
+        }
         else { ctx.translate(Math.round(b.x - camX), Math.round(b.y)); ctx.scale(b.face, 1); figura(b); }
         ctx.restore();
       }
@@ -2465,7 +2480,11 @@ function updatePlayer(dt) {
   let jumpHeld = JUMP_KEYS.some(k => keys[k]) || held('jump');
   if (DEMO) { const f = demoInput(dt); left = f.left; right = f.right; jumpHeld = true; }
 
-  if (boss && boss.pesadeloT > 0) [left, right] = [right, left];   // pesadelo do Fobétor: os lados se invertem
+  if (boss && boss.pesadeloT > 0) {   // pesadelo do Fobétor: os lados se invertem, e o pulo também (Erick, 2026-11-30)
+    [left, right] = [right, left];
+    [jumpPressed, downPressed] = [downPressed, jumpPressed];
+    jumpHeld = !!(keys.ArrowDown || keys.KeyS || held('down'));
+  }
   if (downPressed && podeDormir()) dormir();
   if (sono) {   // dormindo na fogueira: depois de escurecer, a fase do sonho
     sono.t += dt; p.vx = 0; p.inv = 99;
@@ -3924,7 +3943,10 @@ function drawObjetos() {
     // medidas em px da arte em pixel (a tela é o dobro); a arte lisa (sem pixel art, 2026-11-21) tem o dobro de linhas: k = 2
     const k = im.naturalHeight / (O.hi || O.h), sx = (O.corte || 0) * k, sw = O.corte ? O.w * k : im.naturalWidth, sh = Math.min(O.h * k, im.naturalHeight);
     const w = Math.round(sw * 2 / k), h = Math.round(sh * 2 / k), x = Math.round(o.x - camX), yB = o.y !== undefined ? o.y + h : GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
-    ctx.imageSmoothingEnabled = k < 1.5 ? false : true; ctx.drawImage(im, sx, 0, sw, sh, x, yB - h, w, h); ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingEnabled = k < 1.5 ? false : true;
+    if (o.esp) { ctx.save(); ctx.translate(x + w, 0); ctx.scale(-1, 1); ctx.drawImage(im, sx, 0, sw, sh, 0, yB - h, w, h); ctx.restore(); }   // espelhado
+    else ctx.drawImage(im, sx, 0, sw, sh, x, yB - h, w, h);
+    ctx.imageSmoothingEnabled = true;
   }
 }
 const CHAO_EXTRA = 0;   // bloco_chao v2 (2026-11-21) já tem a faixa funda; o v1 usava 12   // linhas da arte a mais na faixa de capim do bloco_chao
@@ -4855,7 +4877,7 @@ function drawSala() {
     ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, SALA.fundo + 200); ctx.clip();
     for (let x = x0 - ((x0 + camX) % chaoV.naturalWidth + chaoV.naturalWidth) % chaoV.naturalWidth; x < x1; x += chaoV.naturalWidth) ctx.drawImage(chaoV, Math.round(x), chao - 44);   // pés no meio do musgo (Erick)
     ctx.restore();
-  } else {
+  } else if (!verde) {   // (2026-11-30, Erick) com o fundo pintado, sem a linha do piso
   ctx.fillStyle = '#5a4036'; ctx.fillRect(x0, chao, x1 - x0, 2);
   ctx.fillStyle = '#3a2a26'; ctx.fillRect(x0, chao + 2, x1 - x0, 2);
   }

@@ -594,6 +594,14 @@ Pessoal (família).
     - **Fundo de dentro da caverna:** novo pedido, sombrio e de pedra (prompt na seção 4.19, `fundos/caverna/interior`).
     - **Fobétor:** mais fumaça preta (22 rolos maiores e mais escuros, rastro mais denso) e um livro flutuante em
       cada canto da arena, para alcançar o chefe no ar.
+  - **5ª rodada (2026-11-30):**
+    - **Fundo de dentro da caverna** instalado (`fundos/caverna/interior`, sombrio e de pedra, seção 4.19).
+    - **Sala secreta:** sem a linha marrom do piso quando o fundo é pintado.
+    - **Fobétor quase invisível:** o corpo aparece só a 12% dentro da névoa (34 rolos, metade passando na frente);
+      a máscara aparece inteira, com borda suave. Morto, o corpo volta a aparecer.
+    - **Pesadelo inverte também o pulo:** pular não pula (desce da plataforma) e ▼ pula, além de esquerda/direita.
+    - **Arena:** no lugar dos livros, uma escada em cada canto subindo do meio para a parede (a da esquerda espelhada,
+      `esp: true` nos objetos), com um buraco embaixo de cada uma (8650–8800 e 9440–9590). Cair tira vida e volta.
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

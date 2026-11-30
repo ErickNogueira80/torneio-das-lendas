@@ -3732,12 +3732,13 @@
    "ceu": "fundos/caverna/ceu.png",
    "entrada": "fundos/caverna/entrada.png",
    "fogueira": "fundos/caverna/fogueira.png",
+   "interior": "fundos/caverna/interior.png",
    "longe": "fundos/caverna/longe.png",
    "perto": "fundos/caverna/perto.png",
    "prado": "fundos/caverna/prado.png",
    "prado_vala": "fundos/caverna/prado_vala.png"
   },
-  "ver": "83a399bb"
+  "ver": "8418d8c6"
  },
  "fundos/sonho": {
   "tipo": "fundo",

@@ -333,7 +333,9 @@ window.FASES = {
       { x: 3850, y: 460, w: 1250, h: 140 },
       { x: 5250, y: 460, w: 1150, h: 140 },
       { x: 6550, y: 460, w: 1150, h: 140 },
-      { x: 7850, y: 460, w: 1850, h: 140 },
+      { x: 7850, y: 460, w: 800, h: 140 },    // buraco 8650–8800 (embaixo da escada da esquerda da arena)
+      { x: 8800, y: 460, w: 640, h: 140 },    // buraco 9440–9590 (embaixo da escada da direita)
+      { x: 9590, y: 460, w: 110, h: 140 },
     ],
     // escadas e livros flutuando (y = topo da imagem; os degraus e as páginas são plataformas)
     objetos: [
@@ -344,7 +346,8 @@ window.FASES = {
       { tipo: 'livro', x: 4650, y: 320 }, { tipo: 'escada', x: 4980, y: 300 }, { tipo: 'livro', x: 5330, y: 240 },
       { tipo: 'escada', x: 6230, y: 300 }, { tipo: 'livro', x: 6600, y: 250 },
       { tipo: 'livro', x: 7080, y: 330 }, { tipo: 'escada', x: 7540, y: 300 }, { tipo: 'livro', x: 7900, y: 250 },
-      { tipo: 'livro', x: 8660, y: 320 }, { tipo: 'livro', x: 9410, y: 320 },   // arena: um livro em cada canto (ele voa)
+      // arena (Erick, 2026-11-30): uma escada em cada canto, subindo do meio para a parede, com buraco embaixo
+      { tipo: 'escada', x: 8640, y: 300, esp: true }, { tipo: 'escada', x: 9282, y: 300 },
     ],
     baus: [   // no livro mais alto, depois da 2ª escada; e o da sala secreta (no fundo do caldeirão)
       { x: 2870, y: 246, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
