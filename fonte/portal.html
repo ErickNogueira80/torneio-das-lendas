@@ -624,7 +624,7 @@ function aliadosHtml(){
         ${f.at ? `<ul style="margin:0 0 6px;padding-left:18px">${f.at.map(ataque).join('')}</ul>` : ''}
         ${f.pe ? `<p class="note" style="margin:0 0 10px">Perícias: ${f.pe.map(esc).join(', ')}</p>` : ''}
         <button class="btn${on ? ' on' : ''}" data-ali="${on ? 'sair' : 'entrar'}" data-id="${a.id}">${on ? '✓ No grupo · tirar do grupo' : 'Juntar ao grupo'}</button></div></div>`; }).join('')}</div>
-    <p class="note">Ao juntar, aparece em todos os celulares: "${esc(ALIADOS[0].nome)} se juntou à aventura". Tirar do grupo avisa que ele deixou o grupo.</p></div>`;
+    <p class="note">Ao juntar, aparece em todos os celulares: "${esc(ALIADOS[0].nome)} se juntou à aventura", com uma sombra e um "?" (os jogadores não sabem quem ele é: sem imagem e sem "o Leprechaun"). Tirar do grupo avisa que ele deixou o grupo.</p></div>`;
 }
 function revelacoesHtml(){
   const on = MESA.on || {};
@@ -715,7 +715,7 @@ document.addEventListener('click', e => {
     db.ref(marca ? 'mesa/constelacoes' : 'mesa/elementos').set(up).catch(erro); return; }
   const al = e.target.closest('[data-ali]');
   if (al) { const a = ALIADOS.find(x => x.id === al.dataset.id), ref = db.ref('mesa/aliados/' + a.id);
-    if (al.dataset.ali === 'entrar') { if (confirm(`Juntar ${a.nome} ao grupo? Todos os celulares vão ver "${a.nome} se juntou à aventura".`)) ref.set({ nome: a.nome, apelido: a.apelido, img: a.img, t: Date.now() }).catch(erro); }
+    if (al.dataset.ali === 'entrar') { if (confirm(`Juntar ${a.nome} ao grupo? Todos os celulares vão ver "${a.nome} se juntou à aventura".`)) ref.set({ nome: a.nome, t: Date.now() }).catch(erro); }
     else if (confirm(`Tirar ${a.nome} do grupo? Os celulares avisam que ele deixou o grupo.`)) ref.remove().catch(erro);
     return; }
   const lc = e.target.closest('[data-loc]');

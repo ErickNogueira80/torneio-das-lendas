@@ -27,6 +27,9 @@ main{max-width:1100px;margin:0 auto;padding:10px 16px 100px}
 .carta img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#0e0b14}
 .carta h2{font-family:Cinzel,serif;color:var(--gold2);margin:0;padding:12px 16px 14px;font-size:24px}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sombra{position:relative;width:100%;aspect-ratio:16/9;background:radial-gradient(ellipse 22% 30% at 50% 36%,#000 60%,transparent 62%),radial-gradient(ellipse 34% 46% at 50% 100%,#000 60%,transparent 62%),radial-gradient(circle at 50% 55%,#2a1f3a,#0e0b14 70%);display:flex;align-items:center;justify-content:center}
+.sombra b{font-family:Cinzel,serif;font-size:clamp(40px,12vw,90px);color:var(--gold2);text-shadow:0 0 18px #5fd17a,0 0 4px #fff;margin-bottom:15%}
+#revela .sombra{max-width:min(92vw,560px);margin:12px auto 0;border-radius:14px;box-shadow:0 0 36px var(--c),0 0 4px #fff;animation:rv-bicho 1.4s .35s both}
 .lista .carta h2{font-size:17px;padding:8px 12px 10px}
 .rotulo{font-family:Cinzel,serif;color:var(--gold);font-size:14px;letter-spacing:.08em;margin:0 0 10px}
 .ov{position:fixed;inset:0;background:rgba(8,6,12,.95);display:none;align-items:center;justify-content:center;
@@ -347,11 +350,13 @@ nav#barra button.novo i{display:block}
     return `<div class="atual">${carta(atual, srcL)}</div>` +
       (resto.length ? `<p class="rotulo">JÁ VISITADOS</p><div class="lista">${resto.map(b => carta(b, srcL)).join('')}</div>` : '');
   }
-  // aliados que a mestre juntou ao grupo (mesa/aliados/<id> = {nome, apelido, img, t}), Milena, 2026-11-30
+  // aliados que a mestre juntou ao grupo (mesa/aliados/<id> = {nome, t}), Milena, 2026-11-30.
+  // Os jogadores não sabem quem ele é: só o nome, com uma sombra e um "?" no lugar da imagem.
+  const SOMBRA = '<div class="sombra"><b>?</b></div>';
   const listaAliados = () => Object.entries(aliados || {}).map(([id, a]) => ({ id, ...a })).sort((a, b) => (a.t || 0) - (b.t || 0));
   function htmlAliados() {
     const al = listaAliados(); if (!al.length) return '';
-    return `<p class="rotulo">NO GRUPO COM VOCÊS</p><div class="lista" style="margin-bottom:26px">${al.map(a => carta(a)).join('')}</div>`;
+    return `<p class="rotulo">NO GRUPO COM VOCÊS</p><div class="lista" style="margin-bottom:26px">${al.map(a => `<div class="carta">${SOMBRA}<h2>${esc(a.nome)}</h2></div>`).join('')}</div>`;
   }
   function htmlCriaturas() {
     const bl = listaBosses();
@@ -473,8 +478,8 @@ nav#barra button.novo i{display:block}
   }
   function montarAliado(a) {
     return { cor: '#5fd17a', fim: 2.4, vib: [150, 60, 150, 60, 300], sons: [['brilho', 0, 1], ['explosao', 1]],
-      html: fx(1) + `<div class="wrap"><small>NOVO ALIADO</small><img class="bicho" src="${src(a)}" alt="">
-        <h2 style="animation-delay:1.1s;font-size:clamp(24px,8vw,40px)">${esc(a.nome)}</h2><p class="msg" style="animation-delay:1.4s">${esc(a.nome)}${a.apelido ? ', ' + esc(a.apelido) + ',' : ''} se juntou à aventura!</p></div>` };
+      html: fx(1) + `<div class="wrap"><small>NOVO ALIADO</small>${SOMBRA}
+        <h2 style="animation-delay:1.1s;font-size:clamp(24px,8vw,40px)">${esc(a.nome)}</h2><p class="msg" style="animation-delay:1.4s">${esc(a.nome)} se juntou à aventura!</p></div>` };
   }
   function montarCriatura(b) {
     return { cor: '#ff6a3d', cls: 'treme', fim: 2.2, vib: [250, 60, 250, 60, 600], sons: [['rugido', 0], ['explosao', .6]],

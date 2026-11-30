@@ -1209,7 +1209,7 @@ jogadores em cartões iguais e o botão no pé de cada card de local/criatura.
   na mesma fila das marcas e elementos, uma vez por celular.
 - **Sons:** gerados no próprio celular (Web Audio, sem arquivos): estrelas e explosão nas marcas, subida e explosão no
   elemento, falha no "não aparece"/"Nenhum", rugido na criatura, vento no local, sino na mensagem e na entrega da
-  lista, tilintar na dog tag. O celular só toca depois do primeiro toque na tela; botão 🔊/🔇 no alto (fica salvo).
+  lista, tilintar na dog tag. O celular só toca depois do primeiro toque na tela; botão 🔊/🔇 no alto (fica salvo). Os jogadores não sabem quem ele é: nos celulares aparece só o nome, com uma sombra e um "?" (sem imagem e sem "o Leprechaun"); o Firebase guarda só `{nome, t}`.
 
 **Elementos (2026-11-24):** os jogadores não veem o elemento até a mestre revelar. No painel
 (aba **Mesa › Jogadores**), **Revelar os elementos** grava `mesa/elementos = {liberado, t, miguel,
