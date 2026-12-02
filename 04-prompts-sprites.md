@@ -2486,6 +2486,75 @@ icon, 16-bit pixel art, black outline, transparent background.
 
 A flecha, as pedras do estilingue e o pó prateado o jogo desenha.
 
+## 4.21 Floresta do arqueiro: árvore inteira e chão novo (Gemini) — 2026-12-02
+
+Pedido do Erick depois de ver a fase: a árvore montada com peças (tronco repetido, raiz e copa) ficou "remendada", e o
+chão (`prado`) ficou com uma faixa de grama lisa por cima de um corte de terra. A árvore passa a ser **uma imagem
+só** (raiz, tronco e copa juntos). Os **galhos continuam separados**, porque cada árvore tem plataformas em alturas
+diferentes; o jogo os encaixa no tronco. Salvar em `img/sprites/fundos/robin/`. Pode anexar o `perto.jpg` da fase
+como referência de estilo.
+
+**`arvore_inteira`** (9:16, fundo magenta)
+
+```
+Create an image. One whole ancient oak tree for a 2D side-scrolling game, seen from the side: thick mossy roots
+spreading at the bottom and gripping the ground, ferns between the roots, ONE straight vertical trunk with deep
+bark grooves, patches of bright green moss and a little ivy, and a big full leafy canopy at the top, golden
+yellow-green where the afternoon light hits and deep green in the shadows, a few strands of moss hanging from the
+bottom of the canopy. IMPORTANT: NO side branches at all on the trunk (the game adds walkable branches later); the
+trunk keeps almost the same width from the roots up to the canopy, with straight sides, and the trunk is clearly
+visible for at least half of the image height between the roots and the canopy. Centered, plain solid #FF00FF
+magenta background everywhere around the tree, no ground, no shadow, no text. Painterly hand-painted 2D game art
+with soft visible brush strokes and rich detail, same style as the attached image. Tall portrait image, aspect
+ratio 9:16.
+```
+
+(Opcional: uma segunda árvore com o mesmo prompt e "a slightly different shape: the canopy leaning to one side,
+an old hollow in the trunk", salva como `arvore_inteira2`, para as árvores não ficarem todas iguais.)
+
+**`arvore_galho`** (4:1, fundo magenta; anexar a `arvore_inteira`) — refazer, para encaixar no tronco sem emenda
+
+```
+Create an image. One thick horizontal branch of the same oak as the attached tree (same bark, same moss, same
+colors), growing from the left edge of the image to the right, where it ends in a rounded tip with a cluster of
+green leaves. At the left edge the branch is thickest and its bark fades out softly, as if it grows out from
+behind a trunk (no cut, no vertical piece of trunk, no stump at the left). The TOP of the branch must be flat and
+straight like a walkable ledge, with nothing sticking up above it. Long strands of moss and a few leaves hang
+only BELOW the branch. Side view, plain solid #FF00FF magenta background, no shadow, no text. Painterly 2D game
+art style. Very wide image, aspect ratio 4:1.
+```
+
+**`prado`** (4:1) — refazer
+
+```
+Create an image. A long flat strip of forest floor for a 2D side-scrolling game, seen from the side and slightly
+from above, where the character walks. A soft mossy path with fallen leaves, clover, small stones and a few thin
+roots crossing it; the top edge is a ragged natural line of grass tufts, small ferns and moss (not a straight
+flat band). Below the path the ground goes into dark rich earth with roots, getting darker toward the bottom,
+almost black. Painterly hand-painted 2D game art with soft visible brush strokes and rich detailed texture (not
+flat, not vector, not pixel art), like a cozy modern fantasy indie platformer. Warm golden afternoon light on
+the top surface, equally lit from the left edge to the right edge (no big bright spot on either side). No
+characters, no animals, no text. The same colors and light on the left side and on the right side, so the left
+and right edges match and it repeats seamlessly. Plain solid white background above the ground. Very wide
+image, aspect ratio 4:1.
+```
+
+**`prado_vala`** (anexar **só** o `prado.jpg` novo aprovado)
+
+```
+Create an image. Edit the attached image. Keep EVERYTHING exactly the same: same size, same framing, same ground
+texture, same brush strokes, same colors and the same light. Only add one thing: in the exact center of the
+image, a hole in the forest floor that crosses the whole strip from the top edge to the bottom edge, about one
+eighth of the image width. On both sides the ground breaks over a crumbling earth edge, with roots and moss
+hanging into it; inside the hole, dark earth walls getting darker toward the bottom until completely black. The
+grass and moss on the top edge must be broken at the hole (the hole is open at the top). The left and right
+edges of the image must stay exactly as in the original. Keep the plain white background above the ground. Same
+aspect ratio as the attached image.
+```
+
+Quando chegarem, o Claude liga a `arvore_inteira` no motor (a árvore deixa de ser montada com tronco, raiz e copa)
+e acerta `pradoPes` e `pv` do chão novo.
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

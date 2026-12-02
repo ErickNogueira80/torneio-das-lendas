@@ -642,6 +642,10 @@ Pessoal (família).
     (sem as moitas pretas). Do PixelLab chegou só o Robin parado (zip em `chefes/robin/originais`): enquanto as
     animações não chegam, ele usa a pose parada em todos os golpes. Faltam: as 8 animações do Robin, o bandido, o
     corvo e o ícone do sapato (até lá o jogo desenha).
+  - **Revisão do Erick (2026-12-02):** a raiz tinha uma mancha solta no canto (aparecia flutuando ao lado de toda
+    árvore; apagada). A árvore montada em peças ficou "remendada" e o chão com uma faixa lisa de grama: pedidos novos na
+    seção 4.21 (`arvore_inteira` numa imagem só, com raiz, tronco e copa; galho novo sem toco; `prado` e `prado_vala`
+    novos). Quando chegarem, ligar a `arvore_inteira` no motor.
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
