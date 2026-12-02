@@ -284,8 +284,8 @@ window.FASES = {
       arvoreLonge: '#1f4228', arvorePerto: '#16321c', chao: '#3a2a1c', chaoTopo: '#5a8a3a' },
     // imagens do Gemini (2026-12-02, seção 4.20): céu, longe, perto, chão pintado e as 4 peças da árvore
     semFrente: true,   // sem as moitas pretas da frente
-    fundo: 'fundos/robin', chaoPintado: true, pradoPes: 20, pradoFundo: '#1a120c',
-    pv: { centro: 561, abre: 160, meio: 110, fade: 220, subida: 0 },
+    fundo: 'fundos/robin', chaoPintado: true, pradoPes: 72, pradoFundo: '#1a120c',
+    pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
 
     fim: 9600,
     // 7 trechos de chão e 6 buracos de 130 px (dá para pular sem o sapato)

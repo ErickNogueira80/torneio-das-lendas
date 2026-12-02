@@ -646,6 +646,15 @@ Pessoal (família).
     árvore; apagada). A árvore montada em peças ficou "remendada" e o chão com uma faixa lisa de grama: pedidos novos na
     seção 4.21 (`arvore_inteira` numa imagem só, com raiz, tronco e copa; galho novo sem toco; `prado` e `prado_vala`
     novos). Quando chegarem, ligar a `arvore_inteira` no motor.
+  - **Árvore inteira e chão novo (instalados em 2026-12-02):** `arvore_inteira` (raiz, tronco e copa numa imagem;
+    originais em `img/avatares/robin_gemini/v2/`). A ferramenta mede onde a copa termina e o tronco (centro e
+    largura; `meta.arvore_inteira`) e escala pela altura do ajuste `fundos/robin/arvore.inteira` (230 px da arte,
+    460 na tela). O motor, quando a fase tem `arvore_inteira` (e opcional `arvore_inteira2`), desenha a árvore numa
+    peça só (espelhada uma sim, uma não, tamanho variando um pouco), com a base 30 px abaixo do chão, e os galhos
+    nascem no meio do tronco, **atrás** dele (o começo do galho fica escondido). O galho novo veio com uma cópia
+    fantasma por cima e a ponta ruim: ficou o galho antigo, cujo toco agora fica escondido atrás do tronco. Chão
+    novo: `prado` e `prado_vala` (a grama que atravessava a boca do buraco foi apagada), `pradoPes` 72, `pv` centro
+    530 / abre 110 / meio 80. Ícone do Sapato alado (PixelLab) em `objetos/itens/sapato.png`.
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

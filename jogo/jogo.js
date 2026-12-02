@@ -4650,10 +4650,12 @@ function pecasArvore() {
   const F = FASE.fundo, t = layer(F, 'arvore_tronco'), g = layer(F, 'arvore_galho');
   const im = (SPR[F] && SPR[F].imgs) || {};   // raiz e copa chegam depois às vezes: espera todas (senão a árvore fica sem raiz)
   const COPAS = ['arvore_copa', 'arvore_copa2', 'arvore_copa3'];   // mais de uma copa: cada árvore usa uma
-  if (['arvore_tronco', 'arvore_galho', 'arvore_raiz', ...COPAS].some(k => im[k] && !im[k].complete)) return null;
+  const INTEIRAS = ['arvore_inteira', 'arvore_inteira2'];   // (2026-12-02) árvore inteira numa imagem só
+  if (['arvore_tronco', 'arvore_galho', 'arvore_raiz', ...COPAS, ...INTEIRAS].some(k => im[k] && !im[k].complete)) return null;
   const meta = (SPR[F] && SPR[F].meta) || {};
   const copas = COPAS.map(k => layer(F, k)).filter(Boolean);
-  return t && g ? { t, g, r: layer(F, 'arvore_raiz'), copa: copas[0] || null, copas, meta } : null;
+  const inteiras = INTEIRAS.map(k => layer(F, k) && { img: layer(F, k), m: meta[k] || {} }).filter(Boolean);
+  return (t || inteiras.length) && g ? { t, g, r: layer(F, 'arvore_raiz'), copa: copas[0] || null, copas, inteiras, meta } : null;
 }
 function arvores() {
   const pecas = pecasArvore();
@@ -4673,8 +4675,16 @@ function arvores() {
     let tx, tw;   // centro e largura do tronco
     if (g.length === 2) { const a = g[0].x + g[0].w, b = g[1].x; tx = (a + b) / 2; tw = clamp(b - a + 40, 64, 104); }
     else { tx = g[0].x + g[0].w + 18; tw = 66; }
-    if (pecas) tw = pecas.t.naturalWidth * z;
-    const copa = PASTO ? 200 : 0;   // a copa do pasto é mais larga que os galhos
+    // (2026-12-02, Erick) árvore inteira (raiz, tronco e copa numa imagem só): uma por árvore, alternando a imagem,
+    // espelhada uma sim, uma não, e com tamanho um pouco diferente; os galhos saem de trás do tronco
+    let inteira = null;
+    if (pecas && pecas.inteiras.length) {
+      const P = pecas.inteiras[gi % pecas.inteiras.length], esc = [1, .94, 1.05, .97][gi % 4], esp = gi % 2 === 1;
+      const iw = Math.round(P.img.naturalWidth * z * esc), ih = Math.round(P.img.naturalHeight * z * esc);
+      inteira = { img: P.img, iw, ih, esp, cx: esp ? 1 - (P.m.cx ?? .5) : (P.m.cx ?? .5) };
+      tw = (P.m.tronco ?? .15) * iw;
+    } else if (pecas) tw = pecas.t.naturalWidth * z;
+    const copa = inteira ? inteira.iw / 2 : PASTO ? 200 : 0;   // a copa do pasto é mais larga que os galhos
     const x0 = Math.floor(Math.min(...g.map(p => p.x), tx - tw - copa) - 40), x1 = Math.ceil(Math.max(...g.map(p => p.x + p.w), tx + tw + copa) + 40);
     const c = document.createElement('canvas'); c.width = x1 - x0; c.height = H;
     const ctx2 = c.getContext('2d'), R2 = (x, y, w, h, cor) => { ctx2.fillStyle = cor; ctx2.fillRect(q(x - x0), q(y), Math.max(B, q(w)), Math.max(B, q(h))); };
@@ -4682,10 +4692,10 @@ function arvores() {
     const pe = sobreChao ? GROUND + 8 : H;
     if (pecas) {   // ---- montagem com as imagens
       ctx2.imageSmoothingEnabled = false;
-      const { t, g: gal, r: raiz, meta } = pecas, th = t.naturalHeight * z;
-      for (let y = pe - th; y > -th; y -= th) ctx2.drawImage(t, Math.round(tx - tw / 2 - x0), Math.round(y), tw, th + 1);
+      const { t, g: gal, r: raiz, meta } = pecas, th = t ? t.naturalHeight * z : 0;
+      if (!inteira) for (let y = pe - th; y > -th; y -= th) ctx2.drawImage(t, Math.round(tx - tw / 2 - x0), Math.round(y), tw, th + 1);
       let copaInfo = null, cg = null, gctx = ctx2;
-      if (pecas.copa) {   // copa do pasto (2026-11-20): acima do galho mais alto; o tronco termina dentro dela.
+      if (pecas.copa && !inteira) {   // copa do pasto (2026-11-20): acima do galho mais alto; o tronco termina dentro dela.
         // Desenhada depois da raiz (a raiz traz o pé do tronco, que antes ficava por cima das folhas).
         // Variação por árvore: qual copa, espelhada, tamanho e tom (mais verde ou mais dourada).
         const img = pecas.copas[gi % pecas.copas.length], esc = [1, .9, 1.08, .95][gi % 4];
@@ -4704,7 +4714,8 @@ function arvores() {
       }
       const gh = gal.naturalHeight * z, topo = ((meta.arvore_galho && meta.arvore_galho.topo) || 0) * z;
       for (const pl of g) {
-        const daDireita = pl.x > tx, ini = daDireita ? tx + tw * .35 : pl.x, fim = daDireita ? pl.x + pl.w : tx - tw * .35, L = Math.round(fim - ini);
+        const dentro = inteira ? 0 : .35;   // árvore inteira: o galho nasce no meio do tronco (atrás dele)
+        const daDireita = pl.x > tx, ini = daDireita ? tx + tw * dentro : pl.x, fim = daDireita ? pl.x + pl.w : tx - tw * dentro, L = Math.round(fim - ini);
         const y = Math.round(pl.y - topo);   // o topo medido do galho fica na altura da plataforma
         // rascunho: o galho esticado (e espelhado se vai para a esquerda), com folga para o caimento
         const rasc = document.createElement('canvas'); rasc.width = L; rasc.height = gh;
@@ -4718,6 +4729,12 @@ function arvores() {
           gctx.drawImage(rasc, sx, 0, 4, gh, Math.round(ini - x0) + sx, y + dy, 4, gh);
           perfilGalho.set(Math.floor((ini + sx) / 4) * 4 + '|' + pl.y, dy);
         }
+      }
+      if (inteira) {   // a árvore por cima dos galhos: o começo de cada galho fica escondido atrás do tronco
+        const I = inteira, ix = Math.round(tx - I.cx * I.iw - x0), iy = Math.round((sobreChao ? GROUND + 30 : H + 40) - I.ih);
+        ctx2.save(); if (I.esp) { ctx2.translate(ix + I.iw, 0); ctx2.scale(-1, 1); ctx2.drawImage(I.img, 0, iy, I.iw, I.ih); } else ctx2.drawImage(I.img, ix, iy, I.iw, I.ih);
+        ctx2.restore();
+        return { c, x0, raizFrente: null, copa: null, galhos: null };
       }
       // raiz em 2,5D: desenhada depois do piso, descendo pela frente do chão em direção à tela
       let raizFrente = null;

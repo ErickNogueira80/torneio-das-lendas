@@ -72,6 +72,8 @@ FUNDO_ALTURA = {"ceu": 270, "longe": 180, "perto": 210, "chao": 128,
                 "arvore_tronco": 150, "arvore_raiz": 40, "arvore_galho": 14,
                 # copa (pasto, 2026-11-20): só as folhas, o tronco do jogo entra por baixo
                 "arvore_copa": 0,
+                # árvore inteira numa imagem só (floresta do arqueiro, 2026-12-02): raiz, tronco e copa; os galhos à parte
+                "arvore_inteira": 0,
                 # campo aberto do pasto (2026-11-20): o campo pintado (piso) e a faixa preta da frente
                 "capim": 80, "frente": 70,
                 # prado pintado no estilo do fundo (2026-11-20): o chão do pasto, com perspectiva
@@ -668,6 +670,24 @@ def preparar_peca_arvore(nome: str, im: Image.Image, info: dict, tam: dict | Non
         t_med = float(np.median(topo[meio])); esp = float(np.median(fundo[meio] - topo[meio]))
         f = GE / max(1.0, esp)
         meta["topo"] = round(t_med * f, 1)                  # onde fica o topo do galho, em px da arte
+    elif nome.startswith("arvore_inteira"):
+        # (2026-12-02, Erick) árvore inteira: mede onde a copa termina e o tronco (centro e largura) para o jogo
+        # encaixar os galhos; a altura vem do ajuste "inteira" (px da arte; na tela é o dobro)
+        im = cortar(im)
+        a = np.asarray(im)[:, :, 3]; h, w = a.shape
+        larg = (a > 25).sum(axis=1); lm = larg.max(); y = int(np.argmax(larg))
+        while y < h - 1 and larg[y] > lm * .3:
+            y += 1
+        copa = y / h
+        larguras, centros = [], []
+        for yy in range(int(h * (copa + (.8 - copa) * .3)), int(h * .75)):
+            cols = np.where(a[yy] > 25)[0]
+            if len(cols):
+                larguras.append(cols.max() - cols.min() + 1); centros.append((cols.max() + cols.min()) / 2)
+        meta["copa"] = round(copa, 4)
+        meta["tronco"] = round(float(np.median(larguras)) / w, 4) if larguras else .15
+        meta["cx"] = round(float(np.median(centros)) / w, 4) if centros else .5
+        f = float(tam.get("inteira", 260)) / max(1.0, h)
     elif nome == "arvore_tronco":
         im = cortar(im)
         a = np.asarray(im)[:, :, 3]; h, w = a.shape

@@ -573,7 +573,8 @@
  "fundos/robin/arvore": {
   "tronco": 64,
   "galho": 15,
-  "copa": 273
+  "copa": 273,
+  "inteira": 230
  },
  "chefes/robin": {
   "altura": 92,

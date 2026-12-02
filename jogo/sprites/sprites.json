@@ -3765,6 +3765,7 @@
   "camadas": {
    "arvore_copa": "fundos/robin/arvore_copa.png",
    "arvore_galho": "fundos/robin/arvore_galho.png",
+   "arvore_inteira": "fundos/robin/arvore_inteira.png",
    "arvore_raiz": "fundos/robin/arvore_raiz.png",
    "arvore_tronco": "fundos/robin/arvore_tronco.png",
    "ceu": "fundos/robin/ceu.png",
@@ -3777,11 +3778,16 @@
    "arvore_galho": {
     "topo": 12.6
    },
+   "arvore_inteira": {
+    "copa": 0.3045,
+    "tronco": 0.1614,
+    "cx": 0.5024
+   },
    "arvore_raiz": {
     "centro": 0.476
    }
   },
-  "ver": "d4201aee"
+  "ver": "79cd9e60"
  },
  "fundos/sonho": {
   "tipo": "fundo",
@@ -3992,9 +3998,10 @@
    "gibao": "objetos/itens/gibao.png",
    "lanca": "objetos/itens/lanca.png",
    "pena": "objetos/itens/pena.png",
+   "sapato": "objetos/itens/sapato.png",
    "trevo": "objetos/itens/trevo.png"
   },
-  "ver": "3f33f662"
+  "ver": "5fe70aa3"
  },
  "objetos/pingente": {
   "tipo": "objeto",
