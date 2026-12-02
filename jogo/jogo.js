@@ -90,6 +90,9 @@ if (FASES[FASE_ID].objetos && !params.has('limpo')) FASES[FASE_ID].plataformas =
 const FASE = FASES[FASE_ID];
 const GROUND = 460;
 const SOLIDS = FASE.solidos, PLATS = FASE.plataformas, CHECKS = FASE.controles, ARENA = FASE.arena;
+// (2026-12-02, Erick) placa do chefe: por padrão no chão, logo depois do começo da arena; a fase pode pôr em outro
+// lugar (placaX; placaY = altura dos pés, ex.: no alto de uma escada). arenaVolta: onde o herói volta se cair na arena.
+const PLACA_X = FASE.placaX ?? (ARENA ? ARENA.x0 + 40 : 0), PLACA_Y = FASE.placaY;
 // (2026-11-28) sonho do Fobétor: caldeirões de veneno (x = canto esquerdo da imagem, 82 px de largura)
 const CALDEIRAO = FASE.perigoTipo === 'caldeirao';
 const HAZARDS = FASE.perigos.map(p => CALDEIRAO ? { x: p.x + 14, y: GROUND - 60, w: (p.w || 82) - 28, h: 60, img: p.x, segredo: !!FASE.sala && FASE.sala.caldeirao === p.x } : { x: p.x, y: GROUND - 14, w: p.w, h: 14 });
@@ -2569,7 +2572,7 @@ function updatePlayer(dt) {
     falls++;
     const hp = p.hp - 15;
     floatText(CHECKS[checkpoint], GROUND - 80, 'Cuidado com os buracos!', '#ffb3a8');
-    Object.assign(p, { x: bossActive ? ARENA.x0 + 40 : CHECKS[checkpoint], y: GROUND - 44, vx: 0, vy: 0, inv: 1.2 });
+    Object.assign(p, { x: bossActive ? (FASE.arenaVolta ?? ARENA.x0 + 40) : CHECKS[checkpoint], y: GROUND - 44, vx: 0, vy: 0, inv: 1.2 });
     p.hp = hp;
     if (p.hp <= 0) die();
     return;
@@ -4750,11 +4753,11 @@ function drawWorld() {
   const placaS = SPR['objetos/placa'], placa = placaS && placaS.camadas && layer('objetos/placa', Object.keys(placaS.camadas)[0]);
   if (!CHEFE) { /* fase sem chefe: sem placa */ }
   else if (placa) {
-    const z = placaS.pixel || 2, w = placa.naturalWidth * z, h = placa.naturalHeight * z, px = ARENA.x0 + 40;
+    const z = placaS.pixel || 2, w = placa.naturalWidth * z, h = placa.naturalHeight * z, px = PLACA_X;
     const x = Math.round(px - camX - w / 2);
-    if (x > -w && x < W + w) { ctx.imageSmoothingEnabled = false; ctx.drawImage(placa, x, Math.round(GROUND + relevo(px) + 4 - h), w, h); ctx.imageSmoothingEnabled = true; }
+    if (x > -w && x < W + w) { ctx.imageSmoothingEnabled = false; ctx.drawImage(placa, x, Math.round((PLACA_Y ?? GROUND + relevo(px)) + 4 - h), w, h); ctx.imageSmoothingEnabled = true; }
   } else if (!bossDefeated) {
-    const x = ARENA.x0 + 40 - camX;
+    const x = PLACA_X - camX;
     if (x > -40 && x < W + 40) {
       ctx.fillStyle = '#3b2a20'; ctx.fillRect(x, GROUND - 60, 6, 60); ctx.fillRect(x - 26, GROUND - 70, 58, 30);
       ctx.fillStyle = '#ffb36b'; ctx.font = 'bold 18px Cinzel, serif'; ctx.textAlign = 'center'; ctx.fillText('!!', x + 3, GROUND - 49);
@@ -4979,7 +4982,7 @@ function luzes() {
   });
   if (boss && (bossActive || boss.state === 'espera') && CHEFE.luzes) for (const [x, y, r, cor] of CHEFE.luzes(boss)) L.push([x - camX, y, r, cor, .45]);
   if (pendant) L.push([pendant.x - camX, pendant.y, 120, OURO ? '255,220,120' : '220,230,255', .45]);
-  if (CHEFE && SPR['objetos/placa']) L.push([ARENA.x0 + 40 - camX, GROUND - 40, 80 + f, '255,130,50', .35]);
+  if (CHEFE && SPR['objetos/placa']) L.push([PLACA_X - camX, (PLACA_Y ?? GROUND) - 40, 80 + f, '255,130,50', .35]);
   for (const b of baus) L.push([b.x - camX, b.y - 10, b.aberto ? 110 : 70, '255,210,90', b.aberto ? .5 : .3]);
   for (const e of enemies) if (e.T.mov === 'mimico') L.push([e.x + e.w / 2 - camX, e.y + e.h - 10, e.estado === 'dorme' ? 70 : 90, e.estado === 'dorme' ? '255,210,90' : '255,90,70', .3]);
   for (const d of drops) L.push([d.x - camX, d.y, 110, '255,220,120', .5]);
@@ -5508,7 +5511,7 @@ function barraExtraChefe(y) {
 let pergA = 0;
 function drawPergaminho() {
   const P = FASE.placa; if (!P) return;
-  const px = ARENA.x0 + 40, perto = state === 'play' && !bossActive && !bossDefeated && Math.abs(player.x + player.w / 2 - px) < 130;
+  const px = PLACA_X, perto = state === 'play' && !bossActive && !bossDefeated && Math.abs(player.x + player.w / 2 - px) < 130;
   pergA = clamp(pergA + (perto ? 1 : -1) * (1 / 60) * 4, 0, 1);
   if (pergA <= 0) return;
   const w = 470, h = 250, x = W / 2 - w / 2, y = 70 - (1 - pergA) * 20;
