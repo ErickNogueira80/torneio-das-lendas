@@ -586,5 +586,11 @@
  "inimigos/bandido": {
   "altura": 58,
   "suavizar": 1
+ },
+ "fundos/robin/arvore_inteira": {
+  "semRosa": true
+ },
+ "fundos/robin/carvalho": {
+  "semRosa": true
  }
 }
