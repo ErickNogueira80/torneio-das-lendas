@@ -26,6 +26,12 @@ window.INIMIGOS = {
   // o herói chega perto, agarra para a frente e afunda de novo. Só dá para bater nela enquanto está para fora.
   mao: { nome: 'Mão de sombra', mov: 'mao', w: 44, h: 96, dano: 10, xp: 18, sprite: 'inimigos/mao_sombra', luz: 50, corLuz: '140,100,230',
     resist: { agua: 1, fogo: 1.3, terra: 1, ar: 1, espada: 1 } },
+  // floresta do arqueiro (2026-12-02): bandido do bando do Robin Hood, com estilingue (para e atira uma pedra em arco
+  // quando vê o herói; pedra = dano da pedrada), e corvo que voa em volta. Desenhados pelo jogo até chegar a arte.
+  bandido: { nome: 'Bandido do bando', mov: 'atirador', w: 28, h: 50, dano: 8, pedra: 6, xp: 16, sprite: 'inimigos/bandido', luz: 0,
+    resist: { agua: 1, fogo: 1.2, terra: 1, ar: 1, espada: 1 } },
+  corvo: { nome: 'Corvo', mov: 'voo', w: 30, h: 20, dano: 6, xp: 12, sprite: 'inimigos/corvo', luz: 0,
+    resist: { agua: 1, fogo: 1, terra: 1, ar: 1.3, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -255,6 +261,100 @@ window.FASES = {
       conquista: 'Dog tag dourada conquistada',
     },
     proximas: 'Mula sem cabeça, Robin Hood, Nessie... (em breve)',
+  },
+  // A floresta do arqueiro (2026-12-02, Erick e Milena): o Robin Hood. Floresta verde e viva (o oposto da queimada do
+  // Boitatá), entre o pasto e a caverna no mapa. Cenário desenhado pelo jogo até chegarem as imagens de fundos/robin
+  // (prompts na seção 4.20 de 04-prompts-sprites.md). Bandidos do bando dele (estilingue) e corvos no caminho. O Sapato
+  // alado (pulo duplo) fica num baú no alto das árvores (galho de 200) e ajuda a alcançar os galhos do Robin na arena.
+  robin: {
+    id: 'robin',
+    nome: 'A floresta do arqueiro',
+    subtitulo: 'Onde mora o Robin Hood',
+    escuridao: 0.12,
+    // texto da placa: escrito a partir do bestiário (p. 23); falta a Milena aprovar
+    placa: {
+      titulo: 'Robin Hood',
+      subtitulo: 'O arqueiro da floresta',
+      texto: 'Um arqueiro famoso, sempre de verde, que ninguém sabe onde vive. Dizem que rouba dos ricos para dar aos pobres e necessitados. Mas, quando rouba de um rico desgraçado, não deixa ele sair vivo da floresta.',
+    },
+    imagemTitulo: '../web/bestiario/robin-hood.jpg',
+    descricao: '"Um arqueiro famoso que usa muito a cor verde. Segundo as lendas, ele vive na floresta e rouba dos ricos para dar aos pobres e necessitados."',
+    fonte: 'do bestiário da Milena, página 23',
+    cores: { ceu: ['#24443a', '#3f6e4a', '#9cc27a', '#2e4e30'], lua: 'rgba(255,245,200,.45)', morros: '#2a4c30',
+      arvoreLonge: '#1f4228', arvorePerto: '#16321c', chao: '#3a2a1c', chaoTopo: '#5a8a3a' },
+    // provisório (2026-12-02): as árvores vivas, o chão e o céu do pasto, até chegarem as imagens de fundos/robin
+    // (seção 4.20); com elas, trocar para 'fundos/robin' e acertar pradoPes e pv como nas outras fases
+    fundo: 'fundos/vaca', chaoPintado: true,
+
+    fim: 9600,
+    // 7 trechos de chão e 6 buracos de 130 px (dá para pular sem o sapato)
+    solidos: [
+      { x: -300, y: 460, w: 1450, h: 140 },
+      { x: 1280, y: 460, w: 1070, h: 140 },
+      { x: 2480, y: 460, w: 1220, h: 140 },
+      { x: 3830, y: 460, w: 1070, h: 140 },
+      { x: 5030, y: 460, w: 1170, h: 140 },
+      { x: 6330, y: 460, w: 1070, h: 140 },
+      { x: 7530, y: 460, w: 2170, h: 140 },
+    ],
+    // galhos das árvores (plataformas). Na arena: os galhos altos (y <= 300) são os poleiros do Robin; os baixos (360)
+    // são o degrau para quem não tem o sapato.
+    plataformas: [
+      { x: 450, y: 362, w: 150 }, { x: 680, y: 292, w: 140 },
+      { x: 1350, y: 352, w: 150 }, { x: 1580, y: 282, w: 150 },
+      { x: 2050, y: 362, w: 140 }, { x: 2280, y: 300, w: 150 },
+      { x: 2700, y: 362, w: 150 }, { x: 2930, y: 292, w: 140 },
+      { x: 3400, y: 352, w: 150 },
+      { x: 4320, y: 362, w: 140 }, { x: 4540, y: 282, w: 140 }, { x: 4760, y: 200, w: 120 },   // a subida do baú do sapato
+      { x: 5300, y: 352, w: 150 }, { x: 5530, y: 282, w: 150 },
+      { x: 6000, y: 362, w: 140 },
+      { x: 6600, y: 352, w: 150 }, { x: 6830, y: 282, w: 150 }, { x: 7060, y: 200, w: 120 },
+      { x: 7700, y: 352, w: 150 }, { x: 7950, y: 290, w: 140 },
+      // arena
+      { x: 8660, y: 250, w: 150 }, { x: 8900, y: 360, w: 110 }, { x: 9050, y: 240, w: 130 },
+      { x: 9240, y: 360, w: 110 }, { x: 9420, y: 250, w: 150 },
+    ],
+    baus: [
+      { x: 4820, y: 200, item: 'sapato', texto: 'Baú escondido!' },   // o Sapato alado (pulo duplo)
+      { x: 7120, y: 200, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
+    ],
+    perigos: [],
+    controles: [80, 4250, 8300],
+    inimigos: [
+      { tipo: 'bandido', x: 950, x1: 800, x2: 1100, vel: 45, vida: 20 },
+      { tipo: 'bandido', x: 1950, x1: 1700, x2: 2300, vel: 45, vida: 20 },
+      { tipo: 'bandido', x: 3200, x1: 2950, x2: 3600, vel: 50, vida: 22 },
+      { tipo: 'bandido', x: 5700, x1: 5400, x2: 6150, vel: 50, vida: 24 },
+      { tipo: 'bandido', x: 6900, x1: 6450, x2: 7350, vel: 55, vida: 24 },
+      { tipo: 'bandido', x: 8100, x1: 7800, x2: 8450, vel: 55, vida: 28 },
+      { tipo: 'corvo', x: 1500, y: 230, vida: 10, t: 0 },
+      { tipo: 'corvo', x: 2600, y: 210, vida: 12, t: 2 },
+      { tipo: 'corvo', x: 3700, y: 240, vida: 12, t: 4 },
+      { tipo: 'corvo', x: 5200, y: 220, vida: 14, t: 1 },
+      { tipo: 'corvo', x: 6450, y: 230, vida: 14, t: 3 },
+      { tipo: 'corvo', x: 7600, y: 210, vida: 15, t: 5 },
+    ],
+
+    arena: { x0: 8640, x1: 9600 },
+    gatilhoChefe: 8780,
+    chefe: {
+      tipo: 'robin',
+      nome: 'ROBIN HOOD',
+      vida: 160,
+      rotuloVida: 'PS',
+      sprite: 'chefes/robin',   // arte do PixelLab (quando houver); sem ela, o jogo desenha
+      resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 },
+      frase: ['"Um arqueiro famoso que usa muito a cor verde.', 'Rouba dos ricos para dar aos pobres."'],
+      dica: 'Bata quando ele recarregar ou errar a facada · a cabeça é o ponto fraco',
+      textoFim: 'O Robin Hood caiu!',
+      dano: { flecha: 8, tripla: 6, facada: 12 },
+    },
+    vitoria: {
+      citacao: '"Após a morte dos dois, novamente eles viram pó prateado e um pingente com Robin Hood e outro com o Boitatá aparecem no chão."',
+      fonte: 'do caderno, página 11',
+      premio: 'Pingente do Robin Hood',
+    },
+    proximas: 'Grifo, Nessie, Leprechaun... (em breve)',
   },
   // A caverna à noite (2026-11-28, Erick): fase em dois mundos. Esta é a caverna acordada (curta): a entrada no
   // fim do dia, duas fendas no chão e a fogueira do acampamento, que é o altar. Na fogueira, ↓ = dormir: a tela

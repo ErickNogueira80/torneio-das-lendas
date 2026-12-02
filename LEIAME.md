@@ -618,6 +618,26 @@ Pessoal (família).
       dá um pulo a mais no ar. Já funciona (teste: `&sapato`), mas ainda não aparece em lugar nenhum (`pronto: false`);
       onde ele fica está pendente com a Milena. Cuidado: com ele o herói alcança uns 550 px, mais que os buracos de 400.
 
+- **Floresta do arqueiro: o Robin Hood (começada em 2026-12-02, Erick e Milena):** fase nova `FASES.robin`, no mapa
+  entre o pasto e a caverna ("A floresta do arqueiro"; o mapa pintado ainda não tem essa floresta, o marcador fica
+  no bosque à esquerda do pasto e o cartão usa a imagem do bestiário). No caderno o Robin luta junto com o Boitatá
+  (p. 11); no jogo ele ganhou fase própria.
+  - **Luta** (proposta do Erick aprovada): o Robin fica nos galhos altos da arena (plataformas acima de y 300) e atira
+    de longe: Flechada (1 flecha) e Flechada tripla (leque de 3; 5 quando ele está bravo, abaixo de 40%). Pula de
+    galho em galho com mortal (Acrobacia). Se o herói chega perto, desce com a Facada. Fica **vulnerável** quando
+    para para recarregar (a cada 4 tiros; 3 bravo) e quando **erra a facada** (fica tonto no chão). Fora disso ele
+    desvia: golpe no corpo tira só 30% ("Desviou!"). A **cabeça é o ponto fraco** (crítico 1,3×; 2× se vulnerável),
+    como a máscara do Fobétor. 160 de vida (PS). Vencido, vira pó prateado e cai o Pingente do Robin Hood.
+  - **Itens:** o **Gibão de couro** (pasto) agora funciona: as flechas tiram 60% menos ("O gibão segurou a
+    flecha!"). O **Sapato alado** (pulo duplo) fica num baú no galho mais alto da subida perto do 2º altar (x 4820,
+    y 200) e serve para alcançar os galhos do Robin direto do chão; sem ele, há galhos baixos de degrau. O baú
+    ganhou `item` (entrega um equipamento).
+  - **Inimigos:** bandido do bando (`mov: 'atirador'`: anda, e quando vê o herói para e atira pedra de estilingue em
+    arco) e corvo (voa em volta). Desenhados pelo jogo até chegar a arte.
+  - **Cenário provisório:** as árvores vivas, o chão e o céu do pasto (`fundo: 'fundos/vaca'`). Prompts das imagens
+    próprias na seção 4.20 de `04-prompts-sprites.md` (cenário no Gemini; Robin, bandido, corvo e o ícone do sapato
+    no PixelLab). Quando chegarem: trocar para `fundos/robin` e acertar `pradoPes` e `pv`.
+  - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

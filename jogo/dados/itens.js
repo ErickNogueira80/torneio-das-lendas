@@ -17,7 +17,7 @@ window.EQUIPAMENTOS = [
     d: 'Uma ferradura velha e ainda quente. Dizem que o que a mula perde, a sorte acha.' },
   { id: 'bolha', nome: 'Bolha de ar', espaco: 'livre', pronto: false,   // lago da Nessie; contra o gás da Vaca
     d: 'Uma bolha que não estoura, tirada do fundo do lago. Dentro dela o ar é sempre limpo.' },
-  { id: 'gibao', nome: 'Gibão de couro', espaco: 'livre', pronto: true,   // no feno da 2ª carroça do pasto; contra o Robin Hood (flechas)
+  { id: 'gibao', nome: 'Gibão de couro', espaco: 'livre', pronto: true,   // no feno da 2ª carroça do pasto; contra o Robin Hood (as flechas tiram 60% menos)
     d: 'Um colete grosso de couro curtido. Alguém o escondeu no meio do feno e nunca voltou para buscar.' },
   { id: 'chocalho', nome: 'Chocalho', espaco: 'livre', pronto: false,   // (lugar a definir); contra Fobétor
     d: 'Um sino de vaca, gasto de tanto tocar. O som atravessa até o sono mais fundo.' },
@@ -25,7 +25,7 @@ window.EQUIPAMENTOS = [
     d: 'Uma pena enorme, leve como o vento. Segurá-la faz a queda ficar mais devagar.' },
   { id: 'trevo', nome: 'Trevo dourado', espaco: 'livre', pronto: false,   // arco-íris (Leprechaun); golpe forte
     d: 'O trevo de ouro da cartola de um certo alguém. Brilha quando a sorte está do seu lado.' },
-  { id: 'sapato', nome: 'Sapato alado', espaco: 'livre', pronto: false,   // (2026-12-02, Erick) pulo duplo já funciona; lugar a definir
+  { id: 'sapato', nome: 'Sapato alado', espaco: 'livre', pronto: true,   // (2026-12-02, Erick) pulo duplo; num baú no alto das árvores da floresta do arqueiro; ajuda contra o Robin Hood (alcança os galhos)
     d: 'Um sapato de couro leve, com uma asinha no calcanhar. Não gosta muito do chão.' },
   { id: 'excalibur', nome: 'Excalibur', espaco: 'ataque', pronto: false,   // espada na pedra; só para quem foi digno
     d: 'A espada da pedra. Só quem é digno de verdade consegue erguê-la.' },

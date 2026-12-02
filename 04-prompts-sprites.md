@@ -2319,6 +2319,173 @@ brown and charcoal. Painterly hand-painted 2D game art with soft visible brush s
 dark cozy modern fantasy indie platformer. No characters, no text. Very wide image, aspect ratio 21:9.
 ```
 
+## 4.20 Floresta do arqueiro: o Robin Hood (Gemini e PixelLab) — 2026-12-02
+
+Fase nova (Erick e Milena, 2026-12-02), entre o pasto e a caverna no mapa: uma floresta **verde e viva**, o oposto
+da floresta queimada do Boitatá. Referência de cor e clima: a ilustração do bestiário `web/bestiario/robin-hood.jpg`
+(carvalhos antigos cheios de musgo, samambaias, ruínas de pedra cobertas de hera, luz dourada entrando entre as
+folhas). Mesmo esquema das outras fases: **cenário pintado no Gemini, sem pixel art**; personagens em pixel art no
+PixelLab. Salvar o cenário em `img/sprites/fundos/robin/` (JPG) e os personagens em `img/sprites/chefes/robin/` e
+`img/sprites/inimigos/<nome>/`. Até chegarem, o jogo usa as árvores e o chão do pasto e desenha o Robin, os bandidos
+e os corvos. Ordem sugerida: `ceu`, `longe`, `perto`, `prado` (e depois `prado_vala` com o `prado` anexado), as 4
+peças da árvore (tronco primeiro), e o PixelLab por último.
+
+### Cenário (Gemini)
+
+**`ceu`** (16:9)
+
+```
+Create an image. The sky layer of a 2D side-scrolling game background, seen through the canopy of an old
+green forest in the late afternoon: soft warm golden light, pale yellow-green haze, a few bright gaps in the
+leaves at the very top, light rays slanting down. Only the sky and the light: no trees in front, no ground,
+no text. Painterly hand-painted 2D game art with soft visible brush strokes, like a cozy modern fantasy indie
+platformer. The left and right edges must match so it repeats seamlessly. Wide image, aspect ratio 16:9.
+```
+
+**`longe`** (21:9; anexar o `robin-hood.jpg` como referência de estilo)
+
+```
+Create an image. Use the attached image only as a style reference (same painterly look and colors), but make
+a new scene. The far background layer of a 2D side-scrolling game: a deep old forest seen from far away, rows
+of huge ancient oaks fading into soft green-gold mist, light rays between the trunks, a ruined stone arch
+covered in ivy half hidden among the trees. Soft and hazy, lower contrast than the front layers. Evenly lit
+from the left edge to the right edge. No characters, no animals, no text. The left and right edges must match
+so it repeats seamlessly. Plain solid #FF00FF magenta background everywhere above the treetops. Very wide
+image, aspect ratio 21:9.
+```
+
+**`perto`** (21:9; anexar o `robin-hood.jpg`)
+
+```
+Create an image. Use the attached image only as a style reference, but make a new scene. The middle background
+layer of a 2D side-scrolling game: big twisted mossy oak trunks and hanging roots close to the viewer, long
+strands of moss hanging from the branches, ferns and small glowing blue and purple mushrooms at the bottom, a
+few old wooden targets with arrows stuck in them, a rope bridge high between two trees. Rich green and warm
+brown, golden light spots. Evenly lit from the left edge to the right edge. No characters, no text. The left
+and right edges must match so it repeats seamlessly. Plain solid #FF00FF magenta background in the gaps
+between the trees (where the far layer will show). Very wide image, aspect ratio 21:9.
+```
+
+**`prado`** (4:1; o chão onde o herói anda)
+
+```
+Create an image. A long strip of forest floor for a 2D side-scrolling game, seen from the side: a mossy dirt
+path with thick old roots crossing it, ferns, clover, fallen leaves and small stones, the top edge is the grass
+line where the hero walks, flat and even across the whole image. Below the surface, dark rich earth with roots.
+Warm afternoon light. Painterly hand-painted 2D game art with soft visible brush strokes, like a cozy modern
+fantasy indie platformer. The left and right edges must match so it repeats seamlessly. No characters, no
+text. Very wide image, aspect ratio 4:1.
+```
+
+**`prado_vala`** (o mesmo chão com um buraco; anexar **só** o `prado.jpg` aprovado)
+
+```
+Create an image. The same forest floor strip as the attached image (same colors, same light, same style), but
+with one gap in the middle: the path breaks off with a crumbling earth edge on both sides, roots and dirt
+falling into the hole, and the hole goes down into deep darkness. The grass line on the left and right of the
+gap stays exactly at the same height as in the attached image. Painterly hand-painted 2D game art. No
+characters, no text. Very wide image, aspect ratio 4:1.
+```
+
+**Árvores (4 peças, fundo magenta; gerar o tronco primeiro e anexar nas outras três)**
+
+**`arvore_tronco`** (1:3)
+
+```
+Create an image. A straight vertical section of a huge ancient oak trunk from an old green forest, dark brown
+bark with deep grooves, thick patches of bright green moss and a little ivy climbing it, warm golden light on
+the right side. Only the middle of the trunk: no roots, no branches, no leaves, no top. The top and bottom edges
+must match so the image can be repeated vertically (seamless vertical tile). Side view, straight and centered,
+plain solid #FF00FF magenta background on both sides, no shadow, no text. Painterly 2D game art style. Tall
+portrait image, aspect ratio 1:3.
+```
+
+**`arvore_raiz`** (2:1; anexar o tronco)
+
+```
+Create an image. The base of the same huge oak trunk (same bark, same moss, same colors as the attached trunk)
+with thick mossy roots spreading to both sides and gripping the ground, a few ferns between the roots. The
+trunk is cut straight at the top (it continues upward in the game) and has the same width as the trunk
+section. Side view, centered, plain solid #FF00FF magenta background, no ground, no shadow, no text. Painterly
+2D game art style. Wide image, aspect ratio 2:1.
+```
+
+**`arvore_galho`** (4:1; anexar o tronco)
+
+```
+Create an image. One thick horizontal branch of the same oak (same bark and moss as the attached trunk),
+growing from the left edge of the image to the right, where it ends in a rounded tip with a cluster of green
+leaves. The TOP of the branch must be flat and straight like a walkable ledge, with nothing sticking up above
+it. Long strands of moss and a few leaves hang only BELOW the branch. Side view, plain solid #FF00FF magenta
+background, no shadow, no text. Painterly 2D game art style. Very wide image, aspect ratio 4:1.
+```
+
+**`arvore_copa`** (3:2; anexar o tronco)
+
+```
+Create an image. The big leafy crown of the same old oak (same colors as the attached trunk), seen from the
+side: a wide full canopy of clustered leaf clumps, deep green in the shadows, golden yellow-green where the
+afternoon light hits the top, a few strands of moss hanging from the bottom. NO trunk and NO branches visible
+anywhere: the underside is a continuous mass of leaves, darker at the bottom center. Plain solid #FF00FF magenta
+background, no shadow, no text. Painterly 2D game art style. Wide image, aspect ratio 3:2.
+```
+
+### PixelLab
+
+**Robin Hood** (chefe; Create Character, Sidescroller, East, ~96 px, do mesmo tamanho dos heróis ou um pouco
+maior; pasta `chefes/robin`; anexar `web/bestiario/robin-hood.jpg` como referência se o PixelLab aceitar)
+
+```
+Robin Hood, a famous forest archer for a fantasy game boss: a young man in a long dark green hooded cloak with
+torn edges, green tunic with leather straps, a belt with pouches and a dagger, brown trousers and tall leather
+boots, a quiver of arrows with green feathers on his back, a long wooden bow in his hand. Confident, quick and
+dangerous. Side view, 16-bit detailed pixel art, black outline, transparent background.
+```
+
+| Jogo | Quadros | Descrição |
+|---|---|---|
+| `parado` | 4 | `Standing on a branch, bow lowered, cloak moving a little in the wind.` |
+| `atirar` | 6 | `Draws the bow, aims forward and shoots one arrow.` |
+| `tripla` | 6 | `Draws three arrows at once and shoots them in a fan.` |
+| `pular` | 6 | `Jumps and does a fast forward somersault in the air, cloak flying.` |
+| `facada` | 6 | `Leaps down and stabs forward with the dagger.` |
+| `recarregar` | 4 | `Reaches back to the quiver and pulls out new arrows, bow lowered.` |
+| `tonto` | 4 | `Dizzy after missing, swaying on his feet, head shaking.` |
+| `fraco` | 4 | `Falls to his knees, drops the bow and fades into silver dust.` |
+
+**Bandido do bando** (inimigo; Create Character, Sidescroller, East, ~64 px; pasta `inimigos/bandido`)
+
+```
+A forest bandit from Robin Hood's gang for a fantasy game: a scruffy man in a brown-green hood and patched
+tunic, a red cloth covering his mouth, holding a wooden slingshot. Side view, 16-bit detailed pixel art,
+black outline, transparent background.
+```
+
+| Jogo | Quadros | Descrição |
+|---|---|---|
+| `andar` | 6 | `Walks forward, slingshot in hand.` |
+| `atirar` | 5 | `Stops, pulls the slingshot back and shoots a stone.` |
+
+**Corvo** (inimigo; Create Character, Sidescroller, East, ~48 px; pasta `inimigos/corvo`)
+
+```
+A big black crow with glossy feathers, a yellow beak and small red eyes, for a fantasy game. Side view,
+16-bit detailed pixel art, black outline, transparent background.
+```
+
+| Jogo | Quadros | Descrição |
+|---|---|---|
+| `voar` | 6 | `Flying in place, flapping its wings.` |
+
+**Ícone do Sapato alado** (64×64, como os outros ícones da seção 4.15; salvar em `img/sprites/objetos/itens/sapato.png`)
+
+```
+A single light leather shoe with a small white feathered wing on the heel, glowing softly, fantasy game item
+icon, 16-bit pixel art, black outline, transparent background.
+```
+
+A flecha, as pedras do estilingue e o pó prateado o jogo desenha.
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

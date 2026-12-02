@@ -15,6 +15,10 @@ window.MAPA = {
       img: '../web/locais/05-o-lago-e-a-ilha.jpg', x: 0.42, y: 0.8 },
     { id: 'vaca', nome: 'O pasto', chefe: 'Ageláda (a vaca)', fase: 'vaca',
       img: '../web/locais/08-o-pasto-da-vaca-e-o-ovni.jpg', x: 0.435, y: 0.45 },
+    // (2026-12-02, Erick) o Robin Hood ganhou fase própria, entre o pasto e a caverna. O mapa pintado ainda não
+    // tem a floresta dele: o marcador fica no bosque à esquerda do pasto; a imagem do cartão é a do bestiário.
+    { id: 'robin', nome: 'A floresta do arqueiro', chefe: 'Robin Hood', fase: 'robin',
+      img: '../web/bestiario/robin-hood.jpg', x: 0.33, y: 0.55 },
     { id: 'caverna', nome: 'A caverna à noite', chefe: 'Fobétor (o pesadelo)', fase: 'caverna', depois: 'sonho',   // depois: a 2ª parte (o sonho)
       img: '../web/locais/09-a-caverna-a-noite.jpg', x: 0.335, y: 0.21 },
     { id: 'grifo', nome: 'A clareira do grifo', chefe: 'Grifo', fase: null,

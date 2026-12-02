@@ -307,6 +307,7 @@ function makeEnemies() {
     const e = { tipo: d.tipo, T, w: T.w, h: T.h, hp: d.vida, max: d.vida, flash: 0 };
     if (T.mov === 'patrulha') Object.assign(e, { x: d.x, y: GROUND - T.h, x1: d.x1, x2: d.x2, vx: d.vel });
     else if (T.mov === 'mao') Object.assign(e, { x: d.x - T.w / 2, y: GROUND + 10, base: d.x - T.w / 2, estado: 'escondida', t: 0, espera: 0, face: -1 });
+    else if (T.mov === 'atirador') Object.assign(e, { x: d.x, y: GROUND - T.h, x1: d.x1, x2: d.x2, vx: d.vel, cd: 1 + Math.random(), face: -1, puxa: 0 });
     else Object.assign(e, { bx: d.x, by: d.y, x: d.x, y: d.y, t: d.t || 0 });
     return e;
   }).concat(guardiaoDaSala());
@@ -2397,6 +2398,200 @@ CHEFES.fobetor = (() => {
   };
 })();
 
+CHEFES.robin = (() => {
+  // Robin Hood (2026-12-02, Erick e Milena), a floresta do arqueiro. Ficha (p. 23): Flechada, Flechada tripla e
+  // Facada; perícias Acrobacia e Pontaria. Vencer (p. 35): "arrancando a cabeça ou fazendo ele chegar a 0 PS".
+  // Luta: ele fica nos galhos altos da arena (as plataformas da arena acima de y 300) e atira de longe (flecha
+  // simples e o leque da tripla), pulando de galho em galho com mortal (Acrobacia). Se o herói chega perto, ele
+  // desce com a Facada. Fica vulnerável quando para para recarregar e quando erra a facada (fica tonto no chão).
+  // Fora disso ele desvia: o golpe no corpo tira só 30%. A cabeça é o ponto fraco (crítico; dobrado se vulnerável).
+  // O Gibão de couro (pasto) segura as flechas (60% menos dano). O Sapato alado (pulo duplo) alcança os galhos.
+  // Sem a arte do PixelLab (chefes/robin: parado, atirar, tripla, pular, facada, recarregar, tonto, fraco), o jogo desenha.
+  const enraged = b => b.fire < b.max * .4;
+  const ALT = 86;   // dos pés ao topo do capuz
+  const PADRAO = ['flecha', 'flecha', 'tripla', 'flecha', 'tripla'];
+  const NOMES = { flecha: ['Flechada!', '#d9f5a0'], tripla: ['Flechada tripla!', '#b6ff6a'], facada: ['Facada!', '#ff9a9a'], recarrega: ['Recarregando...', '#ffe28a'] };
+  const poleiros = () => {
+    const P = (PLATS || []).filter(p => p.y <= 300 && p.x >= ARENA.x0 - 20 && p.x + p.w <= ARENA.x1 + 20).map(p => ({ x: p.x + p.w / 2, y: p.y }));
+    return P.length ? P : [{ x: ARENA.x0 + 700, y: GROUND }];
+  };
+  const vulneravel = b => b.state === 'recarrega' || b.state === 'tonto';
+  const corpo = b => ({ x: b.x - 14, y: b.y - ALT + 18, w: 28, h: ALT - 18 });
+  const cabeca = b => ({ x: b.x + b.face * 2, y: b.y - ALT + 16 });
+  function fala(b, k) { const [txt, cor] = NOMES[k]; texts.push({ x: b.x - txt.length * 4, y: b.y - ALT - 28, txt, c: cor, life: 1.4 }); }
+  function pular(b, alvo, dur, flip = true, depois = null) { b.state = 'salta'; b.st = 0; b.salto = { x0: b.x, y0: b.y, x1: alvo.x, y1: alvo.y, dur, flip, depois, h: flip ? 90 : 50 }; }
+  function outroPoleiro(b) {
+    const pcx = player.x + player.w / 2, op = poleiros().filter(p => Math.abs(p.x - b.x) > 60 || Math.abs(p.y - b.y) > 40);
+    if (!op.length) return poleiros()[0];
+    op.sort((a, c) => Math.abs(c.x - pcx) - Math.abs(a.x - pcx));   // de preferência o mais longe do herói
+    return op[Math.random() < .7 ? 0 : Math.min(1, op.length - 1)];
+  }
+  function atirar(b, n) {
+    const pcx = player.x + player.w / 2, pcy = player.y + player.h / 2, ox = b.x + b.face * 22, oy = b.y - ALT * .64, v = 560;
+    const d = Math.hypot(pcx - ox, pcy - oy), tq = d / v, a0 = Math.atan2(pcy - oy, pcx - ox) - (.5 * 300 * tq * tq) / Math.max(60, d);
+    for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * .14; b.flechas.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 3, dano: n > 1 ? b.cfg.dano.tripla : b.cfg.dano.flecha, presa: 0 }); }
+  }
+  const desvia = b => {
+    if (vulneravel(b)) return 1;
+    if (time - b.desvioT > .7) { b.desvioT = time; texts.push({ x: b.x - 30, y: b.y - ALT - 14, txt: 'Desviou!', c: '#d9f5a0', life: .9 }); }
+    return .3;
+  };
+
+  // ---- desenho feito pelo jogo (até chegar a arte do PixelLab) ----
+  function figura(b) {
+    const T = b.state, t = time, mira = T === 'mira', arcoFrente = mira || T === 'solta' || T === 'enter';
+    const puxa = mira ? clamp(b.st / (enraged(b) ? .55 : .7), 0, 1) : 0;
+    ctx.fillStyle = '#1f3a1e';   // capa, atrás
+    ctx.beginPath(); ctx.moveTo(-6, -72); ctx.quadraticCurveTo(-28, -34, -22 + Math.sin(t * 3) * 3, -6); ctx.lineTo(-4, -12); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(-11, -60); ctx.rotate(-.45);   // aljava nas costas
+    ctx.fillStyle = '#6a4424'; ctx.fillRect(-4, -14, 8, 26); ctx.fillStyle = '#e8e0c8'; for (let k = 0; k < 3; k++) ctx.fillRect(-3 + k * 3, -21, 1.5, 8);
+    ctx.restore();
+    const passo = T === 'salta' ? 4 : 0;
+    ctx.fillStyle = '#4a3420'; ctx.fillRect(-9, -30, 7, 24 - passo); ctx.fillRect(2, -30, 7, 24);   // pernas
+    ctx.fillStyle = '#2a1c10'; ctx.fillRect(-10, -8 - passo, 9, 8); ctx.fillRect(1, -8, 10, 8);   // botas
+    ctx.fillStyle = '#3e6a2e'; ctx.beginPath(); ctx.moveTo(-11, -64); ctx.lineTo(11, -64); ctx.lineTo(14, -26); ctx.lineTo(-14, -26); ctx.closePath(); ctx.fill();   // túnica
+    ctx.fillStyle = '#2a1a0e'; ctx.fillRect(-12, -42, 24, 4); ctx.fillStyle = '#c8a24a'; ctx.fillRect(-2, -42, 4, 4);   // cinto
+    ctx.fillStyle = '#e2b88e'; ctx.fillRect(-5, -78, 11, 13);   // rosto
+    ctx.fillStyle = '#2c5224';   // capuz
+    ctx.beginPath(); ctx.moveTo(-9, -64); ctx.lineTo(-10, -79); ctx.lineTo(-2, -90); ctx.lineTo(5, -83); ctx.lineTo(10, -79); ctx.lineTo(6, -77); ctx.lineTo(-4, -78); ctx.lineTo(-5, -65); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(2, -73, 2, 2);
+    ctx.strokeStyle = '#e2b88e'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    if (arcoFrente) {   // arco esticado à frente; a corda puxada até perto do rosto
+      const px = 20 - puxa * 18;
+      ctx.beginPath(); ctx.moveTo(3, -58); ctx.lineTo(31, -58); ctx.moveTo(-2, -58); ctx.lineTo(px, -59); ctx.stroke();
+      ctx.strokeStyle = '#7a4a1e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(10, -58, 22, -1.12, 1.12); ctx.stroke();
+      ctx.strokeStyle = '#e8e0c8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(19.6, -77.8); ctx.lineTo(px, -58); ctx.lineTo(19.6, -38.2); ctx.stroke();
+      if (mira) { ctx.strokeStyle = '#c8b48a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, -58); ctx.lineTo(40, -58); ctx.stroke(); ctx.fillStyle = '#d8dce6'; ctx.beginPath(); ctx.moveTo(40, -61); ctx.lineTo(46, -58); ctx.lineTo(40, -55); ctx.closePath(); ctx.fill(); }
+    } else if (T === 'golpe' || (T === 'salta' && b.salto && b.salto.depois)) {   // facada
+      ctx.beginPath(); ctx.moveTo(3, -58); ctx.lineTo(18, -50); ctx.stroke();
+      ctx.fillStyle = '#d8dce6'; ctx.fillRect(18, -53, 16, 3); ctx.fillStyle = '#6a4424'; ctx.fillRect(14, -54, 5, 5);
+      ctx.strokeStyle = '#7a4a1e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-14, -50, 20, -1.1, 1.1); ctx.stroke();
+    } else {   // arco na mão, abaixado
+      ctx.beginPath(); ctx.moveTo(3, -58); ctx.lineTo(12, -40); ctx.stroke();
+      ctx.strokeStyle = '#7a4a1e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(4, -40, 22, -1.12, 1.12); ctx.stroke();
+      ctx.strokeStyle = '#e8e0c8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(13.6, -59.8); ctx.lineTo(13.6, -20.2); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
+    if (T === 'tonto') for (let k = 0; k < 3; k++) {   // estrelinhas em volta da cabeça
+      const a = t * 4 + k * 2.1; ctx.fillStyle = '#ffe28a'; ctx.fillRect(Math.round(Math.cos(a) * 16) - 2, Math.round(-96 + Math.sin(a) * 4) - 2, 4, 4);
+    }
+    if (T === 'recarrega') { ctx.fillStyle = '#e8e0c8'; ctx.fillRect(-20, -84 - (t * 30 % 10), 2, 10); }   // pegando flecha da aljava
+  }
+
+  return {
+    enraged,
+    criar(cfg) {
+      const P = poleiros().slice().sort((a, c) => a.x - c.x), p = P[P.length - 1];
+      return { cfg, x: p.x, y: p.y, face: -1, fire: cfg.vida, max: cfg.vida, state: 'espera', st: 0, flash: 0, dead: false, deadT: 0,
+        passo: 0, tiros: 0, flechas: [], facaCd: 1.5, rot: 0, alpha: 1, hx: p.x, hy: p.y - ALT + 16, salto: null, vy: 0,
+        gibaoT: -9, desvioT: -9, ultimo: 'flecha', acertou: false };
+    },
+    atualizar(b, dt) {
+      b.st += dt; b.flash = Math.max(0, b.flash - dt); b.facaCd = Math.max(0, b.facaCd - dt);
+      const D = b.cfg.dano, fur = enraged(b), sp = fur ? 1.3 : 1, pcx = player.x + player.w / 2, pes = player.y + player.h;
+      for (const f of b.flechas) {   // flechas: caem um pouco; no chão ficam cravadas um tempo
+        if (f.presa) { f.presa -= dt; continue; }
+        f.vy += 300 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vida -= dt; f.a = Math.atan2(f.vy, f.vx);
+        if (!b.dead && player.inv <= 0 && circleRect(f.x, f.y, 4, player)) {
+          let d = f.dano;
+          if (itens.livre === 'gibao') {   // o Gibão de couro segura a flecha
+            d = Math.max(1, Math.round(d * .4));
+            if (time - b.gibaoT > 2.5) { b.gibaoT = time; floatText(player.x - 50, player.y - 34, 'O gibão segurou a flecha!', '#ffe28a'); }
+          }
+          hurtPlayer(d, f.x); f.vida = 0;
+        }
+        if (f.y >= GROUND - 2) { f.y = GROUND - 2; f.presa = 1.5; }
+      }
+      b.flechas = b.flechas.filter(f => (f.presa ? f.presa > 0 : f.vida > 0) && f.x > ARENA.x0 - 200 && f.x < ARENA.x1 + 200);
+
+      if (b.dead) {   // cai do galho e vira pó prateado; cai o pingente
+        b.deadT += dt;
+        if (b.y < GROUND) { b.vy += 1400 * dt; b.y = Math.min(GROUND, b.y + b.vy * dt); }
+        b.rot = -b.face * Math.PI / 2 * Math.min(1, b.deadT * 2);
+        b.alpha = 1 - clamp((b.deadT - 1.4) / 1, 0, 1);
+        if (b.deadT > 1.2 && Math.random() < dt * 40) particles.push({ x: b.x + rnd(-40, 40), y: b.y - rnd(0, 30), vx: rnd(-20, 20), vy: rnd(-70, -20), life: 1, max: 1, c: Math.random() < .5 ? '#e8eef8' : '#a8b4c8', s: rnd(2, 4), g: -10 });
+        if (b.deadT > 2.4 && !pendant) pendant = { x: b.x, y: b.y - 30, vy: 0, t: 0 };
+        b.hx = b.x; b.hy = b.y - 30;
+        return;
+      }
+      const T = b.state, perto = Math.abs(pcx - b.x) < 160 && pes > b.y - 60;
+      const mira = () => { b.state = 'mira'; b.st = 0; };
+      if (T === 'espera') b.face = -1;
+      else if (T === 'enter') {
+        if (b.st < dt * 1.5) { floatText(b.x - 70, b.y - ALT - 44, 'Seu ouro ou sua vida!', '#d9f5a0'); shake = .2; }
+        if (b.st > 1.3) mira();
+      } else if (T === 'mira') {
+        b.face = pcx < b.x ? -1 : 1;
+        if (perto && b.facaCd <= 0) {   // desce do galho com a Facada
+          fala(b, 'facada'); b.facaCd = 3.2;
+          pular(b, { x: clamp(pcx - b.face * 26, ARENA.x0 + 30, ARENA.x1 - 30), y: player.onGround ? pes : GROUND }, .55 / sp, false, 'golpe');
+        } else if (b.st > .75 / sp) {
+          const k = PADRAO[b.passo++ % PADRAO.length]; b.ultimo = k; fala(b, k);
+          atirar(b, k === 'tripla' ? (fur ? 5 : 3) : 1); b.tiros++; b.state = 'solta'; b.st = 0;
+        }
+      } else if (T === 'solta') {
+        if (b.st > .45 / sp) {
+          if (b.tiros >= (fur ? 3 : 4)) { b.tiros = 0; b.state = 'recarrega'; b.st = 0; fala(b, 'recarrega'); }
+          else if (Math.random() < .4) pular(b, outroPoleiro(b), .8 / sp);
+          else mira();
+        }
+      } else if (T === 'recarrega') {
+        if (b.st > (fur ? 1.3 : 1.8)) pular(b, outroPoleiro(b), .8 / sp);
+      } else if (T === 'salta') {   // salto em arco; entre galhos, com mortal (Acrobacia)
+        const S = b.salto, k = clamp(b.st / S.dur, 0, 1);
+        b.x = S.x0 + (S.x1 - S.x0) * k; b.y = S.y0 + (S.y1 - S.y0) * k - 4 * S.h * k * (1 - k);
+        if (Math.abs(S.x1 - S.x0) > 4) b.face = S.x1 > S.x0 ? 1 : -1;
+        b.rot = S.flip ? k * Math.PI * 2 * b.face : 0;
+        if (k >= 1) { b.rot = 0; if (S.depois === 'golpe') { b.state = 'golpe'; b.st = 0; b.acertou = false; } else mira(); }
+      } else if (T === 'golpe') {
+        if (b.st < .25 && !b.acertou && overlap(player, { x: b.x + (b.face > 0 ? 0 : -60), y: b.y - 70, w: 60, h: 70 })) { b.acertou = true; hurtPlayer(D.facada, b.x); }
+        if (b.st > .35) {
+          if (b.acertou) pular(b, outroPoleiro(b), .8 / sp);
+          else { b.state = 'tonto'; b.st = 0; floatText(b.x - 26, b.y - ALT - 30, 'Errou!', '#ffe28a'); }
+        }
+      } else if (T === 'tonto') {
+        if (b.st > (fur ? 1.3 : 1.8)) pular(b, outroPoleiro(b), .8 / sp);
+      }
+      const H = cabeca(b); b.hx = H.x; b.hy = H.y;
+    },
+    acertoCirculo(b, x, y, r) {
+      if (b.dead) return null;
+      const H = cabeca(b);
+      if (Math.hypot(x - H.x, y - H.y) < 11 + r) return { x: H.x, y: H.y, mult: vulneravel(b) ? 2 : 1.3 };
+      if (circleRect(x, y, r, corpo(b))) return { x, y, mult: desvia(b) };
+      return null;
+    },
+    acertoRet(b, rr) {
+      if (b.dead) return null;
+      const H = cabeca(b), c = corpo(b);
+      if (circleRect(H.x, H.y, 11, rr)) return { x: H.x, y: H.y, mult: vulneravel(b) ? 2 : 1.3 };
+      if (overlap(rr, c)) return { x: clamp(rr.x + rr.w / 2, c.x, c.x + c.w), y: rr.y + rr.h / 2, mult: desvia(b) };
+      return null;
+    },
+    desenhar(b) {
+      for (const f of b.flechas) {   // flecha: haste, ponta e pena verde
+        ctx.save(); ctx.translate(f.x - camX, f.y); ctx.rotate(f.a || 0);
+        ctx.fillStyle = '#c8b48a'; ctx.fillRect(-16, -1, 18, 2);
+        ctx.fillStyle = '#d8dce6'; ctx.beginPath(); ctx.moveTo(2, -3); ctx.lineTo(8, 0); ctx.lineTo(2, 3); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#5aa83a'; ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-21, -4); ctx.lineTo(-12, 0); ctx.lineTo(-21, 4); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+      if (b.alpha <= 0) return;
+      const S = b.cfg.sprite && sprite(b.cfg.sprite);
+      const anim = b.dead ? 'fraco' : { espera: 'parado', enter: 'parado', mira: b.ultimo === 'tripla' && b.passo % PADRAO.length === 0 ? 'tripla' : 'atirar', solta: 'parado', salta: 'pular', golpe: 'facada', recarrega: 'recarregar', tonto: 'tonto' }[b.state];
+      ctx.save(); ctx.globalAlpha = b.alpha;
+      if (b.flash > 0) ctx.filter = 'brightness(2.2)';
+      if (S && temAnim(S, anim)) drawFrame(S, anim, time * 8, b.x - camX, b.y, b.face, 1, 1, b.rot);   // arte do PixelLab
+      else {
+        ctx.translate(Math.round(b.x - camX), Math.round(b.y));
+        if (b.rot) { ctx.translate(0, -40); ctx.rotate(b.rot); ctx.translate(0, 40); }
+        ctx.scale(b.face, 1); figura(b);
+      }
+      ctx.restore();
+    },
+  };
+})();
+
 const CHEFE = CHEFE_CFG ? CHEFES[CHEFE_CFG.tipo] : null;   // (2026-11-28) a caverna acordada não tem chefe
 
 function startBoss() {
@@ -2751,6 +2946,35 @@ function atualizarDrops(dt) {
   drops = drops.filter(d => !d.pego);
 }
 
+// (2026-12-02) bandido do bando do Robin Hood: anda de um lado a outro; quando vê o herói, para, puxa o estilingue
+// e atira uma pedra em arco (cai onde o herói estava). As pedras ficam em `pedras`.
+let pedras = [];
+function atualizarBandido(e, dt) {
+  const pcx = player.x + player.w / 2, ex = e.x + e.w / 2, dx = pcx - ex;
+  if (Math.abs(dx) < 430 && Math.abs(player.y - e.y) < 240) {
+    e.face = dx > 0 ? 1 : -1; e.cd -= dt; e.puxa = clamp(1 - e.cd / .6, 0, 1);
+    if (e.cd <= 0) {
+      e.cd = 2.2; e.puxa = 0;
+      const t = .85, ox = ex + e.face * 16, oy = e.y + 16, ty = player.y + player.h / 2;
+      pedras.push({ x: ox, y: oy, vx: (pcx - ox) / t, vy: (ty - oy) / t - .5 * 900 * t, vida: 3 });
+    }
+  } else {
+    e.puxa = 0; e.cd = Math.max(e.cd, .8);
+    e.x += e.vx * dt;
+    if (e.x < e.x1) { e.x = e.x1; e.vx = Math.abs(e.vx); }
+    if (e.x > e.x2) { e.x = e.x2; e.vx = -Math.abs(e.vx); }
+    e.face = e.vx > 0 ? 1 : -1;
+  }
+}
+function atualizarPedras(dt) {
+  for (const p of pedras) {
+    p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vida -= dt;
+    if (circleRect(p.x, p.y, 5, player)) { hurtPlayer((INIMIGOS.bandido && INIMIGOS.bandido.pedra) || 6, p.x); p.vida = 0; }
+    if (p.y > GROUND + 30) p.vida = 0;
+  }
+  pedras = pedras.filter(p => p.vida > 0);
+}
+
 function update(dt) {
   time += dt; playTime += dt;
   updatePlayer(dt);
@@ -2765,6 +2989,7 @@ function update(dt) {
       if (e.x > e.x2) { e.x = e.x2; e.vx = -Math.abs(e.vx); }
     } else if (e.T.mov === 'mimico') atualizarMimico(e, dt);
     else if (e.T.mov === 'mao') atualizarMao(e, dt);
+    else if (e.T.mov === 'atirador') atualizarBandido(e, dt);
     else { e.t += dt; e.x = e.bx + Math.sin(e.t * .8) * 90; e.y = e.by + Math.sin(e.t * 2.1) * 35; }
     if (e.T.paz) {   // não ataca; encostar deixa com 1 de vida; a investida só vem se for atacado
       if (overlap(player, e)) {
@@ -2779,6 +3004,7 @@ function update(dt) {
     } else if (overlap(player, e) && e.estado !== 'dorme' && !(e.T.mov === 'mao' && e.estado !== 'agarrar' && e.estado !== 'parada')) hurtPlayer(e.T.dano, e.x + e.w / 2);
   }
   enemies = enemies.filter(e => !e.dead);
+  atualizarPedras(dt);
 
   for (const o of shots) {
     o.vy += (PODER.gravidade || 0) * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.life -= dt;
@@ -2826,6 +3052,7 @@ function update(dt) {
       floatText(b.x - 60, b.y - 40, b.texto || 'Baú!', '#ffe28a');
       if (b.cura) { player.hp = maxHp(); player.pe = maxPe(); player.poison = 0; }
       if (b.xp) gainXp(b.xp, b.x, b.y - 10);
+      if (b.item) equipar(b.item);   // (2026-12-02) baú com um equipamento dentro
     }
   }
   if (pendant) {
@@ -5230,7 +5457,41 @@ function drawDrops() {
     ctx.restore();
   }
 }
+// (2026-12-02) desenhos provisórios da floresta do arqueiro (até a arte do PixelLab: inimigos/bandido e inimigos/corvo)
+function drawBandido(e, x) {
+  const f = e.face || 1, p = e.puxa || 0, passo = p ? 0 : Math.sin(time * 10 + e.x) * 3;
+  ctx.save(); ctx.translate(Math.round(x + e.w / 2), Math.round(e.y + e.h)); ctx.scale(f, 1);
+  if (e.flash > 0) ctx.filter = 'brightness(2.2)';
+  ctx.fillStyle = '#3a2a1a'; ctx.fillRect(-8 + passo, -16, 6, 16); ctx.fillRect(2 - passo, -16, 6, 16);   // pernas
+  ctx.fillStyle = '#5a4a28'; ctx.fillRect(-11, -38, 22, 24);   // túnica
+  ctx.fillStyle = '#2a1a10'; ctx.fillRect(-11, -24, 22, 3);
+  ctx.fillStyle = '#e0b48a'; ctx.fillRect(-5, -48, 10, 11);   // rosto
+  ctx.fillStyle = '#7a2a20'; ctx.fillRect(-5, -42, 11, 5);   // lenço na boca
+  ctx.fillStyle = '#3a3a22'; ctx.beginPath(); ctx.moveTo(-9, -38); ctx.lineTo(-8, -51); ctx.lineTo(0, -56); ctx.lineTo(8, -50); ctx.lineTo(-1, -48); ctx.lineTo(-3, -38); ctx.closePath(); ctx.fill();   // capuz
+  ctx.fillStyle = '#111'; ctx.fillRect(2, -46, 2, 2);
+  ctx.strokeStyle = '#6a4424'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(6, -33); ctx.lineTo(17, -35); ctx.moveTo(17, -35); ctx.lineTo(21, -42); ctx.moveTo(17, -35); ctx.lineTo(22, -30); ctx.stroke();   // estilingue
+  ctx.strokeStyle = '#d8c8a0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(21, -42); ctx.lineTo(15 - p * 14, -36); ctx.lineTo(22, -30); ctx.stroke();
+  if (p > .2) { ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(15 - p * 14, -36, 2.5, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+function drawCorvo(e, x) {
+  const f = player.x > e.x ? 1 : -1, asa = Math.sin(time * 14 + e.x) * 8;
+  ctx.save(); ctx.translate(Math.round(x + e.w / 2), Math.round(e.y + e.h / 2)); ctx.scale(f, 1);
+  if (e.flash > 0) ctx.filter = 'brightness(2.2)';
+  ctx.fillStyle = '#16131c';
+  ctx.beginPath(); ctx.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(11, -3, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(-20, -4); ctx.lineTo(-19, 5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2a2434'; ctx.beginPath(); ctx.moveTo(-6, -2); ctx.lineTo(6, -2); ctx.lineTo(-4, -10 - asa); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#d8a030'; ctx.beginPath(); ctx.moveTo(15, -5); ctx.lineTo(22, -2); ctx.lineTo(15, -1); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ff4a30'; ctx.fillRect(12, -6, 2, 2);
+  ctx.restore();
+}
+function drawPedras() {
+  for (const p of pedras) { ctx.fillStyle = '#7a7470'; ctx.beginPath(); ctx.arc(p.x - camX, p.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#a8a29c'; ctx.fillRect(p.x - camX - 2, p.y - 3, 2, 2); }
+}
 function drawEnemies(frente = false) {
+  if (!frente) drawPedras();
   for (const e of enemies) {
     if (!!e.T.paz !== frente) continue;   // besouro grande: desenhado depois do mato alto (drawFrente)
     const x = e.x - camX; if (x < -e.w - 60 || x > W + 60) continue;
@@ -5241,6 +5502,8 @@ function drawEnemies(frente = false) {
     const S = e.T.sprite ? sprite(e.T.sprite) : null;
     if (e.T.mov === 'mimico') drawMimico(e, x);
     else if (e.T.mov === 'mao') drawMao(e, x);
+    else if (!S && e.tipo === 'bandido') drawBandido(e, x);
+    else if (!S && e.tipo === 'corvo') drawCorvo(e, x);
     else if (S) {
       const face = e.T.mov === 'patrulha' ? (e.vx > 0 ? 1 : -1) : (player.x > e.x ? 1 : -1);
       // besouro (PixelLab, 2026-11-21): andar; ao ser atacado, preparar (a cabeça desce e ele treme) e investida
