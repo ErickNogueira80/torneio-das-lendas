@@ -303,18 +303,20 @@ window.FASES = {
     // são o degrau para quem não tem o sapato.
     plataformas: [
       { x: 450, y: 362, w: 150 }, { x: 680, y: 292, w: 140 },
-      { x: 1350, y: 352, w: 150 }, { x: 1580, y: 282, w: 150 },
       { x: 2050, y: 362, w: 140 }, { x: 2280, y: 300, w: 150 },
       { x: 2700, y: 362, w: 150 }, { x: 2930, y: 292, w: 140 },
       { x: 3400, y: 352, w: 150 },
       { x: 4320, y: 362, w: 140 }, { x: 4540, y: 282, w: 140 }, { x: 4760, y: 200, w: 120 },   // a subida do baú do sapato
-      { x: 5300, y: 352, w: 150 }, { x: 5530, y: 282, w: 150 },
       { x: 6000, y: 362, w: 140 },
       { x: 6600, y: 352, w: 150 }, { x: 6830, y: 282, w: 150 }, { x: 7060, y: 200, w: 120 },
-      { x: 7700, y: 352, w: 150 }, { x: 7950, y: 290, w: 140 },
       // arena
       { x: 8660, y: 250, w: 150 }, { x: 8900, y: 360, w: 110 }, { x: 9050, y: 240, w: 130 },
       { x: 9240, y: 360, w: 110 }, { x: 9420, y: 250, w: 150 },
+    ],
+    // (2026-12-02, Erick) carvalhos: árvore com os 2 galhos pintados (o da esquerda baixo, o da direita alto), no lugar
+    // de 3 pares de galhos; esp: espelhada (o alto fica à esquerda)
+    objetos: [
+      { tipo: 'carvalho', x: 1340 }, { tipo: 'carvalho', x: 5290, esp: true }, { tipo: 'carvalho', x: 7690 },
     ],
     baus: [
       { x: 4820, y: 200, item: 'sapato', texto: 'Baú escondido!' },   // o Sapato alado (pulo duplo)

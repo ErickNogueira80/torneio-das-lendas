@@ -58,6 +58,9 @@ const OBJETOS_PASTO = {   // (2026-11-21) objetos de dia, sem base de capim: med
   // (2026-11-28, Erick) a escada é uma rampa pelo meio dos degraus: o herói sobe andando, sem cair de degrau em degrau
   escada: { w: 159, h: 90, pisos: [[3, 112, 54, 5], [112, 134, 5]] },
   livro: { w: 171, h: 75, pisos: [[14, 158, 8]] },
+  // floresta do arqueiro (2026-12-02, Erick): árvore inteira com 2 galhos pintados, o da esquerda mais baixo; cada
+  // galho é uma rampa (do começo à ponta). base: a raiz entra 64 px no chão (assenta, como as outras árvores)
+  carvalho: { w: 131, h: 230, base: 64, gorda: 1.4, pisos: [[4, 48, 131, 145], [80, 124, 109, 97]] },
 };
 const OBJ_BASE = 6;   // o pé do objeto fica no meio da faixa de capim, junto da linha dos pés (Erick, 2026-11-21: centralizar)
 // altura do piso de uma plataforma no x dado (rampa: y no começo e y2 no fim)
@@ -67,9 +70,10 @@ function platsDosObjetos(objs) {
   for (const o of objs) {
     const O = OBJETOS_PASTO[o.tipo]; if (!O) continue;
     const topo = o.y !== undefined ? o.y : 460 + (O.base ?? OBJ_BASE) - O.h * 2;
+    const g = O.gorda || 1;   // (2026-12-02) objeto esticado na largura (o carvalho, como as outras árvores)
     for (const [a, b, y, y2] of O.pisos) {
-      if (o.esp) { out.push({ x: o.x + (O.w - b) * 2, y: topo + (y2 ?? y) * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y * 2 } : {}) }); continue; }
-      out.push({ x: o.x + a * 2, y: topo + y * 2, w: (b - a) * 2, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * 2 } : {}) });
+      if (o.esp) { out.push({ x: o.x + (O.w - b) * 2 * g, y: topo + (y2 ?? y) * 2, w: (b - a) * 2 * g, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y * 2 } : {}) }); continue; }
+      out.push({ x: o.x + a * 2 * g, y: topo + y * 2, w: (b - a) * 2 * g, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * 2 } : {}) });
     }
   }
   return out;
@@ -86,7 +90,7 @@ if (params.has('limpo')) {   // teste (2026-11-20): só o chão e o herói, para
     { x: 2380, y: 460, w: 1620, h: 140 }, { x: 4120, y: 460, w: F0.fim - 3820, h: 140 },   // (Erick, 2026-11-21: mais 2 buracos)
   ] };
 }
-if (FASES[FASE_ID].objetos && !params.has('limpo')) FASES[FASE_ID].plataformas = platsDosObjetos(FASES[FASE_ID].objetos);   // fase com objetos do pasto
+if (FASES[FASE_ID].objetos && !params.has('limpo')) FASES[FASE_ID].plataformas = [...(FASES[FASE_ID].plataformas || []), ...platsDosObjetos(FASES[FASE_ID].objetos)];   // (2026-12-02) soma aos galhos da fase   // fase com objetos do pasto
 const FASE = FASES[FASE_ID];
 const GROUND = 460;
 const SOLIDS = FASE.solidos, PLATS = FASE.plataformas, CHECKS = FASE.controles, ARENA = FASE.arena;
@@ -2578,12 +2582,17 @@ CHEFES.robin = (() => {
       }
       if (b.alpha <= 0) return;
       const S = b.cfg.sprite && sprite(b.cfg.sprite);
-      const anim = b.dead ? 'fraco' : { espera: 'parado', enter: 'parado', mira: b.ultimo === 'tripla' && b.passo % PADRAO.length === 0 ? 'tripla' : 'atirar', solta: 'parado', salta: 'pular', golpe: 'facada', recarrega: 'recarregar', tonto: 'tonto' }[b.state];
+      const anim = b.dead ? 'fraco' : { espera: 'parado', enter: 'parado', mira: PADRAO[b.passo % PADRAO.length] === 'tripla' ? 'tripla' : 'atirar', solta: 'parado', salta: 'pular', golpe: 'facada', recarrega: 'recarregar', tonto: 'tonto' }[b.state];
       ctx.save(); ctx.globalAlpha = b.alpha;
       if (b.flash > 0) ctx.filter = 'brightness(2.2)';
       // arte do PixelLab; a animação que ainda não chegou usa a pose parada (2026-12-02: só veio o boneco parado)
       const A = S && (temAnim(S, anim) ? anim : temAnim(S, 'parado') ? 'parado' : null);
-      if (A) drawFrame(S, A, time * 8, b.x - camX, b.y, b.face, 1, 1, b.rot);
+      if (A) {   // (2026-12-02) as 8 animações do PixelLab: os golpes tocam uma vez no tempo do estado
+        const n = S.quadros[A].length, uma = (t, dur) => Math.min(t / dur, .999) * n, sp = enraged(b) ? 1.3 : 1;
+        const fr = b.dead ? uma(b.deadT, 1.4) : A === 'atirar' || A === 'tripla' ? uma(b.st, .75 / sp) : A === 'pular' && b.salto ? uma(b.st, b.salto.dur)
+          : A === 'facada' ? uma(b.st, .35) : A === 'recarregar' ? uma(b.st, enraged(b) ? 1.3 : 1.8) : time * (A === 'parado' ? 6 : 8);
+        drawFrame(S, A, fr, b.x - camX, b.y, b.face, 1, 1, b.dead ? 0 : b.rot);
+      }
       else {
         ctx.translate(Math.round(b.x - camX), Math.round(b.y));
         if (b.rot) { ctx.translate(0, -40); ctx.rotate(b.rot); ctx.translate(0, 40); }
@@ -4179,7 +4188,7 @@ function drawObjetos() {
     const im = layer(FASE.fundo, o.tipo), O = OBJETOS_PASTO[o.tipo]; if (!im || !O) continue;
     // medidas em px da arte em pixel (a tela é o dobro); a arte lisa (sem pixel art, 2026-11-21) tem o dobro de linhas: k = 2
     const k = im.naturalHeight / (O.hi || O.h), sx = (O.corte || 0) * k, sw = O.corte ? O.w * k : im.naturalWidth, sh = Math.min(O.h * k, im.naturalHeight);
-    const w = Math.round(sw * 2 / k), h = Math.round(sh * 2 / k), x = Math.round(o.x - camX), yB = o.y !== undefined ? o.y + h : GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
+    const w = Math.round(sw * 2 / k * (O.gorda || 1)), h = Math.round(sh * 2 / k), x = Math.round(o.x - camX), yB = o.y !== undefined ? o.y + h : GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
     ctx.imageSmoothingEnabled = k < 1.5 ? false : true;
     if (o.esp) { ctx.save(); ctx.translate(x + w, 0); ctx.scale(-1, 1); ctx.drawImage(im, sx, 0, sw, sh, 0, yB - h, w, h); ctx.restore(); }   // espelhado
     else ctx.drawImage(im, sx, 0, sw, sh, x, yB - h, w, h);
@@ -5525,7 +5534,7 @@ function drawEnemies(frente = false) {
     else if (!S && e.tipo === 'bandido') drawBandido(e, x);
     else if (!S && e.tipo === 'corvo') drawCorvo(e, x);
     else if (S) {
-      const face = e.T.mov === 'patrulha' ? (e.vx > 0 ? 1 : -1) : (player.x > e.x ? 1 : -1);
+      const face = e.T.mov === 'patrulha' ? (e.vx > 0 ? 1 : -1) : e.T.mov === 'atirador' ? (e.face || 1) : (player.x > e.x ? 1 : -1);
       // besouro (PixelLab, 2026-11-21): andar; ao ser atacado, preparar (a cabeça desce e ele treme) e investida
       const c = e.carga, prep = c && c.fase === 'prepara', vai = c && c.fase === 'vai';
       // pombo (PixelLab, 2026-11-28): voar; no mergulho (investida) o corpo deitado para a frente

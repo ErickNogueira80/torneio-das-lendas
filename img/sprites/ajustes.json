@@ -582,5 +582,9 @@
  },
  "fundos/robin/arvore_galho": {
   "semRosa": true
+ },
+ "inimigos/bandido": {
+  "altura": 58,
+  "suavizar": 1
  }
 }

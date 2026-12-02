@@ -658,6 +658,13 @@ Pessoal (família).
     Depois (Erick): a árvore desceu (base 62 px abaixo do chão, a raiz não flutua), engordou 40% na largura
     (`arvoreGorda` 1,4 na fase) e os fios de musgo rosados dos galhos viraram bege (ajuste `semRosa` nas peças da
     árvore, na ferramenta).
+  - **Carvalho e bonecos do PixelLab (2026-12-02):** a 2ª árvore do Erick tem dois galhos pintados (o da esquerda
+    mais baixo). Entrou como objeto com piso `carvalho` (`fundos/robin/carvalho`, 230 px da arte; em `OBJETOS_PASTO`):
+    cada galho é uma rampa, engordada 1,4× como as outras (`gorda` no objeto); a fase usa 3 (x 1340, 5290
+    espelhado e 7690) no lugar de 3 pares de galhos. Os objetos agora se somam às plataformas da fase (antes
+    substituíam). **Robin:** as 8 animações (parado, atirar, tripla, pular, facada, recarregar, tonto, fraco); os
+    golpes tocam uma vez no tempo de cada estado. **Bandido:** só a pose parada (andar com 1 quadro). **Corvo:** veio
+    pousado, sem voar: o jogo continua desenhando o corvo até chegar a animação `voar`.
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
