@@ -856,6 +856,11 @@ def preparar_fundo(pasta: Path, ajustes: dict) -> dict | None:
             a[:, :, 0] = np.maximum(0, a[:, :, 0] - exc); a[:, :, 2] -= exc
             if nome.startswith("arvore_copa"):   # folhas opacas (sem ver o tronco através delas)
                 a[:, :, 3] = np.where(a[:, :, 3] > 90, 255, 0)
+            if aj.get("semRosa"):   # (2026-12-02) fios de musgo que pegaram o rosa do fundo: viram bege-oliva
+                rosa = (a[:, :, 0] > a[:, :, 1] + 18) & (a[:, :, 2] > a[:, :, 1] - 10) & (a[:, :, 3] > 0)
+                g_ = a[:, :, 1]
+                a[:, :, 0] = np.where(rosa, (a[:, :, 0] + g_) // 2 + 12, a[:, :, 0])
+                a[:, :, 2] = np.where(rosa, (g_ * 7) // 10, a[:, :, 2])
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
         if nome in RECORTADAS:   # objeto do pasto: o rosa do magenta que sobrou na borda sai (2026-11-21)
             a = np.asarray(im).astype(np.int32)

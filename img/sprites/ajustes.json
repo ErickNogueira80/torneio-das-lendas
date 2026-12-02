@@ -579,5 +579,8 @@
  "chefes/robin": {
   "altura": 92,
   "suavizar": 1
+ },
+ "fundos/robin/arvore_galho": {
+  "semRosa": true
  }
 }

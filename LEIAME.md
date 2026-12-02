@@ -655,6 +655,9 @@ Pessoal (família).
     fantasma por cima e a ponta ruim: ficou o galho antigo, cujo toco agora fica escondido atrás do tronco. Chão
     novo: `prado` e `prado_vala` (a grama que atravessava a boca do buraco foi apagada), `pradoPes` 72, `pv` centro
     530 / abre 110 / meio 80. Ícone do Sapato alado (PixelLab) em `objetos/itens/sapato.png`.
+    Depois (Erick): a árvore desceu (base 62 px abaixo do chão, a raiz não flutua), engordou 40% na largura
+    (`arvoreGorda` 1,4 na fase) e os fios de musgo rosados dos galhos viraram bege (ajuste `semRosa` nas peças da
+    árvore, na ferramenta).
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

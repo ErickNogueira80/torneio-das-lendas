@@ -4646,6 +4646,7 @@ function caminhoFrente(x) {
   }
   return m;
 }
+const GORDA = FASE.arvoreGorda ?? 1;   // árvore inteira: quanto ela engorda na largura
 function pecasArvore() {
   const F = FASE.fundo, t = layer(F, 'arvore_tronco'), g = layer(F, 'arvore_galho');
   const im = (SPR[F] && SPR[F].imgs) || {};   // raiz e copa chegam depois às vezes: espera todas (senão a árvore fica sem raiz)
@@ -4680,7 +4681,7 @@ function arvores() {
     let inteira = null;
     if (pecas && pecas.inteiras.length) {
       const P = pecas.inteiras[gi % pecas.inteiras.length], esc = [1, .94, 1.05, .97][gi % 4], esp = gi % 2 === 1;
-      const iw = Math.round(P.img.naturalWidth * z * esc), ih = Math.round(P.img.naturalHeight * z * esc);
+      const iw = Math.round(P.img.naturalWidth * z * esc * GORDA), ih = Math.round(P.img.naturalHeight * z * esc);   // (2026-12-02, Erick) mais gorda
       inteira = { img: P.img, iw, ih, esp, cx: esp ? 1 - (P.m.cx ?? .5) : (P.m.cx ?? .5) };
       tw = (P.m.tronco ?? .15) * iw;
     } else if (pecas) tw = pecas.t.naturalWidth * z;
@@ -4731,7 +4732,7 @@ function arvores() {
         }
       }
       if (inteira) {   // a árvore por cima dos galhos: o começo de cada galho fica escondido atrás do tronco
-        const I = inteira, ix = Math.round(tx - I.cx * I.iw - x0), iy = Math.round((sobreChao ? GROUND + 30 : H + 40) - I.ih);
+        const I = inteira, ix = Math.round(tx - I.cx * I.iw - x0), iy = Math.round((sobreChao ? GROUND + 62 : H + 40) - I.ih);   // (Erick) a raiz assenta no chão
         ctx2.save(); if (I.esp) { ctx2.translate(ix + I.iw, 0); ctx2.scale(-1, 1); ctx2.drawImage(I.img, 0, iy, I.iw, I.ih); } else ctx2.drawImage(I.img, ix, iy, I.iw, I.ih);
         ctx2.restore();
         return { c, x0, raizFrente: null, copa: null, galhos: null };

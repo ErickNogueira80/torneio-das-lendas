@@ -286,6 +286,7 @@ window.FASES = {
     semFrente: true,   // sem as moitas pretas da frente
     fundo: 'fundos/robin', chaoPintado: true, pradoPes: 72, pradoFundo: '#1a120c',
     pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
+    arvoreGorda: 1.4,   // (2026-12-02, Erick) a árvore inteira 40% mais larga
 
     fim: 9600,
     // 7 trechos de chão e 6 buracos de 130 px (dá para pular sem o sapato)
