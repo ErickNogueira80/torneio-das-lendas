@@ -332,6 +332,7 @@ function salvarItens() { try { localStorage.setItem('tdl_itens', JSON.stringify(
 const EQUIPS = window.EQUIPAMENTOS || [];
 const equipDe = id => EQUIPS.find(q => q.id === id);
 if (params.has('espada')) itens.ataque = 'espada';   // teste: começa sem a lança
+if (params.has('sapato')) { if (!itens.tem.includes('sapato')) itens.tem.push('sapato'); itens.livre = 'sapato'; }   // teste: com o sapato (pulo duplo)
 const arma = () => ARMAS[itens.ataque] || ARMAS.espada;
 function equipar(id, texto) {   // pegou um item: vai para a Mochila e já é equipado (o livre, só se o espaço estiver vazio)
   const A = ARMAS[id], Q = equipDe(id); if (!A && !Q) return;
@@ -2177,7 +2178,7 @@ CHEFES.fobetor = (() => {
   // (2026-11-28, Erick) névoa preta envolvendo o Fobétor: rolos de fumaça girando em volta do corpo, uns atrás e
   // outros na frente (na barra do manto). Com a imagem fundos/sonho/nevoa (Gemini: fumaça preta no fundo branco),
   // cada rolo é a imagem girando, desenhada em "multiplicar" (o branco some); sem ela, manchas escuras do jogo.
-  const ROLOS = Array.from({ length: 34 }, (_, i) => ({ a: i * 2.4, v: .22 + (i % 5) * .07, r: 56 + (i * 7) % 36, f: i % 2 === 0, d: .6 + (i % 5) * .12 }));   // mais fumaça (Erick, 2026-11-30)
+  const ROLOS = Array.from({ length: 34 }, (_, i) => ({ a: i * 2.4, v: .22 + (i % 5) * .07, r: 56 + (i * 7) % 36, f: i % 2 === 0, d: .6 + (i % 5) * .12, t: i % 3 === 0 ? .22 : i % 3 === 1 ? .55 : 1 }));   // mais fumaça (Erick, 2026-11-30); t: transparência (2026-12-02: um terço bem rala, um terço média)
   function nevoa(b, frente) {
     const im = layer(FASE.fundo, 'nevoa'), cx = b.x - camX, cy = b.y + 14, mexe = b.state === 'pesadelo' ? 1.5 : 1;
     ctx.save();
@@ -2185,7 +2186,7 @@ CHEFES.fobetor = (() => {
       if (R.f !== frente) continue;
       const a = R.a + time * R.v * mexe, x = cx + Math.cos(a) * 66 * R.d;
       let y = cy - 10 + Math.sin(a) * 95 * R.d + (frente ? 30 : 0);
-      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .85 : 1.05), al = b.alpha * (frente ? .7 : .9);
+      const r = R.r * (1 + Math.sin(time * 1.3 + R.a) * .15) * (frente ? .85 : 1.05), al = b.alpha * (frente ? .6 : .85) * R.t;
       if (frente) y = Math.max(y, b.y - 30 + r * .9);   // a da frente não cobre a máscara
       if (im) {
         ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = al;
@@ -2375,7 +2376,7 @@ CHEFES.fobetor = (() => {
           const fr = quadroFob(b, S, anim), mx = b.x - camX + 27 * b.face, my = b.y - 62, base = b.alpha;   // máscara: 27 px à frente, 62 acima
           if (b.dead) drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face);
           else {   // (2026-11-30, Erick) corpo quase invisível dentro da névoa; a máscara aparece inteira (borda suave)
-            ctx.globalAlpha = base * .12; drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face);
+            ctx.globalAlpha = base * .3; drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face);
             for (const [rr, al] of [[32, .3], [26, .6], [20, 1]]) {
               ctx.save(); ctx.beginPath(); ctx.ellipse(mx, my, rr, rr * 1.3, 0, 0, Math.PI * 2); ctx.clip();
               ctx.globalAlpha = base * al; drawFrame(S, anim, fr, mx, b.y + PES_FOB, b.face); ctx.restore();
@@ -2502,6 +2503,7 @@ function updatePlayer(dt) {
   if (p.inv < 0.75 || p.onGround) p.vx += clamp(target - p.vx, -acc * dt, acc * dt);
 
   p.coyote = p.onGround ? 0.1 : p.coyote - dt;
+  if (p.onGround) p.pulosExtra = 1;   // sapato (2026-12-02, Erick): um pulo a mais no ar
   p.jumpBuf = jumpPressed ? 0.12 : p.jumpBuf - dt;
   if (p.jumpBuf > 0 && p.coyote > 0) {
     if (p.naMola) {   // cogumelo-mola: pulo enorme (sem o pulo curto de soltar o botão)
@@ -2509,6 +2511,9 @@ function updatePlayer(dt) {
       burst(SALA.mola, SALA.chao - 20, 24, ['#7ff5e4', '#3fb7a8', '#e8fffb'], 260, .8, 200, 3);
     } else { p.vy = -JUMP_V; burst(p.x + 14, p.y + p.h, 6, ['#6b5446', '#3d2f27'], 90, .35, 200, 3); }
     p.jumpBuf = 0; p.coyote = 0;
+  } else if (jumpPressed && !p.onGround && p.pulosExtra > 0 && itens.livre === 'sapato' && !p.molaT) {   // pulo duplo
+    p.vy = -JUMP_V * .9; p.pulosExtra = 0; p.jumpBuf = 0;
+    burst(p.x + 14, p.y + p.h, 12, ['#bfe8ff', '#ffffff', '#7fc8ff'], 160, .45, 100, 3);
   }
   p.molaT = Math.max(0, (p.molaT || 0) - dt);
   p.vy += GRAV * dt * (!jumpHeld && p.vy < 0 && !p.molaT ? 1.4 : 1);
@@ -5516,6 +5521,7 @@ function drawPergaminho() {
   if (pergA <= 0) return;
   const w = 470, h = 250, x = W / 2 - w / 2, y = 70 - (1 - pergA) * 20;
   ctx.save(); ctx.globalAlpha = pergA;
+  if (PLACA_Y !== undefined) { ctx.translate(W / 2, 0); ctx.scale(.7, .7); ctx.translate(-W / 2, 0); }   // placa no alto (2026-12-02): pergaminho menor, sem cobrir o herói
   const art = pecaHud('pergaminho');
   if (art) ctx.drawImage(art.image, x - 40, y - 30, w + 80, h + 60);
   else {
@@ -5717,6 +5723,11 @@ function iconeItem(id, cx, cy, k = 1) {
     ctx.fillStyle = ex ? '#e8f4ff' : '#c9d1dc'; ctx.fillRect(-6, -3, 30, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(-6, -3, 30, 2);
     ctx.fillStyle = ex ? '#ffd76a' : '#c8a24a'; ctx.fillRect(-10, -9, 4, 18);
     ctx.fillStyle = '#6a3e1c'; ctx.fillRect(-22, -2, 12, 4); ctx.fillStyle = ex ? '#ffd76a' : '#c8a24a'; ctx.fillRect(-24, -3, 3, 6);
+  } else if (id === 'sapato') {   // bota de couro com asinha no calcanhar
+    ctx.fillStyle = '#1a1008'; ctx.beginPath(); ctx.moveTo(-14, -20); ctx.lineTo(2, -20); ctx.lineTo(2, 2); ctx.lineTo(20, 6); ctx.lineTo(20, 16); ctx.lineTo(-16, 16); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8a5a2e'; ctx.beginPath(); ctx.moveTo(-11, -17); ctx.lineTo(-1, -17); ctx.lineTo(-1, 4); ctx.lineTo(17, 8); ctx.lineTo(17, 12); ctx.lineTo(-13, 12); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#5a3a1c'; ctx.fillRect(-13, 10, 30, 3);
+    ctx.fillStyle = '#e8f4ff'; ctx.beginPath(); ctx.moveTo(-12, -8); ctx.quadraticCurveTo(-28, -18, -26, -2); ctx.quadraticCurveTo(-20, -6, -12, -2); ctx.closePath(); ctx.fill();
   } else {   // genérico: pedra lapidada dourada
     ctx.fillStyle = '#2a1a06'; ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(16, 0); ctx.lineTo(0, 18); ctx.lineTo(-16, 0); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#e3b75a'; ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(12, 0); ctx.lineTo(0, 14); ctx.lineTo(-12, 0); ctx.closePath(); ctx.fill();

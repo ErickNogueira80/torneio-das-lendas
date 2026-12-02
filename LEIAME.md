@@ -610,6 +610,13 @@ Pessoal (família).
     - **Padrão aprovado (Erick): borda dos buracos do sonho.** O chão pintado (`prado`/`prado_vala`) com a borda
       quebrada e o vão aberto para o fundo (`semVala`), como uma ponte quebrada sobre o abismo. O Erick achou muito
       bom e quer levar para as outras fases. Atenção: a vala pintada só cobre buracos de até 400 px.
+    - **Escadas separadas (mesmo dia):** a escada da subida foi para x 8332 (placa em `placaX` 8578) e ficou um vão de
+      90 px no alto: é preciso pular de uma para a outra. Buraco agora 8400–8800. Com a placa no alto, o pergaminho
+      aparece menor (70%), para não cobrir o herói.
+    - **Fobétor menos escondido:** um terço dos rolos de fumaça bem ralo (22%), um terço médio (55%), e o corpo a 30%.
+    - **Sapato alado (pulo duplo):** item novo do espaço de equipamento (`sapato` em `jogo/dados/itens.js`). Equipado,
+      dá um pulo a mais no ar. Já funciona (teste: `&sapato`), mas ainda não aparece em lugar nenhum (`pronto: false`);
+      onde ele fica está pendente com a Milena. Cuidado: com ele o herói alcança uns 550 px, mais que os buracos de 400.
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

@@ -333,9 +333,9 @@ window.FASES = {
       { x: 3850, y: 460, w: 1250, h: 140 },
       { x: 5250, y: 460, w: 1150, h: 140 },
       { x: 6550, y: 460, w: 1150, h: 140 },
-      // (2026-12-02, Erick) buraco largo 8480–8880 (400, o máximo da vala pintada): só se passa pelo morro de escadas
-      { x: 7850, y: 460, w: 630, h: 140 },
-      { x: 8880, y: 460, w: 560, h: 140 },    // buraco 9440–9590 (embaixo da escada da direita)
+      // (2026-12-02, Erick) buraco largo 8400–8800 (400, o máximo da vala pintada): só se passa pelas escadas
+      { x: 7850, y: 460, w: 550, h: 140 },
+      { x: 8800, y: 460, w: 640, h: 140 },    // buraco 9440–9590 (embaixo da escada da direita)
       { x: 9590, y: 460, w: 110, h: 140 },
     ],
     // escadas e livros flutuando (y = topo da imagem; os degraus e as páginas são plataformas)
@@ -348,9 +348,9 @@ window.FASES = {
       { tipo: 'escada', x: 6230, y: 300 }, { tipo: 'livro', x: 6600, y: 250 },
       { tipo: 'livro', x: 7080, y: 330 }, { tipo: 'escada', x: 7540, y: 300 }, { tipo: 'livro', x: 7900, y: 250 },
       // arena (Erick, 2026-11-30): uma escada em cada canto, subindo do meio para a parede, com buraco embaixo
-      // (2026-12-02, Erick) antes da arena, um morro de escadas: sobe da esquerda (8422), a placa no degrau de cima,
-      // e desce pela escada do canto da arena (a espelhada)
-      { tipo: 'escada', x: 8422, y: 300 },
+      // (2026-12-02, Erick) antes da arena: uma escada sobe da esquerda (8332), a placa no degrau de cima; um vão de
+      // 90 px no alto (pula de uma para a outra) e desce pela escada do canto da arena (a espelhada)
+      { tipo: 'escada', x: 8332, y: 300 },
       { tipo: 'escada', x: 8640, y: 300, esp: true }, { tipo: 'escada', x: 9282, y: 300 },
     ],
     baus: [   // no livro mais alto, depois da 2ª escada; e o da sala secreta (no fundo do caldeirão)
@@ -362,7 +362,7 @@ window.FASES = {
     // O mímico guarda o baú; o prêmio de item fica para quando a Milena decidir o item da caverna.
     sala: { x0: 2700, x1: 3660, chao: 1020, mola: 3300, caldeirao: 3150, guardiao: { tipo: 'mimico', x: 2830, vida: 80 } },
     perigoTipo: 'caldeirao',
-    placaX: 8690, placaY: 310,   // no topo do morro de escadas (2026-12-02, Erick)
+    placaX: 8578, placaY: 310,   // no topo do morro de escadas (2026-12-02, Erick)
     arenaVolta: 9000,            // caiu num buraco da arena: volta no chão do meio
     perigos: [{ x: 1650, w: 82 }, { x: 3150, w: 82 }, { x: 4600, w: 82 }, { x: 5800, w: 82 }, { x: 6950, w: 82 }, { x: 7960, w: 82 }],
     controles: [80, 4250, 8300],

@@ -25,6 +25,8 @@ window.EQUIPAMENTOS = [
     d: 'Uma pena enorme, leve como o vento. Segurá-la faz a queda ficar mais devagar.' },
   { id: 'trevo', nome: 'Trevo dourado', espaco: 'livre', pronto: false,   // arco-íris (Leprechaun); golpe forte
     d: 'O trevo de ouro da cartola de um certo alguém. Brilha quando a sorte está do seu lado.' },
+  { id: 'sapato', nome: 'Sapato alado', espaco: 'livre', pronto: false,   // (2026-12-02, Erick) pulo duplo já funciona; lugar a definir
+    d: 'Um sapato de couro leve, com uma asinha no calcanhar. Não gosta muito do chão.' },
   { id: 'excalibur', nome: 'Excalibur', espaco: 'ataque', pronto: false,   // espada na pedra; só para quem foi digno
     d: 'A espada da pedra. Só quem é digno de verdade consegue erguê-la.' },
 ];
