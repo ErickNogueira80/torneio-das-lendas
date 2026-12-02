@@ -602,6 +602,14 @@ Pessoal (família).
     - **Pesadelo inverte também o pulo:** pular não pula (desce da plataforma) e ▼ pula, além de esquerda/direita.
     - **Arena:** no lugar dos livros, uma escada em cada canto subindo do meio para a parede (a da esquerda espelhada,
       `esp: true` nos objetos), com um buraco embaixo de cada uma (8650–8800 e 9440–9590). Cair tira vida e volta.
+  - **6ª rodada (2026-12-02):**
+    - **Morro de escadas antes da arena:** a placa flutuava no buraco. Agora uma escada sobe da esquerda (x 8422), a
+      placa fica no degrau de cima (`placaX` 8690, `placaY` 310) e a escada espelhada do canto da arena desce para a
+      direita. O buraco cresceu para 8480–8880 (400 px, o máximo que a vala pintada cobre; o pulo não alcança),
+      então só se passa pelas escadas. Quem cai num buraco da arena volta em `arenaVolta` (9000), no chão do meio.
+    - **Padrão aprovado (Erick): borda dos buracos do sonho.** O chão pintado (`prado`/`prado_vala`) com a borda
+      quebrada e o vão aberto para o fundo (`semVala`), como uma ponte quebrada sobre o abismo. O Erick achou muito
+      bom e quer levar para as outras fases. Atenção: a vala pintada só cobre buracos de até 400 px.
 
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
