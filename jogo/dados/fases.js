@@ -299,28 +299,22 @@ window.FASES = {
       { x: 6330, y: 460, w: 1070, h: 140 },
       { x: 7530, y: 460, w: 2170, h: 140 },
     ],
-    // galhos das árvores (plataformas). Na arena: os galhos altos (y <= 300) são os poleiros do Robin; os baixos (360)
-    // são o degrau para quem não tem o sapato.
-    plataformas: [
-      { x: 450, y: 362, w: 150 }, { x: 680, y: 292, w: 140 },
-      { x: 2050, y: 362, w: 140 }, { x: 2280, y: 300, w: 150 },
-      { x: 2700, y: 362, w: 150 }, { x: 2930, y: 292, w: 140 },
-      { x: 3400, y: 352, w: 150 },
-      { x: 4320, y: 362, w: 140 }, { x: 4540, y: 282, w: 140 }, { x: 4760, y: 200, w: 120 },   // a subida do baú do sapato
-      { x: 6000, y: 362, w: 140 },
-      { x: 6600, y: 352, w: 150 }, { x: 6830, y: 282, w: 150 }, { x: 7060, y: 200, w: 120 },
-      // arena
-      { x: 8660, y: 250, w: 150 }, { x: 8900, y: 360, w: 110 }, { x: 9050, y: 240, w: 130 },
-      { x: 9240, y: 360, w: 110 }, { x: 9420, y: 250, w: 150 },
-    ],
-    // (2026-12-02, Erick) carvalhos: árvore com os 2 galhos pintados (o da esquerda baixo, o da direita alto), no lugar
-    // de 3 pares de galhos; esp: espelhada (o alto fica à esquerda)
+    // (2026-12-02, Erick) todas as árvores são o carvalho (objeto com 2 galhos pintados em rampa: o da esquerda baixo,
+    // o da direita alto; esp: espelhado). Na arena, os galhos altos dos dois carvalhos são os poleiros do Robin.
+    plataformas: [],
     objetos: [
-      { tipo: 'carvalho', x: 1340 }, { tipo: 'carvalho', x: 5290, esp: true }, { tipo: 'carvalho', x: 7690 },
+      { tipo: 'carvalho', x: 420 }, { tipo: 'carvalho', x: 1340 }, { tipo: 'carvalho', x: 1900, esp: true },
+      { tipo: 'carvalho', x: 2750 }, { tipo: 'carvalho', x: 3300, esp: true },
+      { tipo: 'carvalho', x: 4400 },   // o baú do sapato no galho alto
+      { tipo: 'carvalho', x: 5290, esp: true }, { tipo: 'carvalho', x: 5750 },
+      { tipo: 'carvalho', x: 6600 },   // o baú de XP no galho alto
+      { tipo: 'carvalho', x: 7690 },
+      // arena
+      { tipo: 'carvalho', x: 8620 }, { tipo: 'carvalho', x: 9250, esp: true },
     ],
     baus: [
-      { x: 4820, y: 200, item: 'sapato', texto: 'Baú escondido!' },   // o Sapato alado (pulo duplo)
-      { x: 7120, y: 200, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
+      { x: 4720, y: 242, item: 'sapato', texto: 'Baú escondido!' },   // o Sapato alado (pulo duplo)
+      { x: 6920, y: 242, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
     ],
     perigos: [],
     controles: [80, 4250, 8300],

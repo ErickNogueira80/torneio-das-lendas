@@ -60,7 +60,9 @@ const OBJETOS_PASTO = {   // (2026-11-21) objetos de dia, sem base de capim: med
   livro: { w: 171, h: 75, pisos: [[14, 158, 8]] },
   // floresta do arqueiro (2026-12-02, Erick): árvore inteira com 2 galhos pintados, o da esquerda mais baixo; cada
   // galho é uma rampa (do começo à ponta). base: a raiz entra 64 px no chão (assenta, como as outras árvores)
-  carvalho: { w: 131, h: 230, base: 64, gorda: 1.4, pisos: [[4, 48, 131, 145], [80, 124, 109, 97]] },
+  // (2026-12-02, Erick) todas as árvores da floresta são o carvalho: 15% mais alto (alta), e o herói passa pela frente
+  // da raiz descendo na tela (frente: quantos px no meio do tronco)
+  carvalho: { w: 131, h: 230, base: 82, gorda: 1.4, alta: 1.15, frente: 30, cx: .49, pisos: [[4, 48, 131, 145], [80, 124, 109, 97]] },
 };
 const OBJ_BASE = 6;   // o pé do objeto fica no meio da faixa de capim, junto da linha dos pés (Erick, 2026-11-21: centralizar)
 // altura do piso de uma plataforma no x dado (rampa: y no começo e y2 no fim)
@@ -69,11 +71,11 @@ function platsDosObjetos(objs) {
   const out = [];
   for (const o of objs) {
     const O = OBJETOS_PASTO[o.tipo]; if (!O) continue;
-    const topo = o.y !== undefined ? o.y : 460 + (O.base ?? OBJ_BASE) - O.h * 2;
-    const g = O.gorda || 1;   // (2026-12-02) objeto esticado na largura (o carvalho, como as outras árvores)
+    const g = O.gorda || 1, gy = 2 * (O.alta || 1);   // (2026-12-02) objeto esticado na largura e na altura (o carvalho)
+    const topo = o.y !== undefined ? o.y : 460 + (O.base ?? OBJ_BASE) - O.h * gy;
     for (const [a, b, y, y2] of O.pisos) {
-      if (o.esp) { out.push({ x: o.x + (O.w - b) * 2 * g, y: topo + (y2 ?? y) * 2, w: (b - a) * 2 * g, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y * 2 } : {}) }); continue; }
-      out.push({ x: o.x + a * 2 * g, y: topo + y * 2, w: (b - a) * 2 * g, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * 2 } : {}) });
+      if (o.esp) { out.push({ x: o.x + (O.w - b) * 2 * g, y: topo + (y2 ?? y) * gy, w: (b - a) * 2 * g, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y * gy } : {}) }); continue; }
+      out.push({ x: o.x + a * 2 * g, y: topo + y * gy, w: (b - a) * 2 * g, obj: true, tipo: o.tipo, ox: o.x, ...(y2 !== undefined ? { y2: topo + y2 * gy } : {}) });
     }
   }
   return out;
@@ -2416,7 +2418,7 @@ CHEFES.robin = (() => {
   const PADRAO = ['flecha', 'flecha', 'tripla', 'flecha', 'tripla'];
   const NOMES = { flecha: ['Flechada!', '#d9f5a0'], tripla: ['Flechada tripla!', '#b6ff6a'], facada: ['Facada!', '#ff9a9a'], recarrega: ['Recarregando...', '#ffe28a'] };
   const poleiros = () => {
-    const P = (PLATS || []).filter(p => p.y <= 300 && p.x >= ARENA.x0 - 20 && p.x + p.w <= ARENA.x1 + 20).map(p => ({ x: p.x + p.w / 2, y: p.y }));
+    const P = (PLATS || []).filter(p => pisoEm(p, p.x + p.w / 2) <= 300 && p.x >= ARENA.x0 - 20 && p.x + p.w <= ARENA.x1 + 20).map(p => ({ x: p.x + p.w / 2, y: pisoEm(p, p.x + p.w / 2) }));   // galho em rampa: a altura no meio
     return P.length ? P : [{ x: ARENA.x0 + 700, y: GROUND }];
   };
   const vulneravel = b => b.state === 'recarrega' || b.state === 'tonto';
@@ -4188,7 +4190,7 @@ function drawObjetos() {
     const im = layer(FASE.fundo, o.tipo), O = OBJETOS_PASTO[o.tipo]; if (!im || !O) continue;
     // medidas em px da arte em pixel (a tela é o dobro); a arte lisa (sem pixel art, 2026-11-21) tem o dobro de linhas: k = 2
     const k = im.naturalHeight / (O.hi || O.h), sx = (O.corte || 0) * k, sw = O.corte ? O.w * k : im.naturalWidth, sh = Math.min(O.h * k, im.naturalHeight);
-    const w = Math.round(sw * 2 / k * (O.gorda || 1)), h = Math.round(sh * 2 / k), x = Math.round(o.x - camX), yB = o.y !== undefined ? o.y + h : GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
+    const w = Math.round(sw * 2 / k * (O.gorda || 1)), h = Math.round(sh * 2 / k * (O.alta || 1)), x = Math.round(o.x - camX), yB = o.y !== undefined ? o.y + h : GROUND + (O.base ?? OBJ_BASE); if (x > W || x + w < 0) continue;
     ctx.imageSmoothingEnabled = k < 1.5 ? false : true;
     if (o.esp) { ctx.save(); ctx.translate(x + w, 0); ctx.scale(-1, 1); ctx.drawImage(im, sx, 0, sw, sh, 0, yB - h, w, h); ctx.restore(); }   // espelhado
     else ctx.drawImage(im, sx, 0, sw, sh, x, yB - h, w, h);
@@ -4646,8 +4648,13 @@ function caminhoFrente(x) {
     }
     return m;
   }
-  const AR = arvoresProntas; if (!AR) return 0;
   let m = 0;
+  for (const o of FASE.objetos || []) {   // (2026-12-02, Erick) árvore-objeto com raiz (carvalho): o herói dá a volta pela frente
+    const O = OBJETOS_PASTO[o.tipo]; if (!O || !O.frente) continue;
+    const w = O.w * 2 * (O.gorda || 1), cx = o.x + w * (o.esp ? 1 - (O.cx ?? .5) : (O.cx ?? .5)), d = Math.abs(x - cx) / (w * .42);
+    if (d < 1) { const s = 1 - d; m = Math.max(m, O.frente * s * s * (3 - 2 * s)); }
+  }
+  const AR = arvoresProntas; if (!AR) return m;
   for (const t of AR) {
     const rz = t.raizFrente; if (!rz) continue;
     const cx = rz.x + rz.w / 2, meia = rz.w * .5, d = Math.abs(x - cx) / meia;

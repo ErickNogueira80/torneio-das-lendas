@@ -665,6 +665,12 @@ Pessoal (família).
     substituíam). **Robin:** as 8 animações (parado, atirar, tripla, pular, facada, recarregar, tonto, fraco); os
     golpes tocam uma vez no tempo de cada estado. **Bandido:** só a pose parada (andar com 1 quadro). **Corvo:** veio
     pousado, sem voar: o jogo continua desenhando o corvo até chegar a animação `voar`.
+  - **Todas as árvores são o carvalho (Erick, 2026-12-02):** a fase não tem mais galhos soltos (`plataformas: []`);
+    são 10 carvalhos pelo caminho e 2 na arena (o da direita espelhado). O carvalho ficou 15% mais alto (`alta`),
+    afundado 82 px no chão (`base`, para o galho baixo ficar no alcance do pulo), e o herói **dá a volta pela frente
+    da raiz** (desce até 30 px na tela perto do tronco; `frente` no objeto, em `caminhoFrente`). Baús nos galhos altos
+    (sapato no carvalho de 4400, XP no de 6600). Na arena, os galhos altos são os poleiros do Robin (a altura do
+    poleiro é a do meio da rampa).
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
