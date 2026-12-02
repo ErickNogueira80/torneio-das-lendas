@@ -3385,6 +3385,25 @@
   },
   "ver": "8eed0076"
  },
+ "chefes/robin": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "chefes/robin.png",
+  "escala": 0.5111,
+  "quadros": {
+   "parado": [
+    [
+     2,
+     2,
+     104,
+     180,
+     61.0,
+     180.0
+    ]
+   ]
+  },
+  "ver": "0ff73b70"
+ },
  "chefes/vaca": {
   "tipo": "personagem",
   "pixel": true,
@@ -3739,6 +3758,30 @@
    "prado_vala": "fundos/caverna/prado_vala.png"
   },
   "ver": "8418d8c6"
+ },
+ "fundos/robin": {
+  "tipo": "fundo",
+  "pixel": 2,
+  "camadas": {
+   "arvore_copa": "fundos/robin/arvore_copa.png",
+   "arvore_galho": "fundos/robin/arvore_galho.png",
+   "arvore_raiz": "fundos/robin/arvore_raiz.png",
+   "arvore_tronco": "fundos/robin/arvore_tronco.png",
+   "ceu": "fundos/robin/ceu.png",
+   "longe": "fundos/robin/longe.png",
+   "perto": "fundos/robin/perto.png",
+   "prado": "fundos/robin/prado.png",
+   "prado_vala": "fundos/robin/prado_vala.png"
+  },
+  "meta": {
+   "arvore_galho": {
+    "topo": 12.6
+   },
+   "arvore_raiz": {
+    "centro": 0.491
+   }
+  },
+  "ver": "13715088"
  },
  "fundos/sonho": {
   "tipo": "fundo",

@@ -50,7 +50,8 @@ EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 ANIMS = ["parado", "correr", "pular", "cair", "espada", "poder", "dano", "morrer", "andar", "voar", "preparar", "investida",
          "empinar", "gas", "cansada", "dormir", "acordar", "morder",   # dormir/acordar/morder: mímico
          "surgir", "agarrar", "sumir",   # mão de sombra (2026-11-28)
-         "arranhao", "dardos", "caldeirao", "pesadelo", "fraco"]   # Fobétor (2026-11-28; o flutuar é o parado)
+         "arranhao", "dardos", "caldeirao", "pesadelo", "fraco",   # Fobétor (2026-11-28; o flutuar é o parado)
+         "atirar", "tripla", "facada", "recarregar", "tonto"]   # Robin Hood (2026-12-02)
 PIXEL_ALTURA = 62   # altura do boneco em pixel art no jogo (px da tela virtual)
 
 # altura no jogo (px da tela virtual 960x540) e altura na folha (resolução guardada)

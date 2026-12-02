@@ -532,5 +532,51 @@
  "fundos/boitata/sala_fundo": {
   "semPixel": true,
   "altura": 420
+ },
+ "fundos/robin/ceu": {
+  "semPixel": true,
+  "altura": 540
+ },
+ "fundos/robin/longe": {
+  "semPixel": true,
+  "altura": 400,
+  "bordaCor": 3,
+  "semMagenta": 12,
+  "emendar": 0.03
+ },
+ "fundos/robin/perto": {
+  "semPixel": true,
+  "altura": 520,
+  "chave": [
+   255,
+   0,
+   255
+  ],
+  "bordaCor": 2,
+  "emendar": 0.03
+ },
+ "fundos/robin/prado": {
+  "emendar": 0.12,
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/robin/prado_vala": {
+  "tirarClaros": 200,
+  "semPixel": true,
+  "altura": 240,
+  "fecharBuracos": true,
+  "corteTopo": 0.08
+ },
+ "fundos/robin/arvore": {
+  "tronco": 64,
+  "galho": 15,
+  "copa": 273
+ },
+ "chefes/robin": {
+  "altura": 92,
+  "suavizar": 1
  }
 }

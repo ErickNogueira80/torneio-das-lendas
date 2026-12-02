@@ -282,9 +282,10 @@ window.FASES = {
     fonte: 'do bestiário da Milena, página 23',
     cores: { ceu: ['#24443a', '#3f6e4a', '#9cc27a', '#2e4e30'], lua: 'rgba(255,245,200,.45)', morros: '#2a4c30',
       arvoreLonge: '#1f4228', arvorePerto: '#16321c', chao: '#3a2a1c', chaoTopo: '#5a8a3a' },
-    // provisório (2026-12-02): as árvores vivas, o chão e o céu do pasto, até chegarem as imagens de fundos/robin
-    // (seção 4.20); com elas, trocar para 'fundos/robin' e acertar pradoPes e pv como nas outras fases
-    fundo: 'fundos/vaca', chaoPintado: true,
+    // imagens do Gemini (2026-12-02, seção 4.20): céu, longe, perto, chão pintado e as 4 peças da árvore
+    semFrente: true,   // sem as moitas pretas da frente
+    fundo: 'fundos/robin', chaoPintado: true, pradoPes: 20, pradoFundo: '#1a120c',
+    pv: { centro: 561, abre: 160, meio: 110, fade: 220, subida: 0 },
 
     fim: 9600,
     // 7 trechos de chão e 6 buracos de 130 px (dá para pular sem o sapato)

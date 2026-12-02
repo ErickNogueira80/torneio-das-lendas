@@ -634,9 +634,14 @@ Pessoal (família).
     ganhou `item` (entrega um equipamento).
   - **Inimigos:** bandido do bando (`mov: 'atirador'`: anda, e quando vê o herói para e atira pedra de estilingue em
     arco) e corvo (voa em volta). Desenhados pelo jogo até chegar a arte.
-  - **Cenário provisório:** as árvores vivas, o chão e o céu do pasto (`fundo: 'fundos/vaca'`). Prompts das imagens
-    próprias na seção 4.20 de `04-prompts-sprites.md` (cenário no Gemini; Robin, bandido, corvo e o ícone do sapato
-    no PixelLab). Quando chegarem: trocar para `fundos/robin` e acertar `pradoPes` e `pv`.
+  - **Imagens (seção 4.20 de `04-prompts-sprites.md`):** o cenário do Gemini chegou e está instalado em
+    `fundos/robin` (céu, longe, perto, chão `prado`/`prado_vala` e as 4 peças da árvore; originais em
+    `img/avatares/robin_gemini/`). Retoques feitos nas cópias instaladas: a raiz veio como toco cortado (o topo com o
+    corte oval foi apagado), a copa tinha uma moitinha solta (apagada) e o `prado_vala` tinha a grama passando por cima
+    da cova (a boca do buraco foi aberta na imagem). Ajustes: `pradoPes` 20, `pv` centro 561 / abre 160, `semFrente`
+    (sem as moitas pretas). Do PixelLab chegou só o Robin parado (zip em `chefes/robin/originais`): enquanto as
+    animações não chegam, ele usa a pose parada em todos os golpes. Faltam: as 8 animações do Robin, o bandido, o
+    corvo e o ícone do sapato (até lá o jogo desenha).
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

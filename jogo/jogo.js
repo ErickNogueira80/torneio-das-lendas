@@ -2581,7 +2581,9 @@ CHEFES.robin = (() => {
       const anim = b.dead ? 'fraco' : { espera: 'parado', enter: 'parado', mira: b.ultimo === 'tripla' && b.passo % PADRAO.length === 0 ? 'tripla' : 'atirar', solta: 'parado', salta: 'pular', golpe: 'facada', recarrega: 'recarregar', tonto: 'tonto' }[b.state];
       ctx.save(); ctx.globalAlpha = b.alpha;
       if (b.flash > 0) ctx.filter = 'brightness(2.2)';
-      if (S && temAnim(S, anim)) drawFrame(S, anim, time * 8, b.x - camX, b.y, b.face, 1, 1, b.rot);   // arte do PixelLab
+      // arte do PixelLab; a animação que ainda não chegou usa a pose parada (2026-12-02: só veio o boneco parado)
+      const A = S && (temAnim(S, anim) ? anim : temAnim(S, 'parado') ? 'parado' : null);
+      if (A) drawFrame(S, A, time * 8, b.x - camX, b.y, b.face, 1, 1, b.rot);
       else {
         ctx.translate(Math.round(b.x - camX), Math.round(b.y));
         if (b.rot) { ctx.translate(0, -40); ctx.rotate(b.rot); ctx.translate(0, 40); }
