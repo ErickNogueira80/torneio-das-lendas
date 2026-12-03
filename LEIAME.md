@@ -674,6 +674,10 @@ Pessoal (família).
   - **Carvalho sem pixel (Erick, 2026-12-03, teste):** a árvore é pintura lisa, como os objetos da tela da vaca
     (`semPixel` e `altura: 530` no ajuste `fundos/robin/carvalho`; o jogo suaviza ao ampliar). Se aprovar, dá para
     fazer o mesmo nos outros objetos e personagens das fases novas.
+  - **`perto` em sequência (Erick, 2026-12-03, teste):** o jogo aceita `perto2`, `perto3`... (e `longe2`...): as
+    imagens viram uma faixa só, na ordem, com emenda suave de 1/5 da largura (`emenda` na fase); acabando, a faixa
+    volta ao começo. Os prompts estão na seção 4.22 do `04-prompts-sprites.md` (6 continuações cobrem a fase). As
+    continuações usam os ajustes do `perto` (`ajustes.json`).
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do

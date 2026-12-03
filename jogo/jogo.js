@@ -3567,7 +3567,7 @@ const fundoPixel = () => (SPR[FASE.fundo] && SPR[FASE.fundo].pixel) || 0;
 let faixasProntas = null;
 function faixas() {
   if (faixasProntas) return faixasProntas;
-  const F = FASE.fundo, longe = layer(F, 'longe'), perto = layer(F, 'perto');
+  const F = FASE.fundo; let longe = layer(F, 'longe'), perto = layer(F, 'perto');
   if (!longe || !perto || typeof document === 'undefined' || HD) return null;
   const parL = .28, parM = .55, alcance = Math.max(LEVEL_END, ARENA.x1) - W;
   const nova = par => { const c = document.createElement('canvas'); c.width = Math.ceil(alcance * par + W) + 4; c.height = H; return c; };
@@ -3577,6 +3577,8 @@ function faixas() {
     g.imageSmoothingEnabled = !fundoPixel() || nh >= altura * .9;   // camada lisa (sem pixel art, 2026-11-21): suaviza
     for (let x = -desloc * w; x < g.canvas.width; x += w) g.drawImage(img, Math.round(x), base - altura, Math.ceil(w) + 1, altura);
   };
+  if (!sequencia(F, 'perto') || !sequencia(F, 'longe')) return null;   // espera as continuações (perto2, perto3...)
+  longe = sequencia(F, 'longe'); perto = sequencia(F, 'perto');
   const L = nova(parL), gl = L.getContext('2d');
   pinta(gl, longe, GROUND - 20, 330);
   if (!PASTO) pinta(gl, tom(longe, '20,10,24', .35), GROUND, 400, .5);
@@ -3587,6 +3589,29 @@ function faixas() {
   if (!FASE.pertoAltura) pinta(gm, tom(perto, '26,12,22', .3), GROUND + 6, 360, .37);
   pinta(gm, FASE.pertoTom ? tom(perto, ...FASE.pertoTom) : perto, GROUND + 10 + (FASE.pertoDesce || 0), FASE.pertoAltura || 430);   // caverna: paredes da tela inteira, mais escuras
   return (faixasProntas = { longe: L, meio: M, parL, parM });
+}
+// (2026-12-03, Erick) camada em sequência: perto, perto2, perto3... (o Gemini continua a imagem anterior para a
+// direita) viram uma faixa só, na ordem; cada uma entra por cima da anterior com uma emenda suave de FASE.emenda
+// (fração da largura; o prompt pede 1/5 repetido). Uma imagem só: a própria imagem. null: alguma ainda carregando.
+const SEQ = new Map();
+function sequencia(F, nome) {
+  const chave = F + '/' + nome; if (SEQ.has(chave)) return SEQ.get(chave);
+  const S = SPR[F] && SPR[F].imgs; if (!S) return null;
+  const ims = [];
+  for (let i = 1; S[i === 1 ? nome : nome + i]; i++) { const im = layer(F, i === 1 ? nome : nome + i); if (!im) return null; ims.push(im); }
+  if (ims.length < 2) { SEQ.set(chave, ims[0] || null); return ims[0] || null; }
+  const h = ims[0].naturalHeight, ws = ims.map(im => Math.round(im.naturalWidth * h / im.naturalHeight)), em = FASE.emenda ?? .2;
+  const c = document.createElement('canvas'); c.height = h;
+  c.width = ws.reduce((a, w, i) => a + w - (i ? Math.round(w * em) : 0), 0);
+  const g = c.getContext('2d'); let x = 0;
+  ims.forEach((im, i) => {
+    const w = ws[i], ov = i ? Math.round(w * em) : 0, t = document.createElement('canvas'); t.width = w; t.height = h;
+    const q = t.getContext('2d'); q.drawImage(im, 0, 0, w, h);
+    if (ov) { q.globalCompositeOperation = 'destination-in'; const gr = q.createLinearGradient(0, 0, ov, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); q.fillStyle = gr; q.fillRect(0, 0, w, h); }
+    x -= ov; g.drawImage(t, x, 0); x += w;
+  });
+  c.src = 'seq:' + chave; c.naturalWidth = c.width; c.naturalHeight = h;   // para tom() e pinta() tratarem como imagem
+  SEQ.set(chave, c); return c;
 }
 // cópia escurecida (ou tingida) de uma camada, guardada para não refazer a cada quadro
 const TOM = new Map();

@@ -748,13 +748,16 @@ def preparar_fundo(pasta: Path, ajustes: dict) -> dict | None:
             continue
         im = Image.open(arq)
         aj = ajustes.get(f"{chave}/{nome}", {})
+        base_nome = re.sub(r"\d+$", "", nome)
+        if not aj and base_nome in ("perto", "longe"):   # continuação (perto2, perto3...): os ajustes do perto
+            aj = ajustes.get(f"{chave}/{base_nome}", {})
         if aj.get("corteTopo"):            # ex.: tirar a crosta clara de cima do chão
             im = im.crop((0, round(im.height * float(aj["corteTopo"])), im.width, im.height))
         if aj.get("corteBaixo"):           # ex.: faixa de chão que o Gemini pôs embaixo do objeto
             im = im.crop((0, 0, im.width, round(im.height * (1 - float(aj["corteBaixo"])))))
-        transparente = nome in ("longe", "perto", "capim", "frente", "prado", "prado_vala", "sala_chao", "bloco_chao", "cipos") or nome in RECORTADAS or nome.startswith("arvore_")
+        transparente = (base_nome if base_nome in ("perto", "longe") else nome) in ("longe", "perto", "capim", "frente", "prado", "prado_vala", "sala_chao", "bloco_chao", "cipos") or nome in RECORTADAS or nome.startswith("arvore_")
         if transparente:
-            camada = nome in ("longe", "perto", "capim", "frente", "prado", "prado_vala", "sala_chao", "bloco_chao", "bloco_beirada")   # paisagem embaixo: a cor do fundo vem do topo
+            camada = (base_nome if base_nome in ("perto", "longe") else nome) in ("longe", "perto", "capim", "frente", "prado", "prado_vala", "sala_chao", "bloco_chao", "bloco_beirada")   # paisagem embaixo: a cor do fundo vem do topo
             rgb = np.asarray(im.convert("RGB"))
             borda = np.concatenate([rgb[0], rgb[:, 0]])
             fundo_verde = int(np.argmax(np.median(borda, axis=0))) == 1
