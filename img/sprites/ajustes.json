@@ -591,6 +591,10 @@
   "semRosa": true
  },
  "fundos/robin/carvalho": {
-  "semRosa": true
+  "semRosa": true,
+  "semPixel": true,
+  "altura": 530,
+  "semMagenta": 12,
+  "bordaCor": 2
  }
 }

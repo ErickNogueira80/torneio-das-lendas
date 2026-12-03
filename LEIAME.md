@@ -671,6 +671,9 @@ Pessoal (família).
     da raiz** (desce até 30 px na tela perto do tronco; `frente` no objeto, em `caminhoFrente`). Baús nos galhos altos
     (sapato no carvalho de 4400, XP no de 6600). Na arena, os galhos altos são os poleiros do Robin (a altura do
     poleiro é a do meio da rampa).
+  - **Carvalho sem pixel (Erick, 2026-12-03, teste):** a árvore é pintura lisa, como os objetos da tela da vaca
+    (`semPixel` e `altura: 530` no ajuste `fundos/robin/carvalho`; o jogo suaviza ao ampliar). Se aprovar, dá para
+    fazer o mesmo nos outros objetos e personagens das fases novas.
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
