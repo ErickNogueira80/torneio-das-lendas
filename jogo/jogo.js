@@ -3029,14 +3029,14 @@ let pedras = [];
 function atualizarBandido(e, dt) {
   const pcx = player.x + player.w / 2, ex = e.x + e.w / 2, dx = pcx - ex;
   if (Math.abs(dx) < 430 && Math.abs(player.y - e.y) < 240) {
-    e.face = dx > 0 ? 1 : -1; e.cd -= dt; e.puxa = clamp(1 - e.cd / .6, 0, 1);
+    e.mira = true; e.face = dx > 0 ? 1 : -1; e.cd -= dt; e.puxa = clamp(1 - e.cd / .6, 0, 1);
     if (e.cd <= 0) {
       e.cd = 2.2; e.puxa = 0;
       const t = .85, ox = ex + e.face * 16, oy = e.y + 16, ty = player.y + player.h / 2;
       pedras.push({ x: ox, y: oy, vx: (pcx - ox) / t, vy: (ty - oy) / t - .5 * 900 * t, vida: 3 });
     }
   } else {
-    e.puxa = 0; e.cd = Math.max(e.cd, .8);
+    e.mira = false; e.puxa = 0; e.cd = Math.max(e.cd, .8);
     e.x += e.vx * dt;
     if (e.x < e.x1) { e.x = e.x1; e.vx = Math.abs(e.vx); }
     if (e.x > e.x2) { e.x = e.x2; e.vx = -Math.abs(e.vx); }
@@ -5638,7 +5638,8 @@ function drawEnemies(frente = false) {
       // besouro (PixelLab, 2026-11-21): andar; ao ser atacado, preparar (a cabeça desce e ele treme) e investida
       const c = e.carga, prep = c && c.fase === 'prepara', vai = c && c.fase === 'vai';
       // pombo (PixelLab, 2026-11-28): voar; no mergulho (investida) o corpo deitado para a frente
-      const anim = e.T.mov === 'voo' ? (vai && S.quadros.investida ? 'investida' : 'voar') : prep && S.quadros.preparar ? 'preparar' : vai && S.quadros.investida ? 'investida' : 'andar';
+      // (2026-12-12) bandido: parado mirando o estilingue enquanto vê o herói; andando na ronda
+      const anim = e.T.mov === 'atirador' ? (e.mira && S.quadros.atirar ? 'atirar' : 'andar') : e.T.mov === 'voo' ? (vai && S.quadros.investida ? 'investida' : 'voar') : prep && S.quadros.preparar ? 'preparar' : vai && S.quadros.investida ? 'investida' : 'andar';
       const tq = anim === 'preparar' ? Math.min(c.t / .55, .99) * S.quadros.preparar.length : anim === 'investida' ? time * 14 : time * (e.T.mov === 'voo' ? 8 : 6) + e.x * .01;
       const treme = prep ? Math.sin(time * 60) * 2 : 0, inclina = prep ? .1 * Math.min(1, c.t / .3) : vai ? .06 : 0;
       if (e.flash > 0) ctx.filter = 'brightness(2.2)';

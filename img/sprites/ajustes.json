@@ -604,5 +604,9 @@
  "fundos/robin/sala_fundo": {
   "semPixel": true,
   "altura": 420
+ },
+ "inimigos/corvo": {
+  "altura": 36,
+  "suavizar": 1
  }
 }

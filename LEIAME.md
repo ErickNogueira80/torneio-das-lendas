@@ -685,6 +685,12 @@ Pessoal (família).
     treino), `perto6` (acampamento), `perto7` (o carvalho gigante, na arena) e `perto8` (o fim da clareira; cobre a
     arena até a borda). Do `perto4` em diante, o `perto` original vai junto como referência de cor (`--estilo`). O Gemini 3 Pro repintava
     a imagem inteira e deixava a emenda à mostra; o Flash respeita a parte original.
+  - **Bandido e corvo com arte (Claude, 2026-12-12):** o bandido ganhou 2 quadros de caminhada e a pose de mira
+    (Gemini editando o quadro do PixelLab; o original ficou em `img/sprites/inimigos/bandido/originais/`): anda na
+    ronda e, vendo o herói, fica parado mirando o estilingue (`e.mira`). O corvo deixou de ser desenhado pelo jogo: 2
+    quadros de voo (asas em cima e embaixo), pixel art do Gemini no estilo do bandido. Quadros de uma animação são
+    montados numa tela do mesmo tamanho, alinhados pelos pés (no corvo, pelo bico), porque a ferramenta mantém a
+    posição de cada quadro.
   - **Sala secreta: o esconderijo do bando (Claude, 2026-12-12; a avaliar):** embaixo do 5º buraco (6200–6330),
     `sala` em `fases.js` (x 5785–6745, mola em 6265). Fundo pintado pelo Gemini (`sala_fundo`: toca embaixo das
     raízes, com baús de ouro, mesa com mapa, lanternas e o estandarte verde da flecha). Guardião novo, o **Javali do

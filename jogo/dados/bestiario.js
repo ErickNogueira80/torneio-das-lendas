@@ -25,7 +25,7 @@ window.BESTIARIO = [
   { id: 'bandido', nome: 'Bandido do bando', tipo: 'inimigo', sprite: 'inimigos/bandido',
     d: 'Ladrões que seguem um certo arqueiro de verde. Andam pela floresta com um estilingue e uma bolsa cheia de pedras, e não gostam de visitas.',
     at: ['Pedrada de estilingue', 'Empurrão'] },
-  { id: 'corvo', nome: 'Corvo', tipo: 'inimigo',
+  { id: 'corvo', nome: 'Corvo', tipo: 'inimigo', sprite: 'inimigos/corvo',
     d: 'Corvos pretos que vigiam a floresta do alto dos galhos. Dizem que avisam o bando quando alguém chega.',
     at: ['Bicada em voo'] },
   { id: 'javali', nome: 'Javali do bosque', tipo: 'inimigo', sprite: 'inimigos/javali',

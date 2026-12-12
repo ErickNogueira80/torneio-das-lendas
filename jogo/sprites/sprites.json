@@ -2083,20 +2083,38 @@
   "tipo": "personagem",
   "pixel": true,
   "img": "inimigos/bandido.png",
-  "escala": 0.4833,
+  "escala": 0.4677,
   "quadros": {
    "andar": [
     [
      2,
      2,
-     44,
+     116,
+     124,
+     42.3,
+     124.0
+    ],
+    [
      120,
-     21.2,
-     120.0
+     2,
+     116,
+     124,
+     42.3,
+     124.0
+    ]
+   ],
+   "atirar": [
+    [
+     238,
+     2,
+     116,
+     124,
+     42.3,
+     124.0
     ]
    ]
   },
-  "ver": "babf02d5"
+  "ver": "e22ae044"
  },
  "inimigos/besouro": {
   "tipo": "personagem",
@@ -2422,6 +2440,33 @@
   },
   "ver": "c1cca42e"
  },
+ "inimigos/corvo": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/corvo.png",
+  "escala": 0.4865,
+  "quadros": {
+   "voar": [
+    [
+     2,
+     2,
+     80,
+     82,
+     39.5,
+     82.0
+    ],
+    [
+     84,
+     2,
+     80,
+     82,
+     39.5,
+     82.0
+    ]
+   ]
+  },
+  "ver": "55ee8580"
+ },
  "inimigos/javali": {
   "tipo": "personagem",
   "pixel": true,
@@ -2434,7 +2479,7 @@
      2,
      328,
      220,
-     130.3,
+     150.5,
      220.0
     ]
    ],
@@ -2444,12 +2489,12 @@
      2,
      328,
      220,
-     130.3,
+     150.5,
      220.0
     ]
    ]
   },
-  "ver": "1436ebdf"
+  "ver": "534d74da"
  },
  "inimigos/mao_sombra": {
   "tipo": "personagem",
