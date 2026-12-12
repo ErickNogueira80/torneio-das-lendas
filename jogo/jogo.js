@@ -2685,8 +2685,11 @@ CHEFES.mula = (() => {
       } else if (T === 'olha') {
         b.face = dx < 0 ? -1 : 1;
         if (b.st > .7 / sp) {
-          const atras = Math.abs(dx) < 150 && Math.sign(dx) !== b.face, frente = Math.abs(dx) < 170;
-          if (atras) { b.state = 'coice'; b.st = 0; b.acertou = false; fala(b, 'coice'); b.face = -Math.sign(dx) || b.face; }
+          // (2026-12-12) depois de 2 golpes de perto seguidos, ela recua com uma investida (não fica só no casco)
+          const atras = Math.abs(dx) < 150 && Math.sign(dx) !== b.face, frente = Math.abs(dx) < 170, cheia = (b.pertos || 0) >= 2;
+          if ((atras || frente) && !cheia) b.pertos = (b.pertos || 0) + 1; else b.pertos = 0;
+          if (cheia) { fala(b, 'investida'); b.state = 'prepara'; b.st = 0; }
+          else if (atras) { b.state = 'coice'; b.st = 0; b.acertou = false; fala(b, 'coice'); b.face = -Math.sign(dx) || b.face; }
           else if (frente) { b.state = 'casco'; b.st = 0; fala(b, 'casco'); }
           else {
             const k = PADRAO[b.passo++ % PADRAO.length]; fala(b, k);
