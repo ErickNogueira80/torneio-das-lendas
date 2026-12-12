@@ -174,7 +174,9 @@ async function loadSprites() {
     const data = await r.json();
     for (const [k, v] of Object.entries(data)) {
       const s = { ...v }, q = v.ver ? '?v=' + v.ver : '';   // versão da imagem: o cache não mistura velha com nova
-      if (v.img) { s.image = new Image(); s.image.src = 'sprites/' + v.img + q; }
+      // (2026-12-12) folhas de animação de outros chefes e outros heróis só quando pedidas (bestiário: pedirSprite)
+      const adiar = (k.startsWith('chefes/') && k !== (CHEFE_CFG && CHEFE_CFG.sprite)) || (k.startsWith('herois/') && k !== HEROI.sprite && k !== HEROI.sprite + '_lanca');
+      if (v.img) { s.image = new Image(); if (adiar) s.pendImg = 'sprites/' + v.img + q; else s.image.src = 'sprites/' + v.img + q; }
       if (v.retrato) { s.retratoImg = new Image(); s.retratoImg.src = 'sprites/' + v.retrato + q; }
       if (v.pecas) for (const pc of Object.values(v.pecas)) { pc.image = new Image(); pc.image.src = 'sprites/' + pc.img + q; }
       // (2026-12-12) fundos de outras fases só quando pedidos (cartões do mapa: pedirCamadas); antes o celular baixava
@@ -189,6 +191,7 @@ async function loadSprites() {
   } catch (_) { /* sem imagens: usa os desenhos de reserva */ }
 }
 const ready = im => im && im.complete && im.naturalWidth > 0;
+function pedirSprite(key) { const s = SPR[key]; if (s && s.pendImg) { s.image.src = s.pendImg; delete s.pendImg; } }
 function pedirCamadas(key, nomes) { const s = SPR[key]; if (!s || !s.pend) return; for (const n of nomes) if (s.pend[n]) { s.imgs[n].src = s.pend[n]; delete s.pend[n]; } }
 function sprite(key) { const s = SPR[key]; return s && s.image && ready(s.image) ? s : null; }
 function layer(key, name) { const s = SPR[key]; return s && s.imgs && ready(s.imgs[name]) ? s.imgs[name] : null; }
@@ -3962,6 +3965,7 @@ function teclaBestiario(code) {
 }
 // imagem de uma criatura dentro de uma caixa (sprite do jogo ou ilustração)
 function imagemCriatura(b, x, y, w, h) {
+  if (b.sprite) pedirSprite(b.sprite);
   const S = b.sprite && SPR[b.sprite];
   if (S && S.partes && b.parte && ready(S.image)) {
     const [qx, qy, qw, qh] = S.partes[b.parte], k = Math.min(w / qw, h / qh) * .9;
