@@ -2846,7 +2846,8 @@ function damageEnemy(e, dmg, kind) {
   const res = resistOf(e.T.resist, kind);
   if (res === 0) { floatText(e.x, e.y - 8, 'imune!', '#ffb36b'); return; }
   if (e.estado === 'dorme') { e.estado = 'acorda'; e.t = 0; }   // bater no mímico dormindo o acorda
-  const d = Math.max(1, Math.round(dmg * res));
+  const tonto = e.T.mov === 'javali' && e.estado === 'tonto';   // javali tonto (bateu na parede): apanha mais
+  const d = Math.max(1, Math.round(dmg * res * (tonto ? 1.6 : 1)));
   e.hp -= d; e.flash = .12;
   const cores = kind === 'espada' ? FIRE : PODER.rastro;
   floatText(e.x, e.y - 8, '-' + d, res > 1 ? '#9fe7ff' : '#fff');
@@ -2862,6 +2863,69 @@ function damageEnemy(e, dmg, kind) {
   }
 }
 // Mímico: dorme como um baú; acorda (treme) quando o herói chega perto e pula atrás dele
+// (2026-12-12) Javali do bosque (guardião da sala da floresta do arqueiro): dorme; acorda quando o herói entra na
+// sala; raspa o chão virado para ele e dispara em linha reta até a parede; bate e fica tonto. Na fúria (metade da
+// vida) raspa menos e corre mais. Só machuca correndo; pular por cima é o jeito de desviar.
+function atualizarJavali(e, dt) {
+  e.t += dt;
+  const pcx = player.x + player.w / 2, ex = e.x + e.w / 2, chao = SALA ? SALA.chao : GROUND, furia = e.hp < e.max * .5;
+  e.y = chao - e.h;
+  const poeira = (n, v) => { for (let i = 0; i < n; i++) particles.push({ x: ex - (e.face || 1) * e.w * .35 + rnd(-8, 8), y: chao - 3, vx: -(e.face || 1) * rnd(30, v), vy: rnd(-110, -30), life: .5, max: .5, c: Math.random() < .5 ? '#6b5446' : '#8a6d52', s: rnd(2, 4), g: 380 }); };
+  if (e.estado === 'dorme') {
+    if (naSala(player) && Math.abs(pcx - ex) < 460) { e.estado = 'acorda'; e.t = 0; e.face = Math.sign(pcx - ex) || 1; floatText(e.x, e.y - 24, 'Um javali!', '#ff9a7a'); }
+    return;
+  }
+  if (e.estado === 'acorda') { if (e.t > .9) { e.estado = 'mira'; e.t = 0; } return; }
+  if (e.estado === 'mira') {
+    e.face = Math.sign(pcx - ex) || e.face || 1;
+    if (Math.random() < dt * 12) poeira(1, 120);
+    if (e.t > (furia ? .45 : .8)) { e.estado = 'corre'; e.t = 0; e.vx = e.face * (furia ? 660 : 520); }
+    return;
+  }
+  if (e.estado === 'corre') {
+    e.x += e.vx * dt;
+    if (Math.random() < dt * 24) poeira(1, 60);
+    const L = SALA ? SALA.x0 + 6 : -1e9, R = SALA ? SALA.x1 - e.w - 6 : 1e9;
+    if (e.x <= L || e.x >= R) {
+      e.x = clamp(e.x, L, R); e.estado = 'tonto'; e.t = 0; e.vx = 0; shake = Math.max(shake, .35);
+      burst(e.face > 0 ? e.x + e.w : e.x, chao - e.h * .6, 16, ['#6b5446', '#3d2f27', '#a08060'], 200, .6, 400, 3);
+      floatText(e.x + e.w / 2 - 20, e.y - 24, 'Tonto!', '#ffe28a');
+    }
+    return;
+  }
+  if (e.estado === 'tonto' && e.t > (furia ? 1.4 : 2.1)) { e.estado = 'mira'; e.t = 0; }
+}
+function drawJavali(e, x) {
+  const S = sprite(e.T.sprite), cx = Math.round(x + e.w / 2), pe = Math.round(e.y + e.h + 2), f = e.face || 1;
+  let dy = 0, sy = 1, tr = 0;
+  if (e.estado === 'dorme') sy = 1 + Math.sin(time * 2.2) * .03;
+  else if (e.estado === 'acorda') tr = Math.round(Math.sin(time * 50) * 2);
+  else if (e.estado === 'mira') tr = Math.round(Math.sin(time * 30) * 1.5);
+  else if (e.estado === 'corre') dy = -Math.abs(Math.sin(e.t * 22)) * 5;
+  const anim = e.estado === 'corre' && temAnim(S || {}, 'investida') ? 'investida' : 'parado';
+  if (e.flash > 0) ctx.filter = 'brightness(2.2)';
+  if (S && temAnim(S, anim)) drawFrame(S, anim, 0, cx + tr, pe + dy, f, 1, sy);
+  else {   // sem a arte: corpo, cabeça e presas desenhados
+    ctx.fillStyle = '#3b2a20'; ctx.beginPath(); ctx.ellipse(cx, pe - 30 + dy, 44, 26 * sy, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + f * 40, pe - 26 + dy, 18, 15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f2ead8'; ctx.fillRect(cx + f * 52 - 2, pe - 24 + dy, 4, 8);
+  }
+  ctx.filter = 'none';
+  if (e.estado === 'dorme') {   // zzz
+    ctx.fillStyle = 'rgba(230,240,255,.8)'; ctx.font = 'bold 16px Cinzel, serif';
+    for (let i = 0; i < 3; i++) { const k = (time * .6 + i / 3) % 1; ctx.globalAlpha = 1 - k; ctx.fillText('z', cx + f * 30 + k * 24, pe - 60 - k * 40); }
+    ctx.globalAlpha = 1;
+  }
+  if (e.estado === 'tonto') {   // estrelinhas rodando em volta da cabeça
+    const hx = cx + f * 36, hy = pe - 66;
+    for (let i = 0; i < 3; i++) {
+      const a = time * 5 + i * 2.1, sx = hx + Math.cos(a) * 22, sy2 = hy + Math.sin(a) * 6;
+      ctx.fillStyle = '#ffe28a'; ctx.beginPath();
+      for (let k = 0; k < 10; k++) { const r = k % 2 ? 2.5 : 6, b = k * Math.PI / 5 - Math.PI / 2; ctx.lineTo(sx + Math.cos(b) * r, sy2 + Math.sin(b) * r); }
+      ctx.fill();
+    }
+  }
+}
 // mão de sombra (sonho do Fobétor, 2026-11-28): fica embaixo do chão (só a mancha escura aparece); quando o herói
 // chega perto ela surge, agarra para a frente, fica um pouco balançando (dá para bater) e afunda de novo
 const MAO_H = 96;   // escondida ela não tem luz nem mancha (2026-11-28)
@@ -3001,6 +3065,7 @@ function update(dt) {
       if (e.x < e.x1) { e.x = e.x1; e.vx = Math.abs(e.vx); }
       if (e.x > e.x2) { e.x = e.x2; e.vx = -Math.abs(e.vx); }
     } else if (e.T.mov === 'mimico') atualizarMimico(e, dt);
+    else if (e.T.mov === 'javali') atualizarJavali(e, dt);
     else if (e.T.mov === 'mao') atualizarMao(e, dt);
     else if (e.T.mov === 'atirador') atualizarBandido(e, dt);
     else { e.t += dt; e.x = e.bx + Math.sin(e.t * .8) * 90; e.y = e.by + Math.sin(e.t * 2.1) * 35; }
@@ -3014,7 +3079,7 @@ function update(dt) {
           } else umDeVida(e.x + e.w / 2, e.tipo === 'pombo' ? 'O pombo te derrubou!' : 'O besouro te empurrou!');
         }
       }
-    } else if (overlap(player, e) && e.estado !== 'dorme' && !(e.T.mov === 'mao' && e.estado !== 'agarrar' && e.estado !== 'parada')) hurtPlayer(e.T.dano, e.x + e.w / 2);
+    } else if (overlap(player, e) && e.estado !== 'dorme' && !(e.T.mov === 'javali' && e.estado !== 'corre') && !(e.T.mov === 'mao' && e.estado !== 'agarrar' && e.estado !== 'parada')) hurtPlayer(e.T.dano, e.x + e.w / 2);
   }
   enemies = enemies.filter(e => !e.dead);
   atualizarPedras(dt);
@@ -5564,6 +5629,7 @@ function drawEnemies(frente = false) {
     ctx.save(); ctx.translate(0, Math.round(dE));
     const S = e.T.sprite ? sprite(e.T.sprite) : null;
     if (e.T.mov === 'mimico') drawMimico(e, x);
+    else if (e.T.mov === 'javali') drawJavali(e, x);
     else if (e.T.mov === 'mao') drawMao(e, x);
     else if (!S && e.tipo === 'bandido') drawBandido(e, x);
     else if (!S && e.tipo === 'corvo') drawCorvo(e, x);

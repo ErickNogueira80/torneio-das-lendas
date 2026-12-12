@@ -2667,6 +2667,37 @@ characters, no text. Same size and aspect ratio as the attached image (21:9).
 
 (O `perto8` cobre o fim da arena: a faixa precisa de umas 5,7 telas e 7 imagens dão 5.)
 
+## 4.23 Floresta do arqueiro: o esconderijo do bando e o javali (Gemini, gerado pelo Claude) — 2026-12-12
+
+Sala secreta da floresta (Erick, 2026-12-12: "telas secretas"): embaixo de um dos buracos, a toca onde o bando
+guarda o que rouba. Guardião novo (cada sala tem o seu): um **javali** que dorme no canto, acorda, raspa o chão e
+dispara em linha reta; batendo na parede, fica tonto e apanha mais. Gerados pelo Claude com
+`ferramentas/gerar_imagem_gemini.py` (modelo `gemini-3.1-flash-image`).
+
+**`sala_fundo`** (21:9; `img/sprites/fundos/robin/sala_fundo.jpg`; `--estilo perto.jpg`)
+
+```
+Create an image. The background of a secret hideout for a 2D side-scrolling game: a big hollow cave dug under the
+roots of a giant ancient oak, where a band of forest outlaws hides the treasure they took from the rich. Thick
+twisted roots form the ceiling and the walls, with moss and hanging lanterns giving a warm orange light; in the
+back, open wooden chests overflowing with gold coins, sacks of coins, golden goblets and candlesticks, a rough
+wooden table with a map, candles and a bow, barrels of arrows, a green banner with a white arrow on the wall,
+a narrow tunnel in the middle fading into darkness. Warm gold and amber light against deep brown and green
+shadows. Painterly hand-painted 2D game art with soft visible brush strokes and rich detail (not flat, not vector,
+not pixel art), like a cozy modern fantasy indie platformer. No characters, no animals, no text. Very wide image,
+aspect ratio 21:9.
+```
+
+**`javali`** (1:1; `img/sprites/inimigos/javali/andar/frame_000.png`, o fundo sai no recorte)
+
+```
+Create an image. A single big angry wild boar for a 2D side-scrolling game, seen exactly from the side, facing
+right, standing on its four legs, head low and ready to charge: dark brown bristly fur, a ridge of stiff hair on
+the back, two curved white tusks, small red eyes, muddy hooves. Pixel art sprite, clean and readable, with a dark
+outline, same style as a modern pixel art platformer. Centered, whole body visible, plain solid #FF00FF magenta
+background everywhere around it, no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

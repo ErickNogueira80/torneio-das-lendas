@@ -32,6 +32,10 @@ window.INIMIGOS = {
     resist: { agua: 1, fogo: 1.2, terra: 1, ar: 1, espada: 1 } },
   corvo: { nome: 'Corvo', mov: 'voo', w: 30, h: 20, dano: 6, xp: 12, sprite: 'inimigos/corvo', luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1.3, espada: 1 } },
+  // (2026-12-12) guardião da sala secreta da floresta do arqueiro: dorme no canto, acorda, raspa o chão e dispara
+  // em linha reta; batendo na parede fica tonto (apanha 60% a mais). Só machuca correndo. Arte do Gemini (seção 4.23).
+  javali: { nome: 'Javali do bosque', mov: 'javali', w: 92, h: 56, dano: 12, xp: 90, sprite: 'inimigos/javali', luz: 0,
+    resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -290,6 +294,9 @@ window.FASES = {
     // (2026-12-12, Erick) perto em sequência (perto, perto2...; seção 4.22): cada continuação repete o último terço
     // da anterior, e a transição acontece logo no começo dele
     emenda: 1 / 3, emendaSuave: .1,
+    // (2026-12-12) sala secreta: o esconderijo do bando, embaixo do buraco 6200–6330 (o 5º). O javali guarda o baú do
+    // tesouro roubado; sai pelo cogumelo-mola (embaixo do buraco). Prêmio de item: a Milena decide (fica só XP).
+    sala: { x0: 5785, x1: 6745, chao: 1020, mola: 6265, guardiao: { tipo: 'javali', x: 5930, vida: 110 } },
 
     fim: 9600,
     // 7 trechos de chão e 6 buracos de 130 px (dá para pular sem o sapato)
@@ -317,6 +324,7 @@ window.FASES = {
     ],
     baus: [
       { x: 4720, y: 242, item: 'sapato', texto: 'Baú escondido!' },   // o Sapato alado (pulo duplo)
+      { x: 6540, y: 1020, xp: 90, cura: true, texto: 'O tesouro do bando! +90 XP e vida cheia' },
       { x: 6920, y: 242, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
     ],
     perigos: [],

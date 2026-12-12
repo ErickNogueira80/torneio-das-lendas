@@ -596,5 +596,13 @@
   "altura": 530,
   "semMagenta": 12,
   "bordaCor": 2
+ },
+ "inimigos/javali": {
+  "altura": 80,
+  "suavizar": 1
+ },
+ "fundos/robin/sala_fundo": {
+  "semPixel": true,
+  "altura": 420
  }
 }

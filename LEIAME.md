@@ -685,6 +685,14 @@ Pessoal (família).
     treino), `perto6` (acampamento), `perto7` (o carvalho gigante, na arena) e `perto8` (o fim da clareira; cobre a
     arena até a borda). Do `perto4` em diante, o `perto` original vai junto como referência de cor (`--estilo`). O Gemini 3 Pro repintava
     a imagem inteira e deixava a emenda à mostra; o Flash respeita a parte original.
+  - **Sala secreta: o esconderijo do bando (Claude, 2026-12-12; a avaliar):** embaixo do 5º buraco (6200–6330),
+    `sala` em `fases.js` (x 5785–6745, mola em 6265). Fundo pintado pelo Gemini (`sala_fundo`: toca embaixo das
+    raízes, com baús de ouro, mesa com mapa, lanternas e o estandarte verde da flecha). Guardião novo, o **Javali do
+    bosque** (`mov: 'javali'`, vida 110): dorme; acorda quando o herói entra; raspa o chão virado para ele e dispara
+    em linha reta até a parede; bate e fica tonto (estrelinhas; apanha 60% a mais); na fúria (metade da vida) raspa
+    menos e corre mais. Só machuca correndo: pular por cima é o jeito. Arte do Gemini em pixel art (parado e
+    correndo; seção 4.23). Prêmio: baú com +90 XP e vida cheia; **item da sala: a Milena decide** (o sapato já é o
+    item da fase). Teste: `?fase=robin&play&sala`. Bandido, corvo e javali entraram no bestiário (textos do Claude).
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
