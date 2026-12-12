@@ -287,6 +287,9 @@ window.FASES = {
     fundo: 'fundos/robin', chaoPintado: true, pradoPes: 72, pradoFundo: '#1a120c',
     pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
     arvoreGorda: 1.4,   // (2026-12-02, Erick) a árvore inteira 40% mais larga
+    // (2026-12-12, Erick) perto em sequência (perto, perto2...; seção 4.22): cada continuação repete o último terço
+    // da anterior, e a transição acontece logo no começo dele
+    emenda: 1 / 3, emendaSuave: .1,
 
     fim: 9600,
     // 7 trechos de chão e 6 buracos de 130 px (dá para pular sem o sapato)

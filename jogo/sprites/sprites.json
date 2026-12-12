@@ -4333,6 +4333,8 @@
    "ceu": "fundos/robin/ceu.png",
    "longe": "fundos/robin/longe.png",
    "perto": "fundos/robin/perto.png",
+   "perto2": "fundos/robin/perto2.png",
+   "perto3": "fundos/robin/perto3.png",
    "prado": "fundos/robin/prado.png",
    "prado_vala": "fundos/robin/prado_vala.png"
   },
@@ -4349,7 +4351,7 @@
     "centro": 0.476
    }
   },
-  "ver": "7254dc3c"
+  "ver": "15b2382f"
  },
  "fundos/sonho": {
   "tipo": "fundo",

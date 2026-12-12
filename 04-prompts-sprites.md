@@ -2561,81 +2561,96 @@ Pedido do Erick: em vez de uma imagem de `perto` repetida pela fase inteira, uma
 continua a anterior para a direita, e o cenário conta a caminhada (entrada, ruínas, riacho, posto dos bandidos,
 treino, acampamento, o carvalho do Robin). O Gemini não faz uma imagem tão larga de uma vez (o máximo é 21:9), e a
 camada `perto` anda a 55% da câmera: as 10 telas da fase pedem umas 6 telas de `perto`, ou seja, o `perto` atual
-mais 6 continuações. O jogo emenda as imagens na ordem (`perto`, `perto2`, `perto3`...) com uma transição suave de
-1/5 da largura (o prompt pede esse pedaço repetido; `emenda` na fase, se precisar ajustar). Se faltar imagem, a
+mais 6 continuações. O jogo emenda as imagens na ordem (`perto`, `perto2`, `perto3`...). Como o Gemini não copia a borda da
+anterior (põe uma árvore parecida, e a mistura deixava um fantasma), cada continuação é feita assim: o Gemini recebe
+uma tela com o **último terço da imagem anterior à esquerda e o resto branco**, e pinta só o branco; depois o
+terço da esquerda recebe os pixels originais. Na fase, `emenda: 1/3` (o terço repetido é idêntico). Gerado pelo
+Claude com `ferramentas/gerar_imagem_gemini.py --continuar` (API do Gemini; chave em `GEMINI_API_KEY`). Se faltar imagem, a
 faixa volta ao começo. Salvar em `img/sprites/fundos/robin/` como `perto2.jpg`, `perto3.jpg`... (anexar sempre a
 imagem anterior **original do Gemini**, com o magenta). Para testar, bastam `perto2` e `perto3`.
 
-**`perto2`** (anexar o `perto.jpg`)
+**`perto2`** (`--continuar perto.jpg`: anexar a tela com o último terço do `perto` e o resto branco)
 
 ```
-Create an image. Continue the attached image to the right, as if the camera kept walking along the same forest
-path. The LEFT ONE FIFTH of the new image must show exactly what is at the RIGHT ONE FIFTH of the attached image
-(the same trees, moss and roots, in the same position and size), and from there the scenery goes on to the right
-with new things: old stone ruins covered in ivy and moss, a broken stone arch, a huge hollow oak trunk with a dark opening. Keep everything else identical to the attached image: the same painterly style and brush
-strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same height of the
-ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the far layer
-shows), exactly like the attached image. No characters, no text. Very wide image, aspect ratio 21:9.
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: old stone ruins
+covered in ivy and moss, a broken stone arch, a huge hollow oak trunk with a dark opening. Keep the same painterly
+style and brush strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same
+height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the
+far layer shows), exactly like the painted part. No characters, no text. Same size and aspect ratio as the attached
+image (21:9).
 ```
 
-**`perto3`** (anexar o `perto2.jpg`)
+**`perto3`** (`--continuar perto2.jpg`: anexar a tela com o último terço do `perto2` e o resto branco)
 
 ```
-Create an image. Continue the attached image to the right, as if the camera kept walking along the same forest
-path. The LEFT ONE FIFTH of the new image must show exactly what is at the RIGHT ONE FIFTH of the attached image
-(the same trees, moss and roots, in the same position and size), and from there the scenery goes on to the right
-with new things: a small stream crossing the forest behind the trees, a little waterfall over mossy rocks, a simple wooden footbridge over the water. Keep everything else identical to the attached image: the same painterly style and brush
-strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same height of the
-ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the far layer
-shows), exactly like the attached image. No characters, no text. Very wide image, aspect ratio 21:9.
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: a small stream
+crossing the forest behind the trees, a little waterfall over mossy rocks, a simple wooden footbridge over the
+water. Keep the same painterly style and brush strokes, the same golden afternoon light, the same colors, the same
+scale of the trees and the same height of the ground at the bottom. Plain solid #FF00FF magenta background in the
+gaps between the trees (where the far layer shows), exactly like the painted part. No characters, no text. Same size
+and aspect ratio as the attached image (21:9).
 ```
 
-**`perto4`** (anexar o `perto3.jpg`)
+**`perto4`** (`--continuar perto3.jpg`: anexar a tela com o último terço do `perto3` e o resto branco)
 
 ```
-Create an image. Continue the attached image to the right, as if the camera kept walking along the same forest
-path. The LEFT ONE FIFTH of the new image must show exactly what is at the RIGHT ONE FIFTH of the attached image
-(the same trees, moss and roots, in the same position and size), and from there the scenery goes on to the right
-with new things: a bandit lookout: a rough wooden platform built between two trunks, rope ladders, wooden crates, sacks and a few hanging lanterns. Keep everything else identical to the attached image: the same painterly style and brush
-strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same height of the
-ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the far layer
-shows), exactly like the attached image. No characters, no text. Very wide image, aspect ratio 21:9.
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: a bandit lookout: a
+rough wooden platform built between two trunks, rope ladders, wooden crates, sacks and a few hanging lanterns. Keep
+the same painterly style and brush strokes, the same golden afternoon light, the same colors, the same scale of the
+trees and the same height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between
+the trees (where the far layer shows), exactly like the painted part. No characters, no text. Same size and aspect
+ratio as the attached image (21:9).
 ```
 
-**`perto5`** (anexar o `perto4.jpg`)
+**`perto5`** (`--continuar perto4.jpg`: anexar a tela com o último terço do `perto4` e o resto branco)
 
 ```
-Create an image. Continue the attached image to the right, as if the camera kept walking along the same forest
-path. The LEFT ONE FIFTH of the new image must show exactly what is at the RIGHT ONE FIFTH of the attached image
-(the same trees, moss and roots, in the same position and size), and from there the scenery goes on to the right
-with new things: an archery training ground: many old wooden targets full of arrows, straw bales with arrows stuck in them, a barrel full of arrows, a green banner hanging from a branch. Keep everything else identical to the attached image: the same painterly style and brush
-strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same height of the
-ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the far layer
-shows), exactly like the attached image. No characters, no text. Very wide image, aspect ratio 21:9.
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: an archery training
+ground: many old wooden targets full of arrows, straw bales with arrows stuck in them, a barrel full of arrows, a
+green banner hanging from a branch. Keep the same painterly style and brush strokes, the same golden afternoon
+light, the same colors, the same scale of the trees and the same height of the ground at the bottom. Plain solid
+#FF00FF magenta background in the gaps between the trees (where the far layer shows), exactly like the painted part.
+No characters, no text. Same size and aspect ratio as the attached image (21:9).
 ```
 
-**`perto6`** (anexar o `perto5.jpg`)
+**`perto6`** (`--continuar perto5.jpg`: anexar a tela com o último terço do `perto5` e o resto branco)
 
 ```
-Create an image. Continue the attached image to the right, as if the camera kept walking along the same forest
-path. The LEFT ONE FIFTH of the new image must show exactly what is at the RIGHT ONE FIFTH of the attached image
-(the same trees, moss and roots, in the same position and size), and from there the scenery goes on to the right
-with new things: an outlaw camp: tents of green canvas, a campfire with a thin line of smoke, a cooking pot, green hooded cloaks hanging on a rope between trees. Keep everything else identical to the attached image: the same painterly style and brush
-strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same height of the
-ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the far layer
-shows), exactly like the attached image. No characters, no text. Very wide image, aspect ratio 21:9.
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: an outlaw camp:
+tents of green canvas, a campfire with a thin line of smoke, a cooking pot, green hooded cloaks hanging on a rope
+between trees. Keep the same painterly style and brush strokes, the same golden afternoon light, the same colors,
+the same scale of the trees and the same height of the ground at the bottom. Plain solid #FF00FF magenta background
+in the gaps between the trees (where the far layer shows), exactly like the painted part. No characters, no text.
+Same size and aspect ratio as the attached image (21:9).
 ```
 
-**`perto7`** (anexar o `perto6.jpg`)
+**`perto7`** (`--continuar perto6.jpg`: anexar a tela com o último terço do `perto6` e o resto branco)
 
 ```
-Create an image. Continue the attached image to the right, as if the camera kept walking along the same forest
-path. The LEFT ONE FIFTH of the new image must show exactly what is at the RIGHT ONE FIFTH of the attached image
-(the same trees, moss and roots, in the same position and size), and from there the scenery goes on to the right
-with new things: the biggest and oldest oak of the forest, with lanterns hanging from its branches and rope ladders going up into the canopy (this is where the hero meets the archer). Keep everything else identical to the attached image: the same painterly style and brush
-strokes, the same golden afternoon light, the same colors, the same scale of the trees and the same height of the
-ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees (where the far layer
-shows), exactly like the attached image. No characters, no text. Very wide image, aspect ratio 21:9.
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: the biggest and
+oldest oak of the forest, with lanterns hanging from its branches and rope ladders going up into the canopy (this is
+where the hero meets the archer). Keep the same painterly style and brush strokes, the same golden afternoon light,
+the same colors, the same scale of the trees and the same height of the ground at the bottom. Plain solid #FF00FF
+magenta background in the gaps between the trees (where the far layer shows), exactly like the painted part. No
+characters, no text. Same size and aspect ratio as the attached image (21:9).
 ```
 
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)

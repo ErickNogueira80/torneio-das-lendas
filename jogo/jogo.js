@@ -3607,7 +3607,9 @@ function sequencia(F, nome) {
   ims.forEach((im, i) => {
     const w = ws[i], ov = i ? Math.round(w * em) : 0, t = document.createElement('canvas'); t.width = w; t.height = h;
     const q = t.getContext('2d'); q.drawImage(im, 0, 0, w, h);
-    if (ov) { q.globalCompositeOperation = 'destination-in'; const gr = q.createLinearGradient(0, 0, ov, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); q.fillStyle = gr; q.fillRect(0, 0, w, h); }
+    // emendaSuave: fração da sobreposição em que a transição acontece (a continuação feita pelo Claude repete o
+    // terço da anterior pixel a pixel: a transição curta no começo dele não aparece)
+    if (ov) { q.globalCompositeOperation = 'destination-in'; const gr = q.createLinearGradient(0, 0, Math.max(2, ov * (FASE.emendaSuave ?? 1)), 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); q.fillStyle = gr; q.fillRect(0, 0, w, h); }
     x -= ov; g.drawImage(t, x, 0); x += w;
   });
   c.src = 'seq:' + chave; c.naturalWidth = c.width; c.naturalHeight = h;   // para tom() e pinta() tratarem como imagem

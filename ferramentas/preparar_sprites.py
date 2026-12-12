@@ -764,7 +764,9 @@ def preparar_fundo(pasta: Path, ajustes: dict) -> dict | None:
             if camada and int(np.argmax(np.median(rgb[0], axis=0))) != 1:
                 fundo_verde = False   # recorte magenta (pasto): o verde é da arte
             im = remover_fundo(im, so_topo=camada, chave=aj.get("chave"))
-            if camada and aj.get("emendar"):   # camada que não emendou bem nas laterais
+            # (2026-12-12) em sequência (perto, perto2...), as bordas continuam a imagem vizinha: sem emendar
+            seq = base_nome in ("perto", "longe") and any(pasta.glob(base_nome + "2.*"))
+            if camada and aj.get("emendar") and not seq:   # camada que não emendou bem nas laterais
                 im = emendar(im, float(aj["emendar"]))
             if aj.get("semRoxo"):   # restos do magenta misturado com sombra (roxo escuro): transparentes
                 arr = np.asarray(im).copy(); r, g_, b = (arr[:, :, i].astype(int) for i in range(3))
