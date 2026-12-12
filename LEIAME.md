@@ -825,6 +825,34 @@ Pessoal (família).
     Pixel art feita pelo jogo: `pxRet`, `pxElipse`, `pxLinha` e `pxCache` (desenha uma vez em tela
     pequena, com contorno, e guarda).
 
+### Feito em 2026-12-12 (o Claude sozinho, com permissão do Erick) — para avaliar
+
+O Erick deixou o Claude trabalhando sozinho até o fim da cota do dia ("monte tudo que precisar: telas, imgs, inimigos,
+bosses, telas secretas"). Tudo publicado (kit68 a kit81+), testado em navegador sem janela. Imagens geradas pelo
+Claude pela **API do Gemini** (`ferramentas/gerar_imagem_gemini.py`, chave na variável de usuário `GEMINI_API_KEY`).
+
+| O quê | Onde testar | Detalhes |
+|---|---|---|
+| Fase nova: **a chegada / Mula sem cabeça** + sala do **Saci** (dá a Ferradura) | `?fase=mula&play` · `&sala` · `&x=8500` | seção "A chegada ao mundo espiritual" |
+| Fase nova: **o lago / Nessie** (amiga ou morta) + sala do **Kelpie** | `?fase=nessie&play` · `&sala` · `&x=8500` | seção "O lago e a ilha" |
+| Fase nova: **a clareira do grifo** (amigo ou morto) + sala da **Fada do bosque** | `?fase=grifo&play` · `&sala` · `&x=8500` | seção "A clareira do grifo" |
+| Floresta do arqueiro: `perto` em 8 imagens, sala do **Javali**, bandido que mira, corvo com arte | `?fase=robin&play` · `&sala` | seção "Floresta do arqueiro" |
+| **Mímico** com arte (boca aberta) | `?play&sala` | "Em aberto" abaixo |
+| Itens que passaram a existir: Ferradura, Bolha de ar (protege do gás da Vaca), Pena de grifo (plana) | Mochila | `jogo/dados/itens.js` |
+| Jogo **muito mais leve** no celular (WebP e só os fundos da fase) | qualquer fase | "Jogo mais leve no celular" |
+
+**Para o Erick e a Milena decidirem** (também nas tarefas do assistente):
+- Textos das placas (Robin, Mula, Lago, Grifo) e do bestiário novo (bandido, corvo, javali, lobo, fogo-fátuo, saci,
+  caranguejo, gaivota, kelpie, fada, águia): todos escritos pelo Claude.
+- As amizades: Nessie (6 s sem bater quando ela fica exausta) e grifo (10 s, e ele ainda grita). O jogo guarda o
+  resultado (`tdl_nessie`, `tdl_grifo`) para a Hidra, que ainda não existe.
+- Os guardiões novos (Javali, Saci, Kelpie, Fada do bosque) e os inimigos novos.
+- O mapa: a floresta do arqueiro ainda não está pintada nele (o marcador fica no bosque); o disco voador ficou, como o
+  Erick decidiu antes.
+- Não foram feitas (dependem da Milena): o campo do arco-íris (o Leprechaun é segredo na mesa), a espada na pedra
+  (batalha psicológica a definir), a Hidra (regra das cabeças a definir), os tampões de cera e o efeito da Ferradura.
+- Segurança: a chave do Gemini foi colada no chat; trocar por outra (tarefa no assistente).
+
 ### Estado atual (2026-11-15) e próximos passos
 
 Para retomar numa sessão nova, comece por aqui (e leia as seções citadas para os detalhes).
