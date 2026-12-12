@@ -2605,6 +2605,159 @@ CHEFES.robin = (() => {
   };
 })();
 
+CHEFES.mula = (() => {
+  // Mula sem cabeça (2026-12-12, Claude; a Milena avalia). Bestiário: Bola de fogo, Coice, Investida e "Tapa" de casco.
+  // Luta no pasto (arena plana, um carvalho em cada canto). Ela olha para o herói e escolhe:
+  // - longe: bola de fogo (a chama do pescoço cospe 1, ou 3 em leque na fúria) ou investida (galopa até a borda; o herói
+  //   pula por cima ou sobe no galho do carvalho). Depois da investida ela fica cansada: apanha 50% a mais.
+  // - perto, pela frente: "tapa" de casco: levanta a pata e bate no chão; sai uma onda de fogo rasteira para os dois
+  //   lados (pular). Perto, por trás: coice (as patas de trás; forte).
+  // A chama é o ponto crítico (1,3; 2 cansada). Resiste a fogo e sofre mais com água (resist na fase).
+  // Arte: Gemini (chefes/mula: parado, correr, coice, empinar), pixel art; sem ela, o jogo desenha.
+  const enraged = b => b.fire < b.max * .4;
+  // medidas na tela, virada para a direita (a partir dos pés): a chama de cada pose e o corpo
+  const CHAMA = { parado: [47, -93], correr: [43, -95], coice: [28, -68], empinar: [42, -110] };
+  const PADRAO = ['bola', 'investida', 'bola', 'bola', 'investida', 'bola'];
+  const NOMES = { bola: ['Bola de fogo!', '#ffb36b'], investida: ['Investida!', '#ff8a5a'], coice: ['Coice!', '#ffd28a'], casco: ['"Tapa" de casco!', '#ffcf7a'] };
+  const pose = b => b.dead ? 'parado' : { espera: 'parado', enter: 'empinar', olha: 'parado', bola: 'parado', prepara: 'parado', corre: 'correr', freia: 'correr', cansada: 'parado', coice: 'coice', casco: 'empinar' }[b.state];
+  const chama = b => { const c = CHAMA[pose(b)] || CHAMA.parado; return { x: b.x + c[0] * b.face, y: b.y + c[1] }; };
+  const corpo = b => ({ x: b.x + (b.face > 0 ? -62 : -34), y: b.y - 108, w: 96, h: 78 });
+  const pernas = b => ({ x: b.x - 50, y: b.y - 34, w: 100, h: 34 });
+  function fala(b, k) { const [txt, cor] = NOMES[k]; texts.push({ x: b.x - txt.length * 4, y: b.y - 170, txt, c: cor, life: 1.3 }); }
+  function cuspir(b, n) {
+    const C = chama(b), pcx = player.x + player.w / 2, pcy = player.y + player.h / 2, tq = .9;
+    for (let i = 0; i < n; i++) {
+      const alvo = pcx + (i - (n - 1) / 2) * 120;
+      b.bolas.push({ x: C.x, y: C.y, vx: (alvo - C.x) / tq, vy: (pcy - C.y) / tq - .5 * 600 * tq, r: 13, vida: 3 });
+    }
+  }
+  return {
+    enraged,
+    criar(cfg) {
+      return { cfg, x: ARENA.x1 - 200, y: GROUND, face: -1, fire: cfg.vida, max: cfg.vida, state: 'espera', st: 0, flash: 0, dead: false,
+        deadT: 0, passo: 0, bolas: [], ondas: [], vx: 0, acertou: false, rot: 0, alpha: 1, hx: 0, hy: 0, chamaK: 1 };
+    },
+    atualizar(b, dt) {
+      b.st += dt; b.flash = Math.max(0, b.flash - dt);
+      const D = b.cfg.dano, fur = enraged(b), sp = fur ? 1.3 : 1, pcx = player.x + player.w / 2, pes = player.y + player.h;
+      for (const o of b.bolas) {   // bolas de fogo em arco; no chão viram uma chama que some
+        if (o.chao) { o.chao -= dt; if (!b.dead && player.inv <= 0 && overlap(player, { x: o.x - 14, y: GROUND - 26, w: 28, h: 26 })) hurtPlayer(Math.ceil(D.bola / 2), o.x); continue; }
+        o.vy += 600 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.vida -= dt;
+        if (Math.random() < dt * 30) particles.push({ x: o.x, y: o.y, vx: rnd(-20, 20), vy: rnd(-40, 0), life: .4, max: .4, c: Math.random() < .5 ? '#ffb36b' : '#ff6a2a', s: rnd(2, 4), g: -40 });
+        if (!b.dead && player.inv <= 0 && circleRect(o.x, o.y, o.r, player)) { hurtPlayer(D.bola, o.x); o.vida = 0; }
+        if (o.y >= GROUND - 4) { o.y = GROUND - 4; o.chao = fur ? 1.6 : .8; burst(o.x, GROUND - 6, 10, FIRE, 160, .5); }
+      }
+      b.bolas = b.bolas.filter(o => (o.chao !== undefined ? o.chao > 0 : o.vida > 0) && o.x > ARENA.x0 - 100 && o.x < ARENA.x1 + 100);
+      for (const o of b.ondas) {   // onda de fogo rasteira do "tapa" de casco
+        o.x += o.v * dt; o.vida -= dt;
+        if (Math.random() < dt * 40) particles.push({ x: o.x + rnd(-8, 8), y: GROUND - rnd(0, 20), vx: 0, vy: rnd(-90, -30), life: .4, max: .4, c: FIRE[(Math.random() * FIRE.length) | 0], s: rnd(2, 4), g: -30 });
+        if (!o.acertou && !b.dead && player.inv <= 0 && pes > GROUND - 30 && overlap(player, { x: o.x - 14, y: GROUND - 30, w: 28, h: 30 })) { o.acertou = true; hurtPlayer(D.casco, o.x); }
+      }
+      b.ondas = b.ondas.filter(o => o.vida > 0 && o.x > ARENA.x0 && o.x < ARENA.x1);
+
+      if (b.dead) {   // a chama apaga, ela tomba e vira pó prateado; cai o pingente
+        b.deadT += dt; b.chamaK = Math.max(0, 1 - b.deadT / 1.2);
+        b.rot = -b.face * .5 * Math.min(1, b.deadT * 1.5);
+        b.alpha = 1 - clamp((b.deadT - 1.6) / 1, 0, 1);
+        if (Math.random() < dt * 20 && b.deadT < 1.4) particles.push({ x: chama(b).x + rnd(-10, 10), y: chama(b).y, vx: rnd(-15, 15), vy: rnd(-60, -20), life: 1.2, max: 1.2, c: '#6a6a72', s: rnd(3, 6), g: -20 });
+        if (b.deadT > 1.3 && Math.random() < dt * 40) particles.push({ x: b.x + rnd(-70, 70), y: b.y - rnd(0, 90), vx: rnd(-20, 20), vy: rnd(-70, -20), life: 1, max: 1, c: Math.random() < .5 ? '#e8eef8' : '#a8b4c8', s: rnd(2, 4), g: -10 });
+        if (b.deadT > 2.6 && !pendant) pendant = { x: b.x, y: b.y - 40, vy: 0, t: 0 };
+        b.hx = b.x; b.hy = b.y - 60;
+        return;
+      }
+      if (Math.random() < dt * 14) { const C = chama(b); particles.push({ x: C.x + rnd(-10, 10), y: C.y - 10, vx: rnd(-15, 15), vy: rnd(-90, -40), life: .5, max: .5, c: Math.random() < .5 ? '#ffd27a' : '#ff7a2a', s: rnd(2, 3), g: -30 }); }
+      const T = b.state, dx = pcx - b.x, olha = () => { b.state = 'olha'; b.st = 0; };
+      if (T === 'espera') b.face = -1;
+      else if (T === 'enter') {
+        if (b.st < dt * 1.5) { floatText(b.x - 50, b.y - 190, 'Hiiiiiin!', '#ffcf7a'); shake = .3; burst(chama(b).x, chama(b).y, 30, FIRE, 260, .8); }
+        if (b.st > 1.4) olha();
+      } else if (T === 'olha') {
+        b.face = dx < 0 ? -1 : 1;
+        if (b.st > .7 / sp) {
+          const atras = Math.abs(dx) < 150 && Math.sign(dx) !== b.face, frente = Math.abs(dx) < 170;
+          if (atras) { b.state = 'coice'; b.st = 0; b.acertou = false; fala(b, 'coice'); b.face = -Math.sign(dx) || b.face; }
+          else if (frente) { b.state = 'casco'; b.st = 0; fala(b, 'casco'); }
+          else {
+            const k = PADRAO[b.passo++ % PADRAO.length]; fala(b, k);
+            b.state = k === 'bola' ? 'bola' : 'prepara'; b.st = 0;
+          }
+        }
+      } else if (T === 'bola') {
+        b.face = dx < 0 ? -1 : 1;
+        if (b.st > .5 / sp && !b.cuspiu) { b.cuspiu = true; cuspir(b, fur ? 3 : 1); burst(chama(b).x, chama(b).y, 14, FIRE, 200, .5); }
+        if (b.st > 1.1 / sp) { b.cuspiu = false; olha(); }
+      } else if (T === 'prepara') {   // raspa o casco no chão e abaixa a chama
+        b.face = dx < 0 ? -1 : 1;
+        if (Math.random() < dt * 16) particles.push({ x: b.x - b.face * 40, y: GROUND - 3, vx: -b.face * rnd(40, 140), vy: rnd(-120, -30), life: .5, max: .5, c: '#6b5446', s: 3, g: 380 });
+        if (b.st > .6 / sp) { b.state = 'corre'; b.st = 0; b.vx = b.face * (fur ? 760 : 620); b.acertou = false; }
+      } else if (T === 'corre') {
+        b.x += b.vx * dt;
+        if (Math.random() < dt * 30) particles.push({ x: b.x - b.face * 50, y: GROUND - 3, vx: -b.face * rnd(20, 80), vy: rnd(-80, -20), life: .4, max: .4, c: Math.random() < .5 ? '#ff9a4a' : '#6b5446', s: 3, g: 300 });
+        if (!b.acertou && player.inv <= 0 && (overlap(player, corpo(b)) || overlap(player, pernas(b)))) { b.acertou = true; hurtPlayer(D.investida, b.x); }
+        if ((b.face > 0 && b.x > ARENA.x1 - 110) || (b.face < 0 && b.x < ARENA.x0 + 110)) { b.state = 'freia'; b.st = 0; }
+      } else if (T === 'freia') {   // escorrega até parar
+        b.vx *= Math.pow(.02, dt); b.x = clamp(b.x + b.vx * dt, ARENA.x0 + 70, ARENA.x1 - 70);
+        if (Math.random() < dt * 40) particles.push({ x: b.x + b.face * 30, y: GROUND - 3, vx: b.face * rnd(40, 120), vy: rnd(-100, -30), life: .5, max: .5, c: '#6b5446', s: 3, g: 380 });
+        if (b.st > .45) { b.state = 'cansada'; b.st = 0; b.vx = 0; floatText(b.x - 40, b.y - 170, 'Cansada!', '#ffe28a'); }
+      } else if (T === 'cansada') {
+        if (b.st > (fur ? 1.1 : 1.6)) olha();
+      } else if (T === 'coice') {   // as patas de trás, para trás
+        const tras = { x: b.face > 0 ? b.x - 150 : b.x + 40, y: b.y - 90, w: 110, h: 90 };
+        if (b.st > .3 && b.st < .5 && !b.acertou && player.inv <= 0 && overlap(player, tras)) { b.acertou = true; hurtPlayer(D.coice, b.x); }
+        if (b.st > .3 && b.st < .34) shake = Math.max(shake, .15);
+        if (b.st > .9 / sp) olha();
+      } else if (T === 'casco') {   // levanta a pata e bate: onda de fogo para os dois lados
+        if (b.st > .55 && !b.bateu) {
+          b.bateu = true; shake = .35; burst(b.x + b.face * 40, GROUND - 4, 20, FIRE, 220, .6);
+          for (const d of [-1, 1]) b.ondas.push({ x: b.x + d * 50, v: d * (fur ? 460 : 380), vida: 2 });
+        }
+        if (b.st > 1.1 / sp) { b.bateu = false; olha(); }
+      }
+      const C = chama(b); b.hx = C.x; b.hy = C.y;
+    },
+    acertoCirculo(b, x, y, r) {
+      if (b.dead) return null;
+      const C = chama(b), cans = b.state === 'cansada';
+      if (Math.hypot(x - C.x, y - C.y) < 20 + r) return { x: C.x, y: C.y, mult: cans ? 2 : 1.3 };
+      if (circleRect(x, y, r, corpo(b)) || circleRect(x, y, r, pernas(b))) return { x, y, mult: cans ? 1.5 : 1 };
+      return null;
+    },
+    acertoRet(b, rr) {
+      if (b.dead) return null;
+      const C = chama(b), c = corpo(b), cans = b.state === 'cansada';
+      if (circleRect(C.x, C.y, 20, rr)) return { x: C.x, y: C.y, mult: cans ? 2 : 1.3 };
+      if (overlap(rr, c) || overlap(rr, pernas(b))) return { x: clamp(rr.x + rr.w / 2, c.x, c.x + c.w), y: rr.y + rr.h / 2, mult: cans ? 1.5 : 1 };
+      return null;
+    },
+    desenhar(b) {
+      for (const o of b.bolas) {
+        const x = o.x - camX;
+        if (o.chao) { flame(x, GROUND, 26, 30 * Math.min(1, o.chao * 2), time * 14 + o.x); continue; }
+        const g = ctx.createRadialGradient(x, o.y, 2, x, o.y, o.r + 6); g.addColorStop(0, '#fff4c8'); g.addColorStop(.4, '#ffb34a'); g.addColorStop(1, 'rgba(255,80,20,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, o.y, o.r + 6, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const o of b.ondas) flame(o.x - camX, GROUND, 28, 34 + Math.sin(time * 20 + o.x) * 6, time * 16 + o.x);
+      if (b.alpha <= 0) return;
+      const S = b.cfg.sprite && sprite(b.cfg.sprite), A = pose(b);
+      const treme = b.state === 'prepara' || b.state === 'casco' && b.st < .55 ? Math.sin(time * 50) * 2 : 0;
+      const pulo = b.state === 'corre' ? -Math.abs(Math.sin(b.st * 16)) * 6 : 0;
+      ctx.save(); ctx.globalAlpha = b.alpha;
+      if (b.flash > 0) ctx.filter = 'brightness(2.2)';
+      if (S && temAnim(S, A)) {
+        if (b.dead && b.chamaK < 1) ctx.filter = `saturate(${.3 + .7 * b.chamaK}) brightness(${.6 + .4 * b.chamaK})`;
+        drawFrame(S, A, 0, b.x - camX + treme, b.y + pulo, b.face, 1, 1, b.rot);
+      } else {   // sem a arte: corpo marrom, pernas e a chama
+        const x = Math.round(b.x - camX + treme), y = Math.round(b.y + pulo), f = b.face;
+        ctx.fillStyle = '#4a2e1c'; ctx.fillRect(x - 60, y - 100, 100, 60);
+        for (const lx of [-52, -36, 14, 28]) ctx.fillRect(x + lx * f - 4, y - 44, 9, 44);
+        ctx.fillRect(x + (f > 0 ? 30 : -50), y - 125, 20, 40);
+        if (b.chamaK > 0) flame(chama(b).x - camX, chama(b).y + 20, 40 * b.chamaK, 60 * b.chamaK, time * 12);
+      }
+      ctx.restore();
+    },
+  };
+})();
+
 const CHEFE = CHEFE_CFG ? CHEFES[CHEFE_CFG.tipo] : null;   // (2026-11-28) a caverna acordada não tem chefe
 
 function startBoss() {
@@ -2894,6 +3047,13 @@ function atualizarJavali(e, dt) {
     return;
   }
   if (e.estado === 'tonto' && e.t > (furia ? 1.4 : 2.1)) { e.estado = 'mira'; e.t = 0; }
+}
+// (2026-12-12) fogo-fátuo (chegada ao mundo espiritual): bola de luz azul com um rastro, que pulsa
+function drawFatuo(e, x) {
+  const cx = x + e.w / 2, cy = e.y + e.h / 2, p = 1 + Math.sin(time * 6 + e.x) * .12;
+  if (Math.random() < .5) particles.push({ x: e.x + e.w / 2, y: cy, vx: rnd(-10, 10), vy: rnd(-20, 10), life: .6, max: .6, c: Math.random() < .5 ? '#9fe7ff' : '#5ab4ff', s: rnd(2, 3), g: -10 });
+  const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, 20 * p); g.addColorStop(0, e.flash > 0 ? '#ffffff' : '#eaffff'); g.addColorStop(.35, 'rgba(120,210,255,.9)'); g.addColorStop(1, 'rgba(60,120,255,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 20 * p, 0, Math.PI * 2); ctx.fill();
 }
 function drawJavali(e, x) {
   const S = sprite(e.T.sprite), cx = Math.round(x + e.w / 2), pe = Math.round(e.y + e.h + 2), f = e.face || 1;
@@ -5633,6 +5793,7 @@ function drawEnemies(frente = false) {
     else if (e.T.mov === 'mao') drawMao(e, x);
     else if (!S && e.tipo === 'bandido') drawBandido(e, x);
     else if (!S && e.tipo === 'corvo') drawCorvo(e, x);
+    else if (e.tipo === 'fatuo') drawFatuo(e, x);
     else if (S) {
       const face = e.T.mov === 'patrulha' ? (e.vx > 0 ? 1 : -1) : e.T.mov === 'atirador' ? (e.face || 1) : (player.x > e.x ? 1 : -1);
       // besouro (PixelLab, 2026-11-21): andar; ao ser atacado, preparar (a cabeça desce e ele treme) e investida

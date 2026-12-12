@@ -700,6 +700,26 @@ Pessoal (família).
     correndo; seção 4.23). Prêmio: baú com +90 XP e vida cheia; **item da sala: a Milena decide** (o sapato já é o
     item da fase). Teste: `?fase=robin&play&sala`. Bandido, corvo e javali entraram no bestiário (textos do Claude).
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
+- **A chegada ao mundo espiritual: a Mula sem cabeça (feita pelo Claude em 2026-12-12; o Erick e a Milena avaliam):**
+  fase nova `FASES.mula`, liberada no mapa (local "A chegada ao mundo espiritual"). Começa no portal da chegada
+  (floresta mágica ao entardecer, duas luas, constelações) e vai até o pasto queimado onde a Mula vigia.
+  - **Imagens:** todas do Gemini, geradas pelo Claude pela API (seção 4.24 dos prompts; `img/sprites/fundos/mula/`):
+    céu, longe, `perto` em sequência (8 imagens: portal, floresta mágica, pedras com constelações, placa e carroça,
+    borda da floresta com espantalho, trigal e celeiro, cercas queimadas, o pasto com a árvore solitária), e o chão e o
+    carvalho como **edições** dos da floresta do arqueiro (mesma forma, luz do entardecer), por isso valem as mesmas
+    medidas. O carvalho foi escurecido e puxado para o azul depois de gerado (o original em `img/avatares/mula_gemini/`).
+  - **Inimigos:** Lobo da névoa (`patrulha`, rápido; arte do Gemini, 2 quadros) e Fogo-fátuo (`voo`; desenhado pelo jogo,
+    luz azul). Os dois no bestiário (textos do Claude).
+  - **Mula (`CHEFES.mula`, vida 180):** ataques do bestiário: **bola de fogo** (1, ou 3 em leque na fúria; no chão vira
+    uma chama por um tempo), **investida** (raspa o casco e galopa até a borda; depois fica **cansada**, apanha 50% a
+    mais), **"tapa" de casco** (perto, pela frente: bate a pata e sai uma onda de fogo rasteira para os dois lados) e
+    **coice** (perto, por trás). A chama é o ponto crítico (1,3; 2 cansada); resiste a fogo (0,3) e sofre mais com água
+    (1,4). Morre com a chama apagando, vira pó prateado e deixa o **Pingente da Mula sem cabeça**. Arte do Gemini em
+    pixel art (parado, correr, coice, empinar; `chefes/mula`). Arena com um carvalho em cada canto (subir no galho
+    também livra da investida).
+  - **A avaliar:** texto da placa e o prêmio (pingente, como os outros dos três primeiros monstros); a citação da
+    vitória é do bestiário (não achei a cena da Mula no caderno). A Ferradura (item planejado da Mula) ainda não entrou.
+    Teste: `?fase=mula&play`, luta `?fase=mula&play&x=8500`.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

@@ -31,6 +31,13 @@ window.BESTIARIO = [
   { id: 'javali', nome: 'Javali do bosque', tipo: 'inimigo', sprite: 'inimigos/javali',
     d: 'Um javali enorme, de presas tortas e pelo duro, que dorme em algum lugar escondido da floresta. Quem o acorda descobre que ele só sabe correr em linha reta... e muito rápido.',
     at: ['Investida'] },
+  // (2026-12-12) a chegada ao mundo espiritual (textos do Claude; a Milena pode revisar)
+  { id: 'lobo', nome: 'Lobo da névoa', tipo: 'inimigo', sprite: 'inimigos/lobo',
+    d: 'Lobos cinzentos feitos meio de pelo, meio de fumaça. Rondam a floresta da chegada e farejam quem acabou de atravessar o portal.',
+    at: ['Mordida'] },
+  { id: 'fatuo', nome: 'Fogo-fátuo', tipo: 'inimigo',
+    d: 'Luzinhas azuis que flutuam na névoa da floresta mágica. Parecem querer mostrar o caminho, mas queimam quem chega perto.',
+    at: ['Queimadura fria'] },
   { id: 'mula', nome: "Mula sem cabeça", tipo: 'chefe', img: '../web/bestiario/mula-sem-cabeca.jpg',
     d: "Como o próprio nome diz, é uma mula que por conta de uma maldição teve a cabeça arrancada e substituída por uma espécie de bola de fogo mágica que é quase impossível de ser apagada. Hoje em dia ela protege os campos e fazendas de bandidos e ladrões que tentam roubar ou matar os animais dos fazendeiros.",
     at: ["Bola de fogo", "Coice", "Investida", "\"Tapa\" de casco"] },

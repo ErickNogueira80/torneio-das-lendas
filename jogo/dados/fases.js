@@ -36,6 +36,12 @@ window.INIMIGOS = {
   // em linha reta; batendo na parede fica tonto (apanha 60% a mais). Só machuca correndo. Arte do Gemini (seção 4.23).
   javali: { nome: 'Javali do bosque', mov: 'javali', w: 92, h: 56, dano: 12, xp: 90, sprite: 'inimigos/javali', luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
+  // (2026-12-12) a chegada ao mundo espiritual (fase da Mula): lobo da névoa (anda de um lado para o outro, rápido;
+  // arte do Gemini) e fogo-fátuo (luz azul que voa em volta; desenhado pelo jogo)
+  lobo: { nome: 'Lobo da névoa', mov: 'patrulha', w: 50, h: 40, dano: 9, xp: 14, sprite: 'inimigos/lobo', luz: 0,
+    resist: { agua: 1, fogo: 1.2, terra: 1, ar: 1, espada: 1 } },
+  fatuo: { nome: 'Fogo-fátuo', mov: 'voo', w: 22, h: 22, dano: 7, xp: 10, luz: 80, corLuz: '120,200,255',
+    resist: { agua: 1.3, fogo: .5, terra: 1, ar: 1, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -270,6 +276,89 @@ window.FASES = {
   // Boitatá), entre o pasto e a caverna no mapa. Cenário desenhado pelo jogo até chegarem as imagens de fundos/robin
   // (prompts na seção 4.20 de 04-prompts-sprites.md). Bandidos do bando dele (estilingue) e corvos no caminho. O Sapato
   // alado (pulo duplo) fica num baú no alto das árvores (galho de 200) e ajuda a alcançar os galhos do Robin na arena.
+  // A chegada ao mundo espiritual (2026-12-12, Claude; a Milena e o Erick avaliam): a 1ª fase da história. Começa no
+  // portal da chegada (floresta mágica ao entardecer, duas luas) e termina no pasto onde a Mula sem cabeça protege as
+  // fazendas. Imagens do Gemini geradas pelo Claude (seção 4.24): o chão e o carvalho são edições dos da floresta do
+  // arqueiro (mesma forma), por isso valem as mesmas medidas (pradoPes, pv, galhos).
+  mula: {
+    id: 'mula',
+    nome: 'A chegada ao mundo espiritual',
+    subtitulo: 'Onde a Mula sem cabeça vigia',
+    escuridao: 0.2,
+    // texto da placa: escrito pelo Claude a partir do bestiário; falta a Milena aprovar
+    placa: {
+      titulo: 'Mula sem cabeça',
+      subtitulo: 'A guardiã dos pastos',
+      texto: 'Uma mula amaldiçoada que perdeu a cabeça e ganhou no lugar uma chama que quase nada apaga. Protege os campos e as fazendas de ladrões e bandidos. Dizem que água é a única coisa que a assusta.',
+    },
+    imagemTitulo: '../web/bestiario/mula-sem-cabeca.jpg',
+    descricao: '"Uma mula que por conta de uma maldição teve a cabeça arrancada e substituída por uma espécie de bola de fogo mágica que é quase impossível de ser apagada."',
+    fonte: 'do bestiário da Milena',
+    cores: { ceu: ['#1c1c44', '#3a2e6a', '#b07ab0', '#2a2050'], lua: 'rgba(235,235,255,.5)', morros: '#26244a',
+      arvoreLonge: '#1e2a48', arvorePerto: '#141c30', chao: '#2a2230', chaoTopo: '#4a6a7a' },
+    semFrente: true,
+    fundo: 'fundos/mula', chaoPintado: true, pradoPes: 72, pradoFundo: '#120e1a',
+    pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
+    emenda: 1 / 3, emendaSuave: .1,   // perto em sequência (perto ... perto8)
+
+    fim: 9600,
+    // 7 trechos de chão e 6 buracos de 130 px
+    solidos: [
+      { x: -300, y: 460, w: 1650, h: 140 },
+      { x: 1480, y: 460, w: 1070, h: 140 },
+      { x: 2680, y: 460, w: 1120, h: 140 },
+      { x: 3930, y: 460, w: 1170, h: 140 },
+      { x: 5230, y: 460, w: 1070, h: 140 },
+      { x: 6430, y: 460, w: 1070, h: 140 },
+      { x: 7630, y: 460, w: 2070, h: 140 },
+    ],
+    plataformas: [],
+    objetos: [
+      { tipo: 'carvalho', x: 760 }, { tipo: 'carvalho', x: 1700, esp: true }, { tipo: 'carvalho', x: 3100 },
+      { tipo: 'carvalho', x: 4500 },   // o baú no galho alto
+      { tipo: 'carvalho', x: 5600, esp: true }, { tipo: 'carvalho', x: 7000 },
+      // arena: um carvalho em cada canto (subir no galho é um jeito de fugir da investida)
+      { tipo: 'carvalho', x: 8620 }, { tipo: 'carvalho', x: 9250, esp: true },
+    ],
+    baus: [
+      { x: 4820, y: 242, xp: 40, cura: true, texto: 'Baú escondido! +40 XP e vida cheia' },
+    ],
+    perigos: [],
+    controles: [80, 4250, 8300],
+    inimigos: [
+      { tipo: 'lobo', x: 1100, x1: 900, x2: 1300, vel: 80, vida: 18 },
+      { tipo: 'lobo', x: 2100, x1: 1800, x2: 2450, vel: 85, vida: 18 },
+      { tipo: 'lobo', x: 3500, x1: 3200, x2: 3750, vel: 90, vida: 20 },
+      { tipo: 'lobo', x: 5800, x1: 5500, x2: 6200, vel: 95, vida: 22 },
+      { tipo: 'lobo', x: 7200, x1: 6900, x2: 7450, vel: 100, vida: 24 },
+      { tipo: 'fatuo', x: 1600, y: 260, vida: 10, t: 0 },
+      { tipo: 'fatuo', x: 2900, y: 230, vida: 10, t: 2 },
+      { tipo: 'fatuo', x: 4300, y: 250, vida: 12, t: 4 },
+      { tipo: 'fatuo', x: 6800, y: 240, vida: 12, t: 1 },
+      { tipo: 'fatuo', x: 7900, y: 230, vida: 14, t: 3 },
+    ],
+
+    arena: { x0: 8640, x1: 9600 },
+    gatilhoChefe: 8780,
+    chefe: {
+      tipo: 'mula',
+      nome: 'MULA SEM CABEÇA',
+      vida: 180,
+      rotuloVida: 'PS',
+      sprite: 'chefes/mula',
+      resist: { agua: 1.4, fogo: .3, terra: 1, ar: 1, espada: 1 },
+      frase: ['"Uma mula que teve a cabeça arrancada', 'e substituída por uma bola de fogo mágica."'],
+      dica: 'Pule a investida e bata quando ela cansar · a chama é o ponto fraco',
+      textoFim: 'A chama da Mula se apagou!',
+      dano: { bola: 9, investida: 14, coice: 16, casco: 10 },
+    },
+    vitoria: {
+      citacao: '"Hoje em dia ela protege os campos e fazendas de bandidos e ladrões que tentam roubar ou matar os animais dos fazendeiros."',
+      fonte: 'do bestiário da Milena',
+      premio: 'Pingente da Mula sem cabeça',
+    },
+    proximas: 'Boitatá, Nessie, o pasto... (em breve)',
+  },
   robin: {
     id: 'robin',
     nome: 'A floresta do arqueiro',

@@ -2698,6 +2698,241 @@ outline, same style as a modern pixel art platformer. Centered, whole body visib
 background everywhere around it, no ground, no shadow, no text. Square image, aspect ratio 1:1.
 ```
 
+## 4.24 A chegada ao mundo espiritual: a fase da Mula sem cabeça (Gemini, gerado pelo Claude) — 2026-12-12
+
+Fase nova (Erick, 2026-12-12: "monte tudo que precisar para dar andamento no projeto"). O caminho começa no portal da
+chegada (ilustração `web/locais/03-a-chegada-ao-mundo-espiritual.jpg`: floresta mágica ao entardecer, duas luas e
+constelações no céu, névoa, luzinhas) e termina no pasto onde a Mula sem cabeça protege as fazendas (bestiário). O
+chão (`prado`, `prado_vala`) e a árvore (`carvalho`) são **edições** das imagens da floresta do arqueiro (mesma forma,
+outra luz), para valerem as mesmas medidas do jogo. Imagens em `img/sprites/fundos/mula/`; a Mula em
+`img/sprites/chefes/mula/`, o lobo em `img/sprites/inimigos/lobo/`. Tudo gerado pelo Claude com
+`ferramentas/gerar_imagem_gemini.py` (modelo `gemini-3.1-flash-image`).
+
+
+**`ceu`** (16:9)
+
+```
+Create an image. The sky layer of a 2D side-scrolling game background, a magical twilight sky over an enchanted
+forest: deep blue and violet fading to a soft pink glow near the bottom, two moons (one big and pale, one small),
+faint glowing constellations drawn with thin lines between the stars, soft wispy clouds. Only the sky: no trees, no
+ground, no text. Painterly hand-painted 2D game art with soft visible brush strokes and rich detail (not flat, not
+vector, not pixel art), like a cozy modern fantasy indie platformer. The left and right edges must match so it
+repeats seamlessly. Wide image, aspect ratio 16:9.
+```
+
+**`longe`** (21:9; `--estilo` com a ilustração da chegada)
+
+```
+Create an image. The far background layer of a 2D side-scrolling game: an enchanted forest seen from far away at
+twilight, rows of tall ancient trees with soft rounded canopies fading into blue mist, tiny glowing lights floating
+among them, a soft violet haze. Soft and hazy, lower contrast than the front layers. Evenly lit from the left edge
+to the right edge. No characters, no animals, no text. The left and right edges must match so it repeats seamlessly.
+Plain solid #FF00FF magenta background everywhere above the treetops. Painterly hand-painted 2D game art with soft
+visible brush strokes and rich detail (not flat, not vector, not pixel art), like a cozy modern fantasy indie
+platformer. Very wide image, aspect ratio 21:9.
+```
+
+**`perto`** (21:9; `--estilo` com a ilustração da chegada)
+
+```
+Create an image. The middle background layer of a 2D side-scrolling game, the arrival in a magical spirit world at
+twilight: on the left, a big glowing magical portal, a vertical ring of swirling golden and blue light standing
+between the roots of two huge ancient trees; then big twisted trunks with glowing blue-green moss, hanging vines,
+giant ferns, floating tiny lights and low mist near the ground. Cool blue and violet light with soft pink and golden
+glows. Evenly lit from the left edge to the right edge. No characters, no text. Plain solid #FF00FF magenta
+background in the gaps between the trees and above them (where the far layer will show). Painterly hand-painted 2D
+game art with soft visible brush strokes and rich detail (not flat, not vector, not pixel art), like a cozy modern
+fantasy indie platformer. Very wide image, aspect ratio 21:9.
+```
+
+**`perto2`** (`--continuar perto.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: a deep magical forest: giant ancient trees with
+glowing blue-green moss, tiny floating lights like fireflies, hanging vines and big ferns. Keep the same painterly
+style and brush strokes, the same magical twilight light (cool blue and violet with a soft pink glow low in the
+sky), the same colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta
+background in the gaps between the trees and above them (where the far layer shows), exactly like the painted part.
+No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto3`** (`--continuar perto2.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: an old stone path between the trees with a few
+tall standing stones carved with glowing constellations, mist on the ground. Keep the same painterly style and brush
+strokes, the same magical twilight light (cool blue and violet with a soft pink glow low in the sky), the same
+colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta background in
+the gaps between the trees and above them (where the far layer shows), exactly like the painted part. No characters,
+no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto4`** (`--continuar perto3.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: the forest getting thinner: a crooked old wooden
+signpost, an abandoned wooden cart with a broken wheel, bushes with small silver flowers. Keep the same painterly
+style and brush strokes, the same magical twilight light (cool blue and violet with a soft pink glow low in the
+sky), the same colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta
+background in the gaps between the trees and above them (where the far layer shows), exactly like the painted part.
+No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto5`** (`--continuar perto4.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: the edge of the forest opening to farmland: an
+old wooden fence, a scarecrow, and far away a small farmhouse with one warm lit window. Keep the same painterly
+style and brush strokes, the same magical twilight light (cool blue and violet with a soft pink glow low in the
+sky), the same colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta
+background in the gaps between the trees and above them (where the far layer shows), exactly like the painted part.
+No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto6`** (`--continuar perto5.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: farmland at twilight: a field of tall silvery
+wheat, a big old wooden barn, a stone water well. Keep the same painterly style and brush strokes, the same magical
+twilight light (cool blue and violet with a soft pink glow low in the sky), the same colors, the same scale and the
+same height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees and
+above them (where the far layer shows), exactly like the painted part. No characters, no text. Same size and aspect
+ratio as the attached image (21:9).
+```
+
+**`perto7`** (`--continuar perto6.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: signs of something burning: scorched black marks
+on the ground, broken burnt fence posts with small glowing embers, a thin line of smoke. Keep the same painterly
+style and brush strokes, the same magical twilight light (cool blue and violet with a soft pink glow low in the
+sky), the same colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta
+background in the gaps between the trees and above them (where the far layer shows), exactly like the painted part.
+No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto8`** (`--continuar perto7.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same path: everything at the edge of the painted part must continue naturally into the new part,
+with no seam. Do not change the left third at all. In the new part: a wide open pasture at night with one big lonely
+tree, a ring of scorched grass on the ground and wooden fences far behind. Keep the same painterly style and brush
+strokes, the same magical twilight light (cool blue and violet with a soft pink glow low in the sky), the same
+colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta background in
+the gaps between the trees and above them (where the far layer shows), exactly like the painted part. No characters,
+no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`prado`** (edição do `fundos/robin/prado.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the light as a magical twilight in an
+enchanted forest: cool blue and violet light, the grass and moss silvery blue-green, a few tiny glowing blue dots
+like fireflies on the surface, dark earth below getting almost black at the bottom. Keep the plain white background
+above the ground exactly as it is. Same aspect ratio as the attached image.
+```
+
+**`prado_vala`** (edição do `fundos/robin/prado_vala.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the light as a magical twilight in an
+enchanted forest: cool blue and violet light, the grass and moss silvery blue-green, a few tiny glowing blue dots
+like fireflies on the surface, the hole in the middle stays a dark hole, dark earth below getting almost black at
+the bottom. Keep the plain white background above the ground exactly as it is. Same aspect ratio as the attached
+image.
+```
+
+**`carvalho`** (edição do `fundos/robin/carvalho.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the light as a magical twilight in an
+enchanted forest: cool blue and violet light, the grass and moss silvery blue-green, a few tiny glowing blue dots
+like fireflies on the surface, the canopy deep blue-green with a soft silver light on top, the bark dark blue-brown
+with glowing blue moss. Keep the plain solid #FF00FF magenta background around the tree exactly as it is. Same
+aspect ratio as the attached image.
+```
+
+**`mula parado`** (1:1; `chefes/mula/parado`)
+
+```
+Create an image. a headless mule: a strong brown mule with an old leather harness, its neck ends in a big bright
+burning flame instead of a head, the four hooves glowing with small embers, for a 2D side-scrolling game boss, seen
+exactly from the side, facing right, standing on its four legs. Pixel art sprite, clean and readable, with a dark
+outline, like a modern pixel art platformer. Centered, whole body visible, plain solid #FF00FF magenta background
+everywhere around it, no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`mula correr`** (edição da `mula parado`; `chefes/mula/correr`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME headless mule with the flame for a head (same design,
+colors, pixel art style, pixel size and the same size in the image), still seen from the side and facing right, but
+in a full running gallop: front legs stretched forward, back legs stretched back, the flame blown backwards. Keep
+the plain solid #FF00FF magenta background everywhere, no ground, no shadow, no text. Square image, aspect ratio
+1:1.
+```
+
+**`mula coice`** (edição da `mula parado`; `chefes/mula/coice`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME headless mule with the flame for a head (same design,
+colors, pixel art style, pixel size and the same size in the image), still seen from the side and facing right, but
+kicking backwards: the front legs on the ground, the body leaning forward and both back legs kicking high up behind
+it. Keep the plain solid #FF00FF magenta background everywhere, no ground, no shadow, no text. Square image, aspect
+ratio 1:1.
+```
+
+**`mula empinar`** (edição da `mula parado`; `chefes/mula/empinar`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME headless mule with the flame for a head (same design,
+colors, pixel art style, pixel size and the same size in the image), still seen from the side and facing right, but
+rearing up on its back legs, the front hooves raised high in the air, the flame bigger. Keep the plain solid #FF00FF
+magenta background everywhere, no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`lobo andar 1`** (1:1; `inimigos/lobo/andar`)
+
+```
+Create an image. a gray mist wolf for a 2D side-scrolling game, thin and fast, fur made of gray smoke at the tips,
+glowing pale blue eyes, seen exactly from the side, facing right, walking with the front leg forward. Pixel art
+sprite, clean and readable, with a dark outline, like a modern pixel art platformer. Centered, whole body visible,
+plain solid #FF00FF magenta background everywhere around it, no ground, no shadow, no text. Square image, aspect
+ratio 1:1.
+```
+
+**`lobo andar 2`** (edição do `lobo andar 1`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME wolf (same design, colors, pixel art style, pixel size
+and the same size in the image), facing right, but in the other step of the walk, the legs crossing under the body.
+Keep the plain solid #FF00FF magenta background everywhere, no ground, no shadow, no text. Square image, aspect
+ratio 1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

@@ -7,7 +7,7 @@
 window.MAPA = {
   titulo: 'O mundo espiritual',
   locais: [
-    { id: 'mula', nome: 'A chegada ao mundo espiritual', chefe: 'Mula sem cabeça', fase: null,
+    { id: 'mula', nome: 'A chegada ao mundo espiritual', chefe: 'Mula sem cabeça', fase: 'mula',
       img: '../web/locais/03-a-chegada-ao-mundo-espiritual.jpg', x: 0.125, y: 0.77 },
     { id: 'boitata', nome: 'A floresta do Boitatá', chefe: 'Boitatá', fase: 'boitata',
       img: '../web/locais/04-a-montanha-e-os-portoes-do-santuario-do-olimpo.jpg', x: 0.12, y: 0.42 },
