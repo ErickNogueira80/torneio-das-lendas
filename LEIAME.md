@@ -680,8 +680,10 @@ Pessoal (família).
     modelo `gemini-3.1-flash-image`; chave na variável de usuário `GEMINI_API_KEY`, nunca no repositório): o Gemini
     recebe o último terço da imagem anterior sumindo no branco e pinta o resto; os pixels originais voltam no lugar,
     então cada imagem repete o terço da anterior e a emenda não aparece (`emenda: 1/3, emendaSuave: .1` na fase; o
-    `emendar` do ajuste não vale em sequência). Prompts na seção 4.22 do `04-prompts-sprites.md`. Prontas: `perto2`
-    (ruínas e carvalho oco) e `perto3` (riacho, cascata e ponte); faltam `perto4` a `perto7`. O Gemini 3 Pro repintava
+    `emendar` do ajuste não vale em sequência). Prompts na seção 4.22 do `04-prompts-sprites.md`. Prontas (2026-12-12): `perto2`
+    (ruínas e carvalho oco), `perto3` (riacho, cascata e ponte), `perto4` (posto dos bandidos), `perto5` (campo de
+    treino), `perto6` (acampamento), `perto7` (o carvalho gigante, na arena) e `perto8` (o fim da clareira; cobre a
+    arena até a borda). Do `perto4` em diante, o `perto` original vai junto como referência de cor (`--estilo`). O Gemini 3 Pro repintava
     a imagem inteira e deixava a emenda à mostra; o Flash respeita a parte original.
   - **Texto da placa:** escrito a partir do bestiário (p. 23); falta a Milena aprovar.
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,

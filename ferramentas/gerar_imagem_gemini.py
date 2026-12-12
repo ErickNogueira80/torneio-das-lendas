@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--modelo", default="gemini-3-pro-image")
     ap.add_argument("--continuar")
     ap.add_argument("--bruta")
+    ap.add_argument("--estilo", help="imagem de referência de cor e estilo (vai como segundo anexo)")
     ap.add_argument("--fade", type=int, default=220)
     ap.add_argument("--fracao", type=float, default=1 / 3)
     a = ap.parse_args()
@@ -80,6 +81,10 @@ def main():
         envio = Image.fromarray((o * m + 255 * (1 - m)).round().astype(np.uint8))
         buf = io.BytesIO(); envio.save(buf, "JPEG", quality=95)
         partes.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}})
+    if a.estilo:
+        partes[0]["text"] += ("\nThe SECOND attached image is only a reference for the colors, the golden light, the amount of"
+                              " moss and the painting style: match it, but do not copy its content.")
+        a.anexo.insert(0, a.estilo)
     for arq in a.anexo:
         im = Image.open(arq).convert("RGB")
         buf = io.BytesIO(); im.save(buf, "JPEG", quality=95)

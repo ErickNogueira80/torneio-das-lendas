@@ -4335,6 +4335,11 @@
    "perto": "fundos/robin/perto.png",
    "perto2": "fundos/robin/perto2.png",
    "perto3": "fundos/robin/perto3.png",
+   "perto4": "fundos/robin/perto4.png",
+   "perto5": "fundos/robin/perto5.png",
+   "perto6": "fundos/robin/perto6.png",
+   "perto7": "fundos/robin/perto7.png",
+   "perto8": "fundos/robin/perto8.png",
    "prado": "fundos/robin/prado.png",
    "prado_vala": "fundos/robin/prado_vala.png"
   },
@@ -4351,7 +4356,7 @@
     "centro": 0.476
    }
   },
-  "ver": "15b2382f"
+  "ver": "5b849082"
  },
  "fundos/sonho": {
   "tipo": "fundo",

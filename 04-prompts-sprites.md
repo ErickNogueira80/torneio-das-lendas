@@ -2653,6 +2653,20 @@ magenta background in the gaps between the trees (where the far layer shows), ex
 characters, no text. Same size and aspect ratio as the attached image (21:9).
 ```
 
+**`perto8`** (`--continuar perto7.jpg`: anexar a tela com o último terço do `perto7` e o resto branco)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted forest scene; the rest of the image (the right
+two thirds) is empty flat white. Fill ONLY the white area, continuing the forest scene to the right as if the camera
+kept walking along the same path: the trees, moss, roots and ground at the edge of the painted part must continue
+naturally into the new part, with no seam. Do not change the left third at all. In the new part: the far side of the clearing of the giant oak: more huge ancient oaks very close together, roots like walls, a few lanterns on ropes, the forest getting darker and denser (the end of the path). Keep the same painterly style and brush strokes, the same golden afternoon light,
+the same colors, the same scale of the trees and the same height of the ground at the bottom. Plain solid #FF00FF
+magenta background in the gaps between the trees (where the far layer shows), exactly like the painted part. No
+characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+(O `perto8` cobre o fim da arena: a faixa precisa de umas 5,7 telas e 7 imagens dão 5.)
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos
