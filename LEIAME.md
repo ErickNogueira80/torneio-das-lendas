@@ -717,6 +717,13 @@ Pessoal (família).
     (1,4). Morre com a chama apagando, vira pó prateado e deixa o **Pingente da Mula sem cabeça**. Arte do Gemini em
     pixel art (parado, correr, coice, empinar; `chefes/mula`). Arena com um carvalho em cada canto (subir no galho
     também livra da investida).
+  - **Sala secreta: a toca do Saci (2026-12-12):** embaixo do 3º buraco (3800–3930; sala 3385–4345, mola em 3865).
+    Fundo do Gemini (toca embaixo das raízes, gorros vermelhos pendurados, ferraduras no chão, redemoinho de folhas).
+    Guardião novo, o **Saci** (`mov: 'saci'`, vida 90; arte do Gemini, parado e pulando): dorme; acorda rindo; pula
+    numa perna só atrás do herói; depois de 4 pulos (2 na fúria) vira **redemoinho** (não leva golpe e machuca),
+    atravessa para o outro lado do herói e reaparece **tonto** (apanha 60% a mais). Vencido, solta a **Ferradura**
+    (agora `pronto: true`; o efeito contra o azar fica para quando houver a maldição). Baú com +60 XP na toca. Teste:
+    `?fase=mula&play&sala`.
   - **A avaliar:** texto da placa e o prêmio (pingente, como os outros dos três primeiros monstros); a citação da
     vitória é do bestiário (não achei a cena da Mula no caderno). A Ferradura (item planejado da Mula) ainda não entrou.
     Teste: `?fase=mula&play`, luta `?fase=mula&play&x=8500`.

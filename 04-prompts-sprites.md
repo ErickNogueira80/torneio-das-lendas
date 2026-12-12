@@ -2933,6 +2933,43 @@ Keep the plain solid #FF00FF magenta background everywhere, no ground, no shadow
 ratio 1:1.
 ```
 
+## 4.25 A chegada: a toca do Saci (sala secreta; Gemini, gerado pelo Claude) — 2026-12-12
+
+Sala secreta da fase da Mula, embaixo do 3º buraco. Guardião novo: o **Saci** (folclore, como a Mula), que pula numa
+perna só e some num redemoinho. Prêmio: a **Ferradura** (o item planejado da Mula).
+
+**`sala_fundo`** (21:9; `img/sprites/fundos/mula/sala_fundo.jpg`; `--estilo fundos/mula/perto.jpg`)
+
+```
+Create an image. The background of a secret burrow for a 2D side-scrolling game: a cozy hidden cave under the roots
+of a giant magical tree in an enchanted forest at night, glowing blue-green moss on the roots of the ceiling and
+walls, small glowing mushrooms, a little whirlwind of dry leaves frozen in the air, old red pointed caps hanging on
+a root like trophies, scattered horseshoes, small bottles and a straw mat, a round tunnel in the middle fading into
+darkness. Cool blue and violet light with a few warm amber glows. Painterly hand-painted 2D game art with soft
+visible brush strokes and rich detail (not flat, not vector, not pixel art), like a cozy modern fantasy indie
+platformer. No characters, no text. Very wide image, aspect ratio 21:9.
+```
+
+**`saci parado`** (1:1; `inimigos/saci/parado`; `--estilo` com o javali)
+
+```
+Create an image. The Saci from Brazilian folklore for a 2D side-scrolling game: a mischievous smiling boy with only
+ONE leg, dark brown skin, a red pointed cap, red shorts, standing on his single leg with his arms crossed, a small
+swirl of wind around his foot. Seen from the side, facing right. Friendly and cheeky, for a family game. Pixel art
+sprite in the same pixel art style and outline as the attached image (use it only as a style reference), clean and
+readable. Centered, whole body visible, plain solid #FF00FF magenta background everywhere around him, no ground, no
+shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`saci pular`** (edição do `saci parado`; `inimigos/saci/pular`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME one-legged boy with the red cap (same design, colors,
+pixel art style, pixel size and the same size in the image), facing right, but hopping in the air on his single leg,
+the leg bent, arms open for balance, a big mischievous grin. Keep the plain solid #FF00FF magenta background
+everywhere, no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

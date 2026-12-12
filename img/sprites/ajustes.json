@@ -660,5 +660,13 @@
   "altura": 530,
   "semMagenta": 12,
   "bordaCor": 2
+ },
+ "inimigos/saci": {
+  "altura": 66,
+  "suavizar": 1
+ },
+ "fundos/mula/sala_fundo": {
+  "semPixel": true,
+  "altura": 420
  }
 }

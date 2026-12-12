@@ -2921,6 +2921,35 @@
   },
   "ver": "a46175ef"
  },
+ "inimigos/saci": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/saci.png",
+  "escala": 0.3667,
+  "quadros": {
+   "parado": [
+    [
+     2,
+     2,
+     128,
+     180,
+     62.9,
+     180.0
+    ]
+   ],
+   "pular": [
+    [
+     132,
+     2,
+     128,
+     180,
+     62.9,
+     180.0
+    ]
+   ]
+  },
+  "ver": "1ddad497"
+ },
  "inimigos/vagalume": {
   "tipo": "personagem",
   "pixel": true,
@@ -4486,9 +4515,10 @@
    "perto7": "fundos/mula/perto7.png",
    "perto8": "fundos/mula/perto8.png",
    "prado": "fundos/mula/prado.png",
-   "prado_vala": "fundos/mula/prado_vala.png"
+   "prado_vala": "fundos/mula/prado_vala.png",
+   "sala_fundo": "fundos/mula/sala_fundo.png"
   },
-  "ver": "c747d68a"
+  "ver": "f87e9e2f"
  },
  "fundos/robin": {
   "tipo": "fundo",

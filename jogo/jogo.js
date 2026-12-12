@@ -2999,7 +2999,8 @@ function damageEnemy(e, dmg, kind) {
   const res = resistOf(e.T.resist, kind);
   if (res === 0) { floatText(e.x, e.y - 8, 'imune!', '#ffb36b'); return; }
   if (e.estado === 'dorme') { e.estado = 'acorda'; e.t = 0; }   // bater no mímico dormindo o acorda
-  const tonto = e.T.mov === 'javali' && e.estado === 'tonto';   // javali tonto (bateu na parede): apanha mais
+  if (e.T.mov === 'saci' && e.estado === 'gira') { if (time - (e.naoT || 0) > .6) { e.naoT = time; floatText(e.x - 10, e.y - 16, 'Não pega!', '#cfe8ff'); } return; }   // redemoinho
+  const tonto = (e.T.mov === 'javali' || e.T.mov === 'saci') && e.estado === 'tonto';   // tonto (javali na parede, saci saindo do redemoinho): apanha mais
   const d = Math.max(1, Math.round(dmg * res * (tonto ? 1.6 : 1)));
   e.hp -= d; e.flash = .12;
   const cores = kind === 'espada' ? FIRE : PODER.rastro;
@@ -3047,6 +3048,61 @@ function atualizarJavali(e, dt) {
     return;
   }
   if (e.estado === 'tonto' && e.t > (furia ? 1.4 : 2.1)) { e.estado = 'mira'; e.t = 0; }
+}
+// (2026-12-12) Saci (guardião da sala secreta da chegada): dorme; acorda rindo; pula numa perna só atrás do herói
+// e, depois de uns pulos, vira redemoinho (não leva golpe, machuca), atravessa para o outro lado do herói e reaparece
+// tonto (apanha 60% a mais). Na fúria (metade da vida), menos pulos e redemoinho mais rápido.
+function atualizarSaci(e, dt) {
+  e.t += dt;
+  const pcx = player.x + player.w / 2, ex = e.x + e.w / 2, chao = SALA ? SALA.chao : GROUND, furia = e.hp < e.max * .5;
+  const L = SALA ? SALA.x0 + 10 : -1e9, R = SALA ? SALA.x1 - e.w - 10 : 1e9;
+  if (e.estado === 'dorme') { if (naSala(player) && Math.abs(pcx - ex) < 460) { e.estado = 'acorda'; e.t = 0; floatText(e.x - 20, e.y - 24, 'Hehehe!', '#ffb0a0'); } return; }
+  if (e.estado === 'acorda') { if (e.t > .9) { e.estado = 'pula'; e.t = 0; e.pulos = 0; } return; }
+  if (e.estado === 'gira') {   // redemoinho: cresce, atravessa e some
+    if (e.t < .45) return;
+    const d = Math.sign(e.alvo - e.x) || 1; e.x += d * (furia ? 640 : 520) * dt; e.face = d;
+    if (Math.random() < dt * 40) particles.push({ x: ex + rnd(-20, 20), y: chao - rnd(0, 60), vx: rnd(-60, 60), vy: rnd(-80, -20), life: .5, max: .5, c: Math.random() < .5 ? '#c8d0dc' : '#8a7a5a', s: rnd(2, 3), g: 0 });
+    if ((d > 0 && e.x >= e.alvo) || (d < 0 && e.x <= e.alvo)) { e.x = clamp(e.alvo, L, R); e.estado = 'tonto'; e.t = 0; floatText(e.x - 10, e.y - 24, 'Tonto!', '#ffe28a'); }
+    return;
+  }
+  e.vy = (e.vy || 0) + GRAV * dt; e.x += (e.vx || 0) * dt; e.y += e.vy * dt;
+  if (e.y + e.h >= chao) { e.y = chao - e.h; e.vy = 0; e.vx = 0; e.noChao = true; } else e.noChao = false;
+  e.x = clamp(e.x, L, R);
+  if (e.estado === 'tonto') { if (e.t > (furia ? .8 : 1.2)) { e.estado = 'pula'; e.t = 0; e.pulos = 0; } return; }
+  if (e.estado === 'pula' && e.noChao && e.t > .25) {
+    if (e.pulos >= (furia ? 2 : 4)) {   // vira redemoinho e vai para o outro lado do herói
+      const lado = pcx > ex ? 1 : -1; e.alvo = clamp(pcx + lado * 140 - e.w / 2, L, R); e.estado = 'gira'; e.t = 0;
+      floatText(e.x - 20, e.y - 24, 'Redemoinho!', '#cfe8ff'); return;
+    }
+    const d = Math.sign(pcx - ex) || 1, dist = Math.abs(pcx - ex);
+    e.face = d; e.vx = d * clamp(dist * 1.3, 90, 280); e.vy = -420; e.pulos++; e.t = 0;
+  }
+}
+function drawSaci(e, x) {
+  const S = sprite(e.T.sprite), cx = Math.round(x + e.w / 2), pe = Math.round(e.y + e.h + 2), f = e.face || 1;
+  if (e.estado === 'gira') {   // redemoinho de folhas e vento
+    const k = Math.min(1, e.t / .45);
+    for (let i = 0; i < 18; i++) {
+      const a = time * 14 + i * 1.7, hh = i / 18, r = (6 + hh * 26) * k;
+      ctx.fillStyle = i % 3 ? 'rgba(210,220,235,.55)' : 'rgba(160,130,80,.8)';
+      ctx.fillRect(cx + Math.cos(a) * r - 2, pe - hh * 74 * k - 2, i % 3 ? 5 : 4, i % 3 ? 2 : 4);
+    }
+    if (e.t < .3 && S && temAnim(S, 'parado')) { ctx.globalAlpha = 1 - e.t / .3; drawFrame(S, 'parado', 0, cx, pe, f); ctx.globalAlpha = 1; }
+    return;
+  }
+  const anim = !e.noChao && e.estado === 'pula' && S && temAnim(S, 'pular') ? 'pular' : 'parado';
+  if (e.flash > 0) ctx.filter = 'brightness(2.2)';
+  if (S && temAnim(S, anim)) drawFrame(S, anim, 0, cx + (e.estado === 'acorda' ? Math.round(Math.sin(time * 40) * 2) : 0), pe, f);
+  else { ctx.fillStyle = '#5a3420'; ctx.fillRect(cx - 8, pe - 50, 16, 36); ctx.fillRect(cx - 3, pe - 14, 6, 14); ctx.fillStyle = '#c8241c'; ctx.fillRect(cx - 9, pe - 62, 18, 12); }
+  ctx.filter = 'none';
+  if (e.estado === 'dorme') {
+    ctx.fillStyle = 'rgba(230,240,255,.8)'; ctx.font = 'bold 14px Cinzel, serif';
+    for (let i = 0; i < 3; i++) { const k = (time * .6 + i / 3) % 1; ctx.globalAlpha = 1 - k; ctx.fillText('z', cx + 10 + k * 20, pe - 80 - k * 30); }
+    ctx.globalAlpha = 1;
+  }
+  if (e.estado === 'tonto') for (let i = 0; i < 3; i++) {
+    const a = time * 5 + i * 2.1; ctx.fillStyle = '#ffe28a'; ctx.fillRect(Math.round(cx + Math.cos(a) * 14) - 2, Math.round(pe - 92 + Math.sin(a) * 4) - 2, 4, 4);
+  }
 }
 // (2026-12-12) fogo-fátuo (chegada ao mundo espiritual): bola de luz azul com um rastro, que pulsa
 function drawFatuo(e, x) {
@@ -3226,6 +3282,7 @@ function update(dt) {
       if (e.x > e.x2) { e.x = e.x2; e.vx = -Math.abs(e.vx); }
     } else if (e.T.mov === 'mimico') atualizarMimico(e, dt);
     else if (e.T.mov === 'javali') atualizarJavali(e, dt);
+    else if (e.T.mov === 'saci') atualizarSaci(e, dt);
     else if (e.T.mov === 'mao') atualizarMao(e, dt);
     else if (e.T.mov === 'atirador') atualizarBandido(e, dt);
     else { e.t += dt; e.x = e.bx + Math.sin(e.t * .8) * 90; e.y = e.by + Math.sin(e.t * 2.1) * 35; }
@@ -3239,7 +3296,7 @@ function update(dt) {
           } else umDeVida(e.x + e.w / 2, e.tipo === 'pombo' ? 'O pombo te derrubou!' : 'O besouro te empurrou!');
         }
       }
-    } else if (overlap(player, e) && e.estado !== 'dorme' && !(e.T.mov === 'javali' && e.estado !== 'corre') && !(e.T.mov === 'mao' && e.estado !== 'agarrar' && e.estado !== 'parada')) hurtPlayer(e.T.dano, e.x + e.w / 2);
+    } else if (overlap(player, e) && e.estado !== 'dorme' && !(e.T.mov === 'javali' && e.estado !== 'corre') && !(e.T.mov === 'saci' && (e.estado === 'acorda' || e.estado === 'tonto')) && !(e.T.mov === 'mao' && e.estado !== 'agarrar' && e.estado !== 'parada')) hurtPlayer(e.T.dano, e.x + e.w / 2);
   }
   enemies = enemies.filter(e => !e.dead);
   atualizarPedras(dt);
@@ -5790,6 +5847,7 @@ function drawEnemies(frente = false) {
     const S = e.T.sprite ? sprite(e.T.sprite) : null;
     if (e.T.mov === 'mimico') drawMimico(e, x);
     else if (e.T.mov === 'javali') drawJavali(e, x);
+    else if (e.T.mov === 'saci') drawSaci(e, x);
     else if (e.T.mov === 'mao') drawMao(e, x);
     else if (!S && e.tipo === 'bandido') drawBandido(e, x);
     else if (!S && e.tipo === 'corvo') drawCorvo(e, x);

@@ -13,7 +13,7 @@ window.EQUIPAMENTOS = [
     d: 'Tirada da barriga de um mímico. Golpe fino e bem mais longo que a espada.' },
   { id: 'brasa', nome: 'Brasa eterna', espaco: 'livre', pronto: false,   // floresta do Boitatá; contra a Hidra
     d: 'Uma brasa que nunca apaga, guardada num pote de barro. Queima sem se consumir.' },
-  { id: 'ferradura', nome: 'Ferradura', espaco: 'livre', pronto: false,   // Mula sem cabeça; contra a maldição do azar
+  { id: 'ferradura', nome: 'Ferradura', espaco: 'livre', pronto: true,   // Mula sem cabeça; contra a maldição do azar. (2026-12-12) na toca do Saci (sala secreta da chegada); o efeito contra o azar fica para quando houver a maldição
     d: 'Uma ferradura velha e ainda quente. Dizem que o que a mula perde, a sorte acha.' },
   { id: 'bolha', nome: 'Bolha de ar', espaco: 'livre', pronto: false,   // lago da Nessie; contra o gás da Vaca
     d: 'Uma bolha que não estoura, tirada do fundo do lago. Dentro dela o ar é sempre limpo.' },

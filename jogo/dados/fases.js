@@ -42,6 +42,9 @@ window.INIMIGOS = {
     resist: { agua: 1, fogo: 1.2, terra: 1, ar: 1, espada: 1 } },
   fatuo: { nome: 'Fogo-fátuo', mov: 'voo', w: 22, h: 22, dano: 7, xp: 10, luz: 80, corLuz: '120,200,255',
     resist: { agua: 1.3, fogo: .5, terra: 1, ar: 1, espada: 1 } },
+  // (2026-12-12) guardião da sala secreta da chegada (fase da Mula): pula numa perna só e vira redemoinho
+  saci: { nome: 'Saci', mov: 'saci', w: 34, h: 62, dano: 9, xp: 90, sprite: 'inimigos/saci', luz: 0,
+    resist: { agua: 1, fogo: 1, terra: 1, ar: .5, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -300,6 +303,8 @@ window.FASES = {
     fundo: 'fundos/mula', chaoPintado: true, pradoPes: 72, pradoFundo: '#120e1a',
     pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
     emenda: 1 / 3, emendaSuave: .1,   // perto em sequência (perto ... perto8)
+    // (2026-12-12) sala secreta: a toca do Saci, embaixo do 3º buraco (3800–3930). O Saci guarda a Ferradura.
+    sala: { x0: 3385, x1: 4345, chao: 1020, mola: 3865, guardiao: { tipo: 'saci', x: 4150, vida: 90, premio: 'ferradura' } },
 
     fim: 9600,
     // 7 trechos de chão e 6 buracos de 130 px
@@ -322,6 +327,7 @@ window.FASES = {
     ],
     baus: [
       { x: 4820, y: 242, xp: 40, cura: true, texto: 'Baú escondido! +40 XP e vida cheia' },
+      { x: 3480, y: 1020, xp: 60, cura: true, texto: 'O baú do Saci! +60 XP e vida cheia' },
     ],
     perigos: [],
     controles: [80, 4250, 8300],
