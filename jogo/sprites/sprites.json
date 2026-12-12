@@ -2440,6 +2440,33 @@
   },
   "ver": "c1cca42e"
  },
+ "inimigos/caranguejo": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/caranguejo.png",
+  "escala": 0.3333,
+  "quadros": {
+   "andar": [
+    [
+     2,
+     2,
+     134,
+     120,
+     61.0,
+     120.0
+    ],
+    [
+     138,
+     2,
+     134,
+     120,
+     61.0,
+     120.0
+    ]
+   ]
+  },
+  "ver": "faaeb2c4"
+ },
  "inimigos/corvo": {
   "tipo": "personagem",
   "pixel": true,
@@ -2466,6 +2493,33 @@
    ]
   },
   "ver": "55ee8580"
+ },
+ "inimigos/gaivota": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/gaivota.png",
+  "escala": 0.4359,
+  "quadros": {
+   "voar": [
+    [
+     2,
+     2,
+     80,
+     100,
+     36.1,
+     90.0
+    ],
+    [
+     84,
+     2,
+     80,
+     100,
+     36.1,
+     90.0
+    ]
+   ]
+  },
+  "ver": "2ab08b22"
  },
  "inimigos/javali": {
   "tipo": "personagem",
@@ -3583,6 +3637,45 @@
   },
   "ver": "63523242"
  },
+ "chefes/nessie": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "chefes/nessie.png",
+  "escala": 0.6818,
+  "quadros": {
+   "baixa": [
+    [
+     2,
+     2,
+     332,
+     440,
+     171.4,
+     440.0
+    ]
+   ],
+   "jato": [
+    [
+     336,
+     2,
+     332,
+     440,
+     171.4,
+     440.0
+    ]
+   ],
+   "parado": [
+    [
+     670,
+     2,
+     332,
+     440,
+     171.4,
+     440.0
+    ]
+   ]
+  },
+  "ver": "d8fecc73"
+ },
  "chefes/robin": {
   "tipo": "personagem",
   "pixel": true,
@@ -4518,7 +4611,27 @@
    "prado_vala": "fundos/mula/prado_vala.png",
    "sala_fundo": "fundos/mula/sala_fundo.png"
   },
-  "ver": "f87e9e2f"
+  "ver": "ff42dc0b"
+ },
+ "fundos/nessie": {
+  "tipo": "fundo",
+  "pixel": 2,
+  "camadas": {
+   "carvalho": "fundos/nessie/carvalho.png",
+   "ceu": "fundos/nessie/ceu.png",
+   "longe": "fundos/nessie/longe.png",
+   "perto": "fundos/nessie/perto.png",
+   "perto2": "fundos/nessie/perto2.png",
+   "perto3": "fundos/nessie/perto3.png",
+   "perto4": "fundos/nessie/perto4.png",
+   "perto5": "fundos/nessie/perto5.png",
+   "perto6": "fundos/nessie/perto6.png",
+   "perto7": "fundos/nessie/perto7.png",
+   "perto8": "fundos/nessie/perto8.png",
+   "prado": "fundos/nessie/prado.png",
+   "prado_vala": "fundos/nessie/prado_vala.png"
+  },
+  "ver": "e9ef62e6"
  },
  "fundos/robin": {
   "tipo": "fundo",
@@ -4557,7 +4670,7 @@
     "centro": 0.476
    }
   },
-  "ver": "2b66a7a8"
+  "ver": "42356cf8"
  },
  "fundos/sonho": {
   "tipo": "fundo",

@@ -2970,6 +2970,245 @@ the leg bent, arms open for balance, a big mischievous grin. Keep the plain soli
 everywhere, no ground, no shadow, no text. Square image, aspect ratio 1:1.
 ```
 
+## 4.26 O lago e a "ilha": a fase da Nessie (Gemini, gerado pelo Claude) — 2026-12-12
+
+Fase nova pela ordem da história (a 3ª no caderno). Referências: `web/locais/05-o-lago-e-a-ilha.jpg` (a ponte para a
+"ilha", que é o dorso da Nessie), `06-a-cabana-do-barqueiro.jpg` e `web/bestiario/nessie.jpg`. Tempestade ao
+entardecer, lago escuro, névoa. Chão e árvore como edições da floresta do arqueiro (mesma forma); a árvore vira um
+salgueiro. Imagens em `img/sprites/fundos/nessie/`; a Nessie em `img/sprites/chefes/nessie/`.
+
+
+**`ceu`** (16:9)
+
+```
+Create an image. The sky layer of a 2D side-scrolling game background over a wild lake at dusk during a storm: heavy
+dark blue-grey clouds rolling, a few flashes of light inside the clouds, a thin band of faint pink and orange light
+low near the horizon, a light rain haze. Only the sky: no land, no water, no trees, no text. Painterly hand-painted
+2D game art with soft visible brush strokes and rich detail (not flat, not vector, not pixel art), like a moody
+modern fantasy indie platformer. The left and right edges must match so it repeats seamlessly. Wide image, aspect
+ratio 16:9.
+```
+
+**`longe`** (21:9; `--estilo` com a ilustração do lago)
+
+```
+Create an image. The far background layer of a 2D side-scrolling game: a wide dark lake seen from its shore at
+stormy dusk, misty dark mountains and black pine forests on the far side, a faint village with tiny lights far away,
+fog over the water. Soft and hazy, lower contrast than the front layers. Evenly lit from the left edge to the right
+edge. No characters, no animals, no text. The left and right edges must match so it repeats seamlessly. Plain solid
+#FF00FF magenta background everywhere above the mountains. Painterly hand-painted 2D game art with soft visible
+brush strokes and rich detail (not flat, not vector, not pixel art), like a moody modern fantasy indie platformer.
+Very wide image, aspect ratio 21:9.
+```
+
+**`perto`** (21:9; `--estilo` com a ilustração do lago)
+
+```
+Create an image. The middle background layer of a 2D side-scrolling game: the muddy shore of a wild dark lake at
+stormy dusk, a big old twisted tree with hanging moss on the left, a weathered wooden signpost, tall reeds and rocks
+at the water's edge, the dark rippling water with fog behind. Cool dark blue-grey and teal colors with a faint pink
+light low in the sky. Evenly lit from the left edge to the right edge. No characters, no text. Plain solid #FF00FF
+magenta background in the gaps between the trees and above them (where the far layer will show). Painterly hand-
+painted 2D game art with soft visible brush strokes and rich detail (not flat, not vector, not pixel art), like a
+moody modern fantasy indie platformer. Very wide image, aspect ratio 21:9.
+```
+
+**`perto2`** (`--continuar perto.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the shore continues with big rocks covered
+in moss, tall reeds and cattails at the water's edge, an overturned old wooden rowboat on the stones. Keep the same
+painterly style and brush strokes, the same stormy dusk light (dark blue-grey clouds, a faint pink light low in the
+sky, mist over the dark water), the same colors, the same scale and the same height of the ground at the bottom.
+Plain solid #FF00FF magenta background in the gaps between the trees and above them (where the far layer shows),
+exactly like the painted part. No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto3`** (`--continuar perto2.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: a small old wooden boathouse cabin on
+stilts at the water's edge with a warm lantern by the door and a short dock with a rowboat tied to it (nobody
+there). Keep the same painterly style and brush strokes, the same stormy dusk light (dark blue-grey clouds, a faint
+pink light low in the sky, mist over the dark water), the same colors, the same scale and the same height of the
+ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees and above them (where the
+far layer shows), exactly like the painted part. No characters, no text. Same size and aspect ratio as the attached
+image (21:9).
+```
+
+**`perto4`** (`--continuar perto3.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: weeping willows leaning over the water,
+their long hanging branches touching the lake, fireflies, fog rolling over the water. Keep the same painterly style
+and brush strokes, the same stormy dusk light (dark blue-grey clouds, a faint pink light low in the sky, mist over
+the dark water), the same colors, the same scale and the same height of the ground at the bottom. Plain solid
+#FF00FF magenta background in the gaps between the trees and above them (where the far layer shows), exactly like
+the painted part. No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto5`** (`--continuar perto4.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: a rocky stretch with a fallen tree trunk
+lying into the lake, broken fishing nets hanging on wooden posts, seagulls' feathers on the stones. Keep the same
+painterly style and brush strokes, the same stormy dusk light (dark blue-grey clouds, a faint pink light low in the
+sky, mist over the dark water), the same colors, the same scale and the same height of the ground at the bottom.
+Plain solid #FF00FF magenta background in the gaps between the trees and above them (where the far layer shows),
+exactly like the painted part. No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto6`** (`--continuar perto5.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the lake gets wider and wilder: big waves
+breaking on black rocks, a crooked old wooden warning sign leaning on a post (no letters), dark pines. Keep the same
+painterly style and brush strokes, the same stormy dusk light (dark blue-grey clouds, a faint pink light low in the
+sky, mist over the dark water), the same colors, the same scale and the same height of the ground at the bottom.
+Plain solid #FF00FF magenta background in the gaps between the trees and above them (where the far layer shows),
+exactly like the painted part. No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto7`** (`--continuar perto6.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the start of a long rickety wooden pier
+going out into the lake towards a strange misty island far away, lanterns on poles along the pier. Keep the same
+painterly style and brush strokes, the same stormy dusk light (dark blue-grey clouds, a faint pink light low in the
+sky, mist over the dark water), the same colors, the same scale and the same height of the ground at the bottom.
+Plain solid #FF00FF magenta background in the gaps between the trees and above them (where the far layer shows),
+exactly like the painted part. No characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`perto8`** (`--continuar perto7.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same lake shore: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the end of the pier near the island: the
+island is a huge dark mossy hump with sharp rock spikes and small waterfalls running down, rising out of churning
+water, very close. Keep the same painterly style and brush strokes, the same stormy dusk light (dark blue-grey
+clouds, a faint pink light low in the sky, mist over the dark water), the same colors, the same scale and the same
+height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees and above
+them (where the far layer shows), exactly like the painted part. No characters, no text. Same size and aspect ratio
+as the attached image (21:9).
+```
+
+**`prado`** (edição do `fundos/robin/prado.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the textures as a wet lake shore at
+stormy dusk: dark wet sand and smooth grey pebbles on top with a few tufts of dark green grass and small shells,
+cold blue-grey light, dark wet earth below getting almost black at the bottom. Keep the plain white background above
+the ground exactly as it is. Same aspect ratio as the attached image.
+```
+
+**`prado_vala`** (edição do `fundos/robin/prado_vala.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the textures as a wet lake shore at
+stormy dusk: dark wet sand and smooth grey pebbles on top with a few tufts of dark green grass, the hole in the
+middle filled with dark lake water with small ripples and foam at the top, dark wet earth below. Keep the plain
+white background above the ground exactly as it is. Same aspect ratio as the attached image.
+```
+
+**`carvalho`** (edição do `fundos/robin/carvalho.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the tree as a wet lake shore at stormy dusk: a
+weeping willow: the same trunk and the same two branches, but the canopy made of long hanging strands of thin leaves
+falling down like curtains, dark blue-green leaves with a cold silver light, dark wet bark. Keep the plain solid
+#FF00FF magenta background around the tree exactly as it is. Same aspect ratio as the attached image.
+```
+
+**`nessie parado`** (1:1; `chefes/nessie/parado`; `--estilo` com o javali)
+
+```
+Create an image. the Loch Ness monster: a huge lake serpent with a long thick neck covered in dark teal-green scales
+with glowing cyan lines, a big dragon-like head with sharp fangs and glowing cyan eyes, water dripping from it, for
+a 2D side-scrolling game boss, seen from the side and facing left: only the neck and the head rising tall out of the
+water (the bottom of the neck ends flat at the bottom edge of the image, as if cut by the water line), the head
+looking down to the left, mouth closed. Pixel art sprite, clean and readable, with a dark outline, like a modern
+pixel art platformer. Plain solid #FF00FF magenta background everywhere around it, no shadow, no text. Square image,
+aspect ratio 1:1.
+```
+
+**`nessie jato`** (edição da `nessie parado`; `chefes/nessie/jato`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME lake monster (same design, colors, pixel art style,
+pixel size and the same size in the image, the neck still cut flat at the bottom edge), still facing left, but with
+the mouth wide open roaring, the head pulled back ready to spit a jet of water. Keep the plain solid #FF00FF magenta
+background everywhere, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`nessie baixa`** (edição da `nessie parado`; `chefes/nessie/baixa`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME lake monster (same design, colors, pixel art style,
+pixel size and the same size in the image, the neck still cut flat at the bottom edge), still facing left, but
+tired, the neck bent forward and low, the head resting down near the bottom left, eyes half closed. Keep the plain
+solid #FF00FF magenta background everywhere, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`caranguejo 1`** (1:1; `inimigos/caranguejo/andar`)
+
+```
+Create an image. A big angry red crab for a 2D side-scrolling game, seen from the side, walking sideways, two raised
+claws, small black eyes on stalks, wet shiny shell. Pixel art sprite, clean and readable, with a dark outline, like
+a modern pixel art platformer. Plain solid #FF00FF magenta background everywhere around it, no shadow, no text.
+Centered, whole body visible. Square image, aspect ratio 1:1.
+```
+
+**`caranguejo 2`** (edição do `caranguejo 1`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME crab (same design, colors, pixel art style, pixel size
+and size in the image), but in the other step of its sideways walk: the legs in the other position and the claws
+snapping. Keep the plain solid #FF00FF magenta background everywhere, no shadow, no text. Square image, aspect ratio
+1:1.
+```
+
+**`gaivota 1`** (1:1; `inimigos/gaivota/voar`)
+
+```
+Create an image. A grumpy white and grey seagull flying for a 2D side-scrolling game, seen exactly from the side,
+facing right, wings raised high, yellow beak open. Pixel art sprite, clean and readable, with a dark outline, like a
+modern pixel art platformer. Plain solid #FF00FF magenta background everywhere around it, no shadow, no text.
+Centered, whole bird visible. Square image, aspect ratio 1:1.
+```
+
+**`gaivota 2`** (edição da `gaivota 1`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME seagull (same design, colors, pixel art style, pixel
+size and the same size and position in the image), still facing right, but with the wings pushed down below the
+body. Keep the plain solid #FF00FF magenta background everywhere, no shadow, no text. Square image, aspect ratio
+1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

@@ -45,6 +45,11 @@ window.INIMIGOS = {
   // (2026-12-12) guardião da sala secreta da chegada (fase da Mula): pula numa perna só e vira redemoinho
   saci: { nome: 'Saci', mov: 'saci', w: 34, h: 62, dano: 9, xp: 90, sprite: 'inimigos/saci', luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: .5, espada: 1 } },
+  // (2026-12-12) o lago da Nessie: caranguejo (anda de lado na margem) e gaivota (voa em volta); arte do Gemini
+  caranguejo: { nome: 'Caranguejo', mov: 'patrulha', w: 44, h: 30, dano: 8, xp: 14, sprite: 'inimigos/caranguejo', luz: 0,
+    resist: { agua: .6, fogo: 1.2, terra: 1, ar: 1, espada: 1 } },
+  gaivota: { nome: 'Gaivota', mov: 'voo', w: 30, h: 22, dano: 6, xp: 12, sprite: 'inimigos/gaivota', luz: 0,
+    resist: { agua: 1, fogo: 1, terra: 1, ar: 1.3, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -279,6 +284,93 @@ window.FASES = {
   // Boitatá), entre o pasto e a caverna no mapa. Cenário desenhado pelo jogo até chegarem as imagens de fundos/robin
   // (prompts na seção 4.20 de 04-prompts-sprites.md). Bandidos do bando dele (estilingue) e corvos no caminho. O Sapato
   // alado (pulo duplo) fica num baú no alto das árvores (galho de 200) e ajuda a alcançar os galhos do Robin na arena.
+  // O lago e a "ilha" (2026-12-12, Claude; a Milena e o Erick avaliam): a margem de um lago na tempestade, até o píer
+  // que leva à "ilha" (o dorso da Nessie). Imagens do Gemini geradas pelo Claude (seção 4.26); chão e árvore (um
+  // salgueiro) são edições dos da floresta do arqueiro (mesmas medidas). A luta tem a escolha da Milena: ficar amigo
+  // da Nessie (esperar quando ela fica exausta) ou matar (bater nela exausta).
+  nessie: {
+    id: 'nessie',
+    nome: 'O lago e a "ilha"',
+    subtitulo: 'Onde dorme o monstro do lago',
+    escuridao: 0.22,
+    // texto da placa: escrito pelo Claude a partir do bestiário e da placa do caderno; falta a Milena aprovar
+    placa: {
+      titulo: 'O lago',
+      subtitulo: 'Cuidado com a ilha',
+      texto: 'Dizem que um monstro vindo das profundezas protege todos os seres vivos deste lago. Ninguém nunca o viu de verdade. Se um dia ele aparecer, lembre: a morte nem sempre é o caminho.',
+    },
+    imagemTitulo: '../web/bestiario/nessie.jpg',
+    descricao: '"Segundo as várias lendas desse lago, um monstro vindo das profundezas protege todos os seres vivos do lago."',
+    fonte: 'do bestiário da Milena',
+    cores: { ceu: ['#1c2230', '#2e3a4a', '#7a6a78', '#1a2028'], lua: 'rgba(220,230,255,.3)', morros: '#1e2a30',
+      arvoreLonge: '#1a2a2e', arvorePerto: '#121e22', chao: '#22282a', chaoTopo: '#3a4a48' },
+    semFrente: true,
+    fundo: 'fundos/nessie', chaoPintado: true, pradoPes: 72, pradoFundo: '#0e1214',
+    pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
+    emenda: 1 / 3, emendaSuave: .1,
+
+    fim: 9600,
+    solidos: [
+      { x: -300, y: 460, w: 1550, h: 140 },
+      { x: 1380, y: 460, w: 1170, h: 140 },
+      { x: 2680, y: 460, w: 1220, h: 140 },
+      { x: 4030, y: 460, w: 1070, h: 140 },
+      { x: 5230, y: 460, w: 1170, h: 140 },
+      { x: 6530, y: 460, w: 1070, h: 140 },
+      { x: 7730, y: 460, w: 1970, h: 140 },
+    ],
+    plataformas: [],
+    objetos: [
+      { tipo: 'carvalho', x: 600 }, { tipo: 'carvalho', x: 1900, esp: true }, { tipo: 'carvalho', x: 3300 },
+      { tipo: 'carvalho', x: 4500 },   // o baú no galho alto
+      { tipo: 'carvalho', x: 5700, esp: true }, { tipo: 'carvalho', x: 7000 },
+    ],
+    baus: [
+      { x: 4820, y: 242, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
+    ],
+    perigos: [],
+    controles: [80, 4250, 8300],
+    inimigos: [
+      { tipo: 'caranguejo', x: 900, x1: 700, x2: 1150, vel: 50, vida: 18 },
+      { tipo: 'caranguejo', x: 2100, x1: 1800, x2: 2450, vel: 55, vida: 20 },
+      { tipo: 'caranguejo', x: 3500, x1: 3100, x2: 3800, vel: 60, vida: 22 },
+      { tipo: 'caranguejo', x: 5900, x1: 5500, x2: 6300, vel: 60, vida: 24 },
+      { tipo: 'caranguejo', x: 7300, x1: 6900, x2: 7550, vel: 65, vida: 26 },
+      { tipo: 'gaivota', x: 1500, y: 230, vida: 10, t: 0 },
+      { tipo: 'gaivota', x: 2900, y: 210, vida: 12, t: 2 },
+      { tipo: 'gaivota', x: 4400, y: 240, vida: 12, t: 4 },
+      { tipo: 'gaivota', x: 6800, y: 220, vida: 14, t: 1 },
+      { tipo: 'gaivota', x: 7900, y: 210, vida: 15, t: 3 },
+    ],
+
+    arena: { x0: 8640, x1: 9600 },
+    gatilhoChefe: 8780,
+    chefe: {
+      tipo: 'nessie',
+      nome: 'NESSIE',
+      vida: 200,
+      rotuloVida: 'PS',
+      sprite: 'chefes/nessie',
+      resist: { agua: .5, fogo: 1, terra: 1.2, ar: 1, espada: 1 },
+      premioForma: 'dogtag',
+      frase: ['"Um monstro gigante que nunca', 'se fez presente diante de ninguém."'],
+      dica: 'Fuja do jato e pule a onda · a cabeça é o ponto fraco · a morte nem sempre é o caminho',
+      textoFim: 'A Nessie afundou no lago...',
+      dano: { jato: 12, onda: 12, tufao: 8, mordida: 14 },
+    },
+    vitoria: {
+      citacao: '"Ninguém nunca viu ele (até agora), ninguém sabe a real aparência dele, apenas sabem que é um monstro gigante."',
+      fonte: 'do bestiário da Milena',
+      premio: 'Dog tag da Nessie',
+    },
+    vitoriaAmiga: {
+      citacao: 'A Nessie baixou a cabeça na areia, olhou para você e não atacou mais. Antes de voltar para o fundo do lago, deixou uma bolha brilhante e a dog tag na margem.',
+      fonte: 'a Nessie agora é sua amiga',
+      premio: 'Dog tag da Nessie',
+      conquista: 'Uma amiga no lago (e a Bolha de ar)',
+    },
+    proximas: 'O pasto, a floresta do arqueiro... (em breve)',
+  },
   // A chegada ao mundo espiritual (2026-12-12, Claude; a Milena e o Erick avaliam): a 1ª fase da história. Começa no
   // portal da chegada (floresta mágica ao entardecer, duas luas) e termina no pasto onde a Mula sem cabeça protege as
   // fazendas. Imagens do Gemini geradas pelo Claude (seção 4.24): o chão e o carvalho são edições dos da floresta do

@@ -43,6 +43,53 @@ def prompt_da_secao(nome: str, capitulo: str | None) -> str:
     return m.group(1).strip()
 
 
+def chamar(chave, modelo, partes, formato, tamanho):
+    """Uma chamada à API; devolve a primeira imagem (PIL) ou None."""
+    corpo = {"contents": [{"parts": partes}],
+             "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": formato, "imageSize": tamanho}}}
+    req = urllib.request.Request(API.format(modelo), data=json.dumps(corpo).encode(),
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": chave})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        resp = json.load(r)
+    for cand in resp.get("candidates", []):
+        for p in cand.get("content", {}).get("parts", []):
+            dado = p.get("inline_data") or p.get("inlineData")
+            if dado:
+                return Image.open(io.BytesIO(base64.b64decode(dado["data"])))
+    return None
+
+
+def emenda_em(im, x0, x1):
+    """Procura uma emenda dura (coluna inteira diferente da vizinha) entre x0 e x1; devolve o x ou None."""
+    import numpy as np
+    a = np.asarray(im.convert("RGB")).astype(float)
+    col = np.median(np.abs(a[:, 1:] - a[:, :-1]).mean(-1), axis=0)
+    ref = float(np.median(col)) or 1.0
+    z = col[x0:x1]
+    return x0 + int(z.argmax()) if z.max() > max(8.0, ref * 6) else None
+
+
+def consertar_emenda(chave, modelo, im, x, meia=380, borda=120):
+    """(2026-12-12) Repinta só uma faixa em volta de uma emenda vertical: recorta, o Gemini repinta, volta com bordas suaves."""
+    import numpy as np
+    W, H = im.size; a0, a1 = max(0, x - meia), min(W, x + meia)
+    corte = im.convert("RGB").crop((a0, 0, a1, H))
+    buf = io.BytesIO(); corte.save(buf, "JPEG", quality=95)
+    txt = ("Create an image. Edit the attached image: there is a visible vertical seam in the middle of it, a hard straight "
+           "vertical line where two paintings meet and do not match. Repaint only the area around that seam so the scene "
+           "continues naturally across it, with no line and no change of light or color. Keep everything else exactly the "
+           "same, in the same place, same style; flat magenta (#FF00FF) areas stay flat magenta. No text. Same size and "
+           "aspect ratio as the attached image.")
+    novo = chamar(chave, modelo, [{"text": txt}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}], "9:16", "2K")
+    if novo is None:
+        return im
+    g = np.asarray(novo.convert("RGB").resize(corte.size, Image.LANCZOS)).astype(float); o = np.asarray(corte).astype(float)
+    n = corte.size[0]; xs = np.arange(n)
+    m = np.clip(np.minimum(xs, n - 1 - xs) / borda, 0, 1)[None, :, None]   # 0 nas bordas (original), 1 no meio (repintado)
+    out = im.convert("RGB").copy(); out.paste(Image.fromarray((o * (1 - m) + g * m).round().astype(np.uint8)), (a0, 0))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt")
@@ -56,6 +103,7 @@ def main():
     ap.add_argument("--modelo", default="gemini-3-pro-image")
     ap.add_argument("--continuar")
     ap.add_argument("--bruta")
+    ap.add_argument("--consertar", type=int, help="só conserta uma emenda vertical em x (px da imagem de --saida)")
     ap.add_argument("--estilo", help="imagem de referência de cor e estilo (vai como segundo anexo)")
     ap.add_argument("--fade", type=int, default=220)
     ap.add_argument("--fracao", type=float, default=1 / 3)
@@ -64,6 +112,10 @@ def main():
     chave = os.environ.get("GEMINI_API_KEY")
     if not chave:
         sys.exit("falta a variável GEMINI_API_KEY")
+    if a.consertar is not None:   # conserta a emenda de uma imagem já salva
+        im = Image.open(a.saida); im = consertar_emenda(chave, a.modelo, im, a.consertar)
+        im.save(a.saida, "JPEG", quality=95) if a.saida.lower().endswith((".jpg", ".jpeg")) else im.save(a.saida)
+        print(f"{a.saida}: emenda em {a.consertar} consertada"); return
     prompt = a.prompt or (Path(a.prompt_arquivo).read_text(encoding="utf-8") if a.prompt_arquivo else None) \
         or (prompt_da_secao(a.secao, a.capitulo) if a.secao else None)
     if not prompt:
@@ -114,6 +166,10 @@ def main():
                     o = np.asarray(base).astype(np.float32)
                     m = np.clip((f - np.arange(W)) / t, 0, 1)[None, :, None]
                     im = Image.fromarray((o * m + g * (1 - m)).round().astype(np.uint8))
+                if base is not None:   # (2026-12-12) às vezes o Gemini deixa uma emenda dura no fim do terço copiado
+                    W0 = base.size[0]; xe = emenda_em(im, round(W0 * a.fracao) - 60, round(W0 * a.fracao) + 60)
+                    if xe is not None:
+                        print(f"emenda em {xe}: consertando"); im = consertar_emenda(chave, a.modelo, im, xe)
                 saida = Path(a.saida); saida.parent.mkdir(parents=True, exist_ok=True)
                 if saida.suffix.lower() in (".jpg", ".jpeg"):
                     im.convert("RGB").save(saida, "JPEG", quality=95)

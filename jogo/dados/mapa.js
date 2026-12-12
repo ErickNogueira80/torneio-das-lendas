@@ -11,7 +11,7 @@ window.MAPA = {
       img: '../web/locais/03-a-chegada-ao-mundo-espiritual.jpg', x: 0.125, y: 0.77 },
     { id: 'boitata', nome: 'A floresta do Boitatá', chefe: 'Boitatá', fase: 'boitata',
       img: '../web/locais/04-a-montanha-e-os-portoes-do-santuario-do-olimpo.jpg', x: 0.12, y: 0.42 },
-    { id: 'nessie', nome: 'O lago e a "ilha"', chefe: 'Nessie', fase: null,
+    { id: 'nessie', nome: 'O lago e a "ilha"', chefe: 'Nessie', fase: 'nessie',
       img: '../web/locais/05-o-lago-e-a-ilha.jpg', x: 0.42, y: 0.8 },
     { id: 'vaca', nome: 'O pasto', chefe: 'Ageláda (a vaca)', fase: 'vaca',
       img: '../web/locais/08-o-pasto-da-vaca-e-o-ovni.jpg', x: 0.435, y: 0.45 },

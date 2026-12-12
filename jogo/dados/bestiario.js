@@ -41,6 +41,13 @@ window.BESTIARIO = [
   { id: 'saci', nome: 'Saci', tipo: 'inimigo', sprite: 'inimigos/saci',
     d: 'Um menino travesso de uma perna só e gorro vermelho, que mora escondido embaixo das raízes da floresta da chegada. Coleciona ferraduras e vira redemoinho quando quer sumir.',
     at: ['Pulo', 'Redemoinho'] },
+  // (2026-12-12) o lago (textos do Claude; a Milena pode revisar)
+  { id: 'caranguejo', nome: 'Caranguejo', tipo: 'inimigo', sprite: 'inimigos/caranguejo',
+    d: 'Caranguejos vermelhos e grandes, que andam de lado pela margem do lago e beliscam o que passa. Não gostam de visitas perto da água.',
+    at: ['Beliscão'] },
+  { id: 'gaivota', nome: 'Gaivota', tipo: 'inimigo', sprite: 'inimigos/gaivota',
+    d: 'Gaivotas mal-humoradas que voam em volta do lago gritando. Dizem que fogem quando a ilha se mexe.',
+    at: ['Bicada em voo'] },
   { id: 'mula', nome: "Mula sem cabeça", tipo: 'chefe', img: '../web/bestiario/mula-sem-cabeca.jpg',
     d: "Como o próprio nome diz, é uma mula que por conta de uma maldição teve a cabeça arrancada e substituída por uma espécie de bola de fogo mágica que é quase impossível de ser apagada. Hoje em dia ela protege os campos e fazendas de bandidos e ladrões que tentam roubar ou matar os animais dos fazendeiros.",
     at: ["Bola de fogo", "Coice", "Investida", "\"Tapa\" de casco"] },

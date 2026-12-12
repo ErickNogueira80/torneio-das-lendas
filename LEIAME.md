@@ -727,6 +727,27 @@ Pessoal (família).
   - **A avaliar:** texto da placa e o prêmio (pingente, como os outros dos três primeiros monstros); a citação da
     vitória é do bestiário (não achei a cena da Mula no caderno). A Ferradura (item planejado da Mula) ainda não entrou.
     Teste: `?fase=mula&play`, luta `?fase=mula&play&x=8500`.
+- **O lago e a "ilha": a Nessie (feita pelo Claude em 2026-12-12; o Erick e a Milena avaliam):** fase nova
+  `FASES.nessie`, liberada no mapa. A margem de um lago na tempestade ao entardecer: chorões, juncos, a cabana do
+  barqueiro (sem o barqueiro), barcos, ondas nas pedras, o píer com lanternas e, no fim, a "ilha" (o dorso da Nessie).
+  - **Imagens:** Gemini pela API (seção 4.26): céu de tempestade, longe (lago e montanhas), `perto` em 8 imagens, chão
+    (areia molhada e seixos; a vala com água) e o carvalho repintado como **salgueiro** (mesma forma, mesmas medidas).
+  - **Inimigos:** Caranguejo (`patrulha`) e Gaivota (`voo`), arte do Gemini em pixel art; os dois no bestiário.
+  - **Nessie (`CHEFES.nessie`, vida 200, dog tag):** sobe do lago num canto da arena (só o pescoço e a cabeça; o lago
+    esconde a base) e troca de canto mergulhando. **Jato d'água** (uma linha tracejada avisa; depois ela descansa a
+    cabeça baixa: crítico em dobro), **onda matadora** (parede de água que atravessa a arena: pular), **tufão merengue**
+    (redemoinho de água que segue o herói) e **redemoinho** (puxa o herói para perto e a cabeça morde). Cabeça = crítico.
+  - **A escolha (caderno: "ficar amigo da Nessie facilita a Hidra; matar dificulta"):** com 25% de vida ela fica
+    **exausta** e para de lutar ("A Nessie não quer mais lutar..."). Bater nela = ela afunda (morta). Ficar **6 s sem
+    bater** = ela vira **amiga**: entrega a **Bolha de ar** (agora `pronto: true`; o efeito no gás da Vaca ainda não
+    está ligado) e a dog tag, e a vitória tem outro texto (`vitoriaAmiga`). O jogo guarda `tdl_nessie` = `amiga` ou
+    `morta` no navegador, para a Hidra. A placa avisa: "a morte nem sempre é o caminho" (texto do Claude, a aprovar).
+  - **Gancho no motor:** `CHEFE.antesDeMorrer(b)` em `damageBoss` (o chefe pode recusar a morte; a Nessie usa para
+    ficar exausta antes). Teste: `?fase=nessie&play`, luta `?fase=nessie&play&x=8500`.
+- **Emendas das continuações (2026-12-12):** às vezes o Gemini deixa uma emenda dura bem no fim do terço copiado
+  (1056 px). A ferramenta agora procura essa emenda depois de cada `--continuar` e conserta sozinha (recorta uma faixa,
+  o Gemini repinta só a junção, volta com bordas suaves); `--consertar X` conserta uma imagem já salva. Consertadas:
+  `perto2` da Mula, `perto2`, `perto4` e `perto8` do lago, `perto7` do Robin (as originais em `img/avatares/emendas/`).
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

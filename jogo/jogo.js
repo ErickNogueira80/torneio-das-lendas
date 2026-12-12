@@ -2758,6 +2758,172 @@ CHEFES.mula = (() => {
   };
 })();
 
+CHEFES.nessie = (() => {
+  // Nessie (2026-12-12, Claude; a Milena avalia). Bestiário: Jato d'água, Onda matadora, Tufão merengue, Redemoinho.
+  // Ela sobe do lago na beira da arena (num canto ou no outro; mergulha e troca de lado), só o pescoço e a cabeça:
+  // - jato d'água: mira (uma linha fina avisa) e solta um jato grosso; depois descansa a cabeça baixa (vulnerável).
+  // - onda matadora: uma parede de água atravessa a arena (pular). - tufão merengue: um redemoinho de água anda atrás
+  //   do herói por uns segundos. - redemoinho: puxa o herói para perto dela, e a cabeça morde quem chega perto.
+  // A cabeça é o ponto fraco (1,3; 2 descansando). Escolha (caderno: "ficar amigo da Nessie facilita a Hidra; matar
+  // dificulta"; a placa avisa que "a morte nem sempre é o caminho"): com 25% ela fica exausta e não luta mais. Bater
+  // nela = ela morre (dog tag). Ficar 6 s sem bater = ela vira amiga: entrega a Bolha de ar e a dog tag; o jogo guarda
+  // (localStorage 'tdl_nessie': 'amiga' ou 'morta') para a Hidra.
+  const enraged = b => b.fire < b.max * .5;
+  const CAB = { parado: [-70, -215], jato: [-75, -240], baixa: [-45, -160] };   // centro da cabeça (virada para a esquerda)
+  const BOCA = { parado: [-108, -197], jato: [-115, -237], baixa: [-78, -143] };
+  const BASE = 70;   // a base do pescoço fica 70 px abaixo do chão (dentro do lago)
+  const PADRAO = ['jato', 'onda', 'jato', 'tufao', 'redemoinho', 'jato', 'mergulha'];
+  const NOMES = { jato: ["Jato d'água!", '#9fe7ff'], onda: ['Onda matadora!', '#7fc8ff'], tufao: ['Tufão merengue!', '#cfe8ff'], redemoinho: ['Redemoinho!', '#9fd8ff'] };
+  const pose = b => b.state === 'mira' || b.state === 'jorra' || b.state === 'onda' || b.state === 'enter' ? 'jato'
+    : b.state === 'descansa' || b.state === 'exausta' || b.state === 'amiga' || b.dead ? 'baixa' : 'parado';
+  const ponto = (b, T) => { const c = T[pose(b)]; return { x: b.x + c[0] * -b.face, y: b.y + BASE + c[1] + b.afunda }; };
+  const cab = b => ponto(b, CAB), boca = b => ponto(b, BOCA);
+  const lado = (b, d) => { b.x = d < 0 ? ARENA.x1 - 70 : ARENA.x0 + 70; b.face = d; };
+  function fala(b, k) { const [txt, cor] = NOMES[k]; texts.push({ x: b.x - txt.length * 4 - b.face * 60, y: GROUND - 300, txt, c: cor, life: 1.3 }); }
+  function exausta(b) {
+    b.exaustaVista = true; b.state = 'exausta'; b.st = 0; b.calma = 0; b.ondas = []; b.tufoes = []; b.jato = null;
+    floatText(b.x - 150 - b.face * 40, GROUND - 260, 'A Nessie não quer mais lutar...', '#9fe7ff');
+  }
+  const segDist = (px, py, ax, ay, bx, by) => { const vx = bx - ax, vy = by - ay, t = clamp(((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy || 1), 0, 1); return Math.hypot(px - ax - vx * t, py - ay - vy * t); };
+  return {
+    enraged,
+    criar(cfg) {
+      const b = { cfg, x: 0, y: GROUND, face: -1, fire: cfg.vida, max: cfg.vida, state: 'espera', st: 0, flash: 0, dead: false, deadT: 0,
+        passo: 0, afunda: 300, ondas: [], tufoes: [], jato: null, acertou: false, hx: 0, hy: 0, exaustaVista: false, calma: 0, amiga: false };
+      lado(b, -1); return b;
+    },
+    antesDeMorrer(b) { if (b.exaustaVista) return false; b.fire = 1; exausta(b); return true; },
+    atualizar(b, dt) {
+      b.st += dt; b.flash = Math.max(0, b.flash - dt);
+      const D = b.cfg.dano, fur = enraged(b), sp = fur ? 1.25 : 1, pcx = player.x + player.w / 2, pcy = player.y + player.h / 2, pes = player.y + player.h;
+      for (const o of b.ondas) {   // onda: parede de água que atravessa a arena
+        o.x += o.v * dt;
+        if (Math.random() < dt * 50) particles.push({ x: o.x + rnd(-20, 20), y: GROUND - rnd(30, 80), vx: o.v * .2, vy: rnd(-120, -40), life: .5, max: .5, c: Math.random() < .5 ? '#e8f6ff' : '#7fc8ff', s: rnd(2, 4), g: 300 });
+        if (!o.acertou && player.inv <= 0 && pes > GROUND - 74 && Math.abs(pcx - o.x) < 26) { o.acertou = true; hurtPlayer(D.onda, o.x); }
+      }
+      b.ondas = b.ondas.filter(o => o.x > ARENA.x0 - 60 && o.x < ARENA.x1 + 60);
+      for (const t of b.tufoes) {   // tufão merengue: anda atrás do herói
+        t.vida -= dt; t.cd = Math.max(0, t.cd - dt);
+        t.x += clamp(pcx - t.x, -1, 1) * (fur ? 190 : 150) * dt; t.x = clamp(t.x, ARENA.x0 + 30, ARENA.x1 - 30);
+        if (t.cd <= 0 && player.inv <= 0 && overlap(player, { x: t.x - 22, y: GROUND - 88, w: 44, h: 88 })) { t.cd = 1; hurtPlayer(D.tufao, t.x); }
+      }
+      b.tufoes = b.tufoes.filter(t => t.vida > 0);
+      if (b.dead) {   // afunda devagar; sobe a dog tag
+        b.deadT += dt; b.afunda = Math.min(320, b.afunda + 120 * dt);
+        if (b.deadT < .1) { try { localStorage.setItem('tdl_nessie', 'morta'); } catch (_) {} }
+        if (Math.random() < dt * 30) particles.push({ x: b.x + rnd(-40, 40), y: GROUND - rnd(0, 20), vx: rnd(-30, 30), vy: rnd(-120, -40), life: .7, max: .7, c: '#cfe8ff', s: 3, g: 300 });
+        if (b.deadT > 2.4 && !pendant) pendant = { x: clamp(b.x - b.face * 140, ARENA.x0 + 120, ARENA.x1 - 120), y: GROUND - 160, vy: -200, t: 0 };
+        b.hx = b.x; b.hy = GROUND - 120; return;
+      }
+      const T = b.state, olha = () => { b.state = 'olha'; b.st = 0; };
+      if (!b.exaustaVista && b.fire <= b.max * .25 && T !== 'espera' && T !== 'enter') { exausta(b); return; }
+      if (T === 'espera') { b.afunda = 300; if (Math.random() < dt * 6) particles.push({ x: b.x + rnd(-30, 30), y: GROUND - 4, vx: 0, vy: rnd(-60, -20), life: .6, max: .6, c: '#cfe8ff', s: 3, g: 100 }); }
+      else if (T === 'enter') {
+        b.afunda = Math.max(0, 300 * (1 - b.st / 1.2));
+        if (b.st > 1.2 && !b.rugiu) { b.rugiu = true; floatText(b.x - 60 - b.face * 80, GROUND - 320, 'GRROOOAAAR!', '#9fe7ff'); shake = .4; }
+        if (b.st > 1.9) olha();
+      } else if (T === 'olha') {
+        if (b.st > .8 / sp) {
+          const k = PADRAO[b.passo++ % PADRAO.length];
+          if (k === 'mergulha') { b.state = 'afunda'; b.st = 0; }
+          else { fala(b, k); b.state = k === 'jato' ? 'mira' : k; b.st = 0; b.alvo = { x: clamp(pcx, ARENA.x0 + 20, ARENA.x1 - 20), y: Math.min(pcy, GROUND - 10) }; }
+        }
+      } else if (T === 'mira') {   // a linha fina mostra para onde vai o jato
+        if (b.st < .5) b.alvo = { x: clamp(pcx, ARENA.x0 + 20, ARENA.x1 - 20), y: Math.min(pcy, GROUND - 10) };
+        if (b.st > .85 / sp) { b.state = 'jorra'; b.st = 0; b.acertou = false; shake = .15; }
+      } else if (T === 'jorra') {
+        const M = boca(b), dx = b.alvo.x - M.x, dy = b.alvo.y - M.y, L = Math.hypot(dx, dy) || 1, fx = M.x + dx / L * 900, fy = M.y + dy / L * 900;
+        b.jato = { x0: M.x, y0: M.y, x1: fx, y1: fy };
+        if (!b.acertou && player.inv <= 0 && segDist(pcx, pcy, M.x, M.y, fx, fy) < 22) { b.acertou = true; hurtPlayer(D.jato, pcx - dx / L * 20); }
+        if (b.st > .45) { b.jato = null; b.state = 'descansa'; b.st = 0; }
+      } else if (T === 'descansa') { if (b.st > (fur ? 1.1 : 1.5)) olha(); }
+      else if (T === 'onda') {
+        if (b.st > .6 && !b.soltou) { b.soltou = true; shake = .3; b.ondas.push({ x: b.x - b.face * -40, v: b.face * (fur ? 360 : 300), acertou: false }); }
+        if (b.st > 1.2) { b.soltou = false; olha(); }
+      } else if (T === 'tufao') {
+        if (b.st > .5 && !b.soltou) { b.soltou = true; b.tufoes.push({ x: b.x + b.face * 120, vida: fur ? 5 : 4, cd: 0 }); }
+        if (b.st > 1.2) { b.soltou = false; olha(); }
+      } else if (T === 'redemoinho') {   // puxa o herói para perto; a cabeça morde
+        const d = Math.sign(b.x - pcx); if (Math.abs(b.x - pcx) > 40) player.x += d * (fur ? 170 : 130) * dt;
+        if (Math.random() < dt * 40) particles.push({ x: rnd(ARENA.x0, ARENA.x1), y: GROUND - rnd(0, 30), vx: d * rnd(80, 200), vy: rnd(-30, 0), life: .5, max: .5, c: '#bfe6ff', s: 2, g: 0 });
+        const M = boca(b);
+        if (!b.acertou && player.inv <= 0 && Math.hypot(pcx - M.x, pcy - M.y) < 70) { b.acertou = true; hurtPlayer(D.mordida, M.x); floatText(M.x - 30, M.y - 30, 'Nhac!', '#ff9a9a'); }
+        if (b.st > 2.6) { b.acertou = false; olha(); }
+      } else if (T === 'afunda') {   // mergulha e sobe do outro lado
+        b.afunda = Math.min(300, b.st / .6 * 300);
+        if (b.st > .9) { lado(b, -b.face); b.state = 'sobe'; b.st = 0; }
+      } else if (T === 'sobe') { b.afunda = Math.max(0, 300 * (1 - b.st / .8)); if (b.st > 1) olha(); }
+      else if (T === 'exausta') {   // não luta mais: espera; quem não bate em 6 s ganha uma amiga
+        b.calma += dt; if (b.flash > 0) b.calma = 0;
+        if (b.calma > 6) {
+          b.state = 'amiga'; b.st = 0; b.amiga = true; b.fire = b.max;
+          try { localStorage.setItem('tdl_nessie', 'amiga'); } catch (_) {}
+          floatText(b.x - 150 - b.face * 40, GROUND - 280, 'A Nessie confia em você!', '#bff6d0');
+          drops.push({ tipo: 'bolha', x: clamp(b.x - b.face * 120, ARENA.x0 + 80, ARENA.x1 - 80), y: GROUND - 120, vy: -260, t: 0 });
+        }
+      } else if (T === 'amiga') {
+        if (Math.random() < dt * 4) particles.push({ x: cab(b).x + rnd(-20, 20), y: cab(b).y - 30, vx: 0, vy: -40, life: 1, max: 1, c: '#ff9ab6', s: 4, g: 0 });
+        if (b.st > 2.5 && !pendant) pendant = { x: clamp(b.x - b.face * 220, ARENA.x0 + 120, ARENA.x1 - 120), y: GROUND - 160, vy: -200, t: 0 };
+        if (b.st > 3) b.afunda = Math.min(300, (b.st - 3) * 120);
+      }
+      const C = cab(b); b.hx = C.x; b.hy = C.y;
+    },
+    acertoCirculo(b, x, y, r) {
+      if (b.dead || b.amiga || b.afunda > 120) return null;
+      const C = cab(b), mult = b.state === 'exausta' ? 99 : b.state === 'descansa' ? 2 : 1.3;
+      if (Math.hypot(x - C.x, y - C.y) < 30 + r) return { x: C.x, y: C.y, mult };
+      return null;
+    },
+    acertoRet(b, rr) {
+      if (b.dead || b.amiga || b.afunda > 120) return null;
+      const C = cab(b), mult = b.state === 'exausta' ? 99 : b.state === 'descansa' ? 2 : 1.3;
+      if (circleRect(C.x, C.y, 30, rr)) return { x: C.x, y: C.y, mult };
+      // o pescoço (perto da base) também leva golpe, sem crítico
+      const pesc = { x: b.x - 26, y: GROUND - 130 + b.afunda, w: 52, h: 130 };
+      if (overlap(rr, pesc)) return { x: rr.x + rr.w / 2, y: rr.y + rr.h / 2, mult: b.state === 'exausta' ? 99 : 1 };
+      return null;
+    },
+    desenhar(b) {
+      for (const o of b.ondas) {   // parede de água com espuma
+        const x = o.x - camX, g = ctx.createLinearGradient(0, GROUND - 80, 0, GROUND);
+        g.addColorStop(0, 'rgba(220,245,255,.95)'); g.addColorStop(.3, 'rgba(90,170,220,.85)'); g.addColorStop(1, 'rgba(30,80,130,.8)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 40, GROUND);
+        for (let i = 0; i <= 8; i++) { const k = i / 8; ctx.lineTo(x - 40 + k * 80, GROUND - 72 * Math.sin(k * Math.PI) - Math.sin(time * 12 + i) * 4); }
+        ctx.lineTo(x + 40, GROUND); ctx.closePath(); ctx.fill();
+      }
+      for (const t of b.tufoes) {   // redemoinho de água subindo
+        const x = t.x - camX;
+        for (let i = 0; i < 22; i++) {
+          const k = i / 22, a = time * 13 + i * 1.3, r = 8 + k * 22;
+          ctx.fillStyle = i % 3 ? 'rgba(200,235,255,.7)' : 'rgba(255,255,255,.9)';
+          ctx.fillRect(Math.round(x + Math.cos(a) * r) - 3, Math.round(GROUND - k * 88) - 2, 6, 3);
+        }
+      }
+      if (b.state === 'mira' && b.alvo) {   // aviso do jato
+        const M = boca(b); ctx.strokeStyle = 'rgba(160,220,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+        ctx.beginPath(); ctx.moveTo(M.x - camX, M.y); ctx.lineTo(b.alvo.x - camX, b.alvo.y); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (b.jato) {
+        const J = b.jato; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(80,160,230,.85)'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(J.x0 - camX, J.y0); ctx.lineTo(J.x1 - camX, J.y1); ctx.stroke();
+        ctx.strokeStyle = 'rgba(230,250,255,.95)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(J.x0 - camX, J.y0); ctx.lineTo(J.x1 - camX, J.y1); ctx.stroke();
+        ctx.lineCap = 'butt';
+      }
+      if (b.afunda >= 300) return;
+      const S = b.cfg.sprite && sprite(b.cfg.sprite), A = pose(b);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, GROUND + 6); ctx.clip();   // o lago esconde a base do pescoço
+      if (b.flash > 0) ctx.filter = 'brightness(2.2)';
+      const bob = Math.sin(time * 2) * 3;
+      if (S && temAnim(S, A)) drawFrame(S, A, 0, b.x - camX, b.y + BASE + b.afunda + bob, -b.face);
+      else { ctx.fillStyle = '#1e5a52'; ctx.fillRect(b.x - camX - 25, GROUND - 200 + b.afunda, 50, 220); const C = cab(b); ctx.beginPath(); ctx.arc(C.x - camX, C.y + bob, 30, 0, Math.PI * 2); ctx.fill(); }
+      ctx.filter = 'none'; ctx.restore();
+      // espuma onde o pescoço entra na água
+      ctx.fillStyle = 'rgba(230,248,255,.8)';
+      for (let i = 0; i < 6; i++) ctx.fillRect(Math.round(b.x - camX - 40 + i * 14 + Math.sin(time * 6 + i) * 3), GROUND - 2 + Math.sin(time * 5 + i * 2) * 2, 10, 3);
+    },
+  };
+})();
+
 const CHEFE = CHEFE_CFG ? CHEFES[CHEFE_CFG.tipo] : null;   // (2026-11-28) a caverna acordada não tem chefe
 
 function startBoss() {
@@ -2785,6 +2951,7 @@ function damageBoss(hit, dmg, kind) {
   b.flash = .12;
   floatText(hit.x, hit.y - 30, (hit.mult > 1 ? 'Crítico! ' : '') + '-' + d, hit.mult > 1 ? '#9fe7ff' : '#d9ecff');
   burst(hit.x, hit.y, kind === 'espada' ? 8 : 14, kind === 'espada' ? FIRE : PODER.rastro, 180, .6, -60);
+  if (b.fire <= 0 && CHEFE.antesDeMorrer && CHEFE.antesDeMorrer(b)) return;   // (2026-12-12) Nessie: fica exausta antes (a escolha)
   if (b.fire <= 0) {
     b.dead = true; b.deadT = 0; fireballs = []; contarMorte(FASE_ID);
     floatText(b.hx - 60, b.hy - 60, CHEFE_CFG.textoFim || 'O fogo se apagou!', '#ffffff');
@@ -6461,7 +6628,7 @@ function drawDead() {
 }
 
 function drawVictory() {
-  const V = FASE.vitoria;
+  const V = (boss && boss.amiga && FASE.vitoriaAmiga) || FASE.vitoria;   // (2026-12-12) Nessie amiga: outra vitória
   ctx.fillStyle = 'rgba(10,8,18,.82)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 48px Cinzel, serif';
   ctx.fillText('VITÓRIA!', W / 2, 96);

@@ -51,6 +51,7 @@ ANIMS = ["parado", "correr", "pular", "cair", "espada", "poder", "dano", "morrer
          "empinar", "gas", "cansada", "dormir", "acordar", "morder",   # dormir/acordar/morder: mímico
          "surgir", "agarrar", "sumir",   # mão de sombra (2026-11-28)
          "coice",   # Mula sem cabeça (2026-12-12)
+         "jato", "baixa",   # Nessie (2026-12-12)
          "arranhao", "dardos", "caldeirao", "pesadelo", "fraco",   # Fobétor (2026-11-28; o flutuar é o parado)
          "atirar", "tripla", "facada", "recarregar", "tonto"]   # Robin Hood (2026-12-02)
 PIXEL_ALTURA = 62   # altura do boneco em pixel art no jogo (px da tela virtual)
