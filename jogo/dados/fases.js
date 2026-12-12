@@ -53,6 +53,13 @@ window.INIMIGOS = {
   // (2026-12-12) a clareira do grifo: águia (voa em volta; arte do Gemini)
   aguia: { nome: 'Águia', mov: 'voo', w: 34, h: 24, dano: 8, xp: 14, sprite: 'inimigos/aguia', luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: .7, espada: 1 } },
+  // (2026-12-12) guardiões das salas do lago e da clareira: o Kelpie dispara como o javali; a Fada pula e vira
+  // redemoinho de folhas e brilhos, como o Saci (arte do Gemini, seção 4.28)
+  kelpie: { nome: 'Kelpie', mov: 'javali', grito: 'Um kelpie!', w: 96, h: 60, dano: 13, xp: 100, sprite: 'inimigos/kelpie', luz: 0,
+    resist: { agua: .4, fogo: 1, terra: 1.3, ar: 1, espada: 1 } },
+  fada: { nome: 'Fada do bosque', mov: 'saci', grito: 'Hihihi!', giro: 'Redemoinho de folhas!', corGiro: ['rgba(190,255,170,.6)', 'rgba(255,240,150,.9)'],
+    w: 30, h: 54, dano: 9, xp: 100, sprite: 'inimigos/fada', luz: 40, corLuz: '220,255,180',
+    resist: { agua: 1, fogo: 1.2, terra: 1, ar: .5, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -311,6 +318,8 @@ window.FASES = {
     fundo: 'fundos/nessie', chaoPintado: true, pradoPes: 72, pradoFundo: '#0e1214',
     pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
     emenda: 1 / 3, emendaSuave: .1,
+    // (2026-12-12) sala secreta: a gruta embaixo do 3º buraco (3900–4030), guardada pelo Kelpie
+    sala: { x0: 3485, x1: 4445, chao: 1020, mola: 3965, guardiao: { tipo: 'kelpie', x: 3640, vida: 120 } },
 
     fim: 9600,
     solidos: [
@@ -330,6 +339,7 @@ window.FASES = {
     ],
     baus: [
       { x: 4820, y: 242, xp: 45, cura: true, texto: 'Baú escondido! +45 XP e vida cheia' },
+      { x: 4160, y: 1020, xp: 70, cura: true, texto: 'O tesouro da gruta! +70 XP e vida cheia' },
     ],
     perigos: [],
     controles: [80, 4250, 8300],
@@ -396,6 +406,8 @@ window.FASES = {
     fundo: 'fundos/grifo', chaoPintado: true, pradoPes: 72, pradoFundo: '#1a140c',
     pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
     emenda: 1 / 3, emendaSuave: .1,
+    // (2026-12-12) sala secreta: a toca embaixo das raízes, no 5º buraco (6350–6480), guardada pela Fada do bosque
+    sala: { x0: 5935, x1: 6895, chao: 1020, mola: 6415, guardiao: { tipo: 'fada', x: 6700, vida: 100 } },
 
     fim: 9600,
     solidos: [
@@ -415,6 +427,7 @@ window.FASES = {
     ],
     baus: [
       { x: 4820, y: 242, xp: 50, cura: true, texto: 'Baú escondido! +50 XP e vida cheia' },
+      { x: 6020, y: 1020, xp: 80, cura: true, texto: 'O baú da fada! +80 XP e vida cheia' },
     ],
     perigos: [],
     controles: [80, 4250, 8300],

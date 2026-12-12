@@ -744,6 +744,10 @@ Pessoal (família).
     `morta` no navegador, para a Hidra. A placa avisa: "a morte nem sempre é o caminho" (texto do Claude, a aprovar).
   - **Gancho no motor:** `CHEFE.antesDeMorrer(b)` em `damageBoss` (o chefe pode recusar a morte; a Nessie usa para
     ficar exausta antes). Teste: `?fase=nessie&play`, luta `?fase=nessie&play&x=8500`.
+  - **Sala secreta: a gruta do Kelpie (2026-12-12):** embaixo do 3º buraco (3900–4030; sala 3485–4445). Fundo do Gemini
+    (gruta com água parada, algas que brilham, barco afundado, âncora). Guardião: o **Kelpie** (cavalo d'água das lendas
+    escocesas; `mov: 'javali'`: dispara até a parede e fica tonto; vida 120), arte do Gemini. Baú com +70 XP.
+    Teste: `?fase=nessie&play&sala`.
 - **A clareira do grifo (feita pelo Claude em 2026-12-12; o Erick e a Milena avaliam):** fase nova `FASES.grifo`,
   liberada no mapa. Floresta antiga na manhã dourada (raios de sol, troncos com marcas de garras, penas, um riacho,
   pedras em roda) que abre na clareira com o ninho. Imagens do Gemini pela API (seção 4.27); chão e carvalho editados
@@ -757,6 +761,10 @@ Pessoal (família).
     **plana**) e a dog tag; outra vitória (`vitoriaAmiga`). Bater nele exausto = ele cai. `tdl_grifo` = `amigo`/`morto`.
   - **A avaliar:** placa (texto do Claude); os tampões de cera (pendência da Milena, contra o Ruído sonoro) ainda não
     entraram. Teste: `?fase=grifo&play`, luta `?fase=grifo&play&x=8500`.
+  - **Sala secreta: a toca da Fada (2026-12-12):** embaixo do 5º buraco (6350–6480; sala 5935–6895). Fundo do Gemini
+    (toca embaixo das raízes, luz dourada, círculo de cogumelos, portinha redonda). Guardiã: a **Fada do bosque**
+    (`mov: 'saci'`: pula e some num redemoinho de folhas e brilhos; vida 100), arte do Gemini. Baú com +80 XP.
+    Teste: `?fase=grifo&play&sala`. (Os textos dos guardiões: `grito`, `giro`, `corGiro` em `INIMIGOS`.)
 - **Jogo mais leve no celular (2026-12-12):** (1) as camadas de pintura lisa (`semPixel`) saem da ferramenta em
   **WebP** (quality 88), uns 8x menores que PNG (a pixel art continua PNG); (2) o jogo só baixa os fundos da fase que
   está sendo jogada: os das outras fases ficam pendentes e só o céu, o longe e o perto são pedidos quando o mapa mostra

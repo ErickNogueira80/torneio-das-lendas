@@ -776,5 +776,21 @@
   "altura": 530,
   "semMagenta": 12,
   "bordaCor": 2
+ },
+ "inimigos/kelpie": {
+  "altura": 84,
+  "suavizar": 1
+ },
+ "inimigos/fada": {
+  "altura": 58,
+  "suavizar": 1
+ },
+ "fundos/nessie/sala_fundo": {
+  "semPixel": true,
+  "altura": 420
+ },
+ "fundos/grifo/sala_fundo": {
+  "semPixel": true,
+  "altura": 420
  }
 }

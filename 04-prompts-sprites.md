@@ -3435,6 +3435,75 @@ body. Keep the plain solid #FF00FF magenta background everywhere, no shadow, no 
 1:1.
 ```
 
+## 4.28 Salas secretas do lago (o Kelpie) e da clareira (a Fada do bosque) — 2026-12-12
+
+Gerados pelo Claude. Cada sala tem um guardião diferente: no lago, o **Kelpie** (cavalo d'água das lendas escocesas,
+a terra da Nessie), que dispara como o javali; na clareira, a **Fada do bosque**, que pula e some num redemoinho de
+folhas, como o Saci.
+
+**`sala_fundo do lago`** (21:9; `fundos/nessie/sala_fundo.jpg`; `--estilo fundos/nessie/perto.jpg`)
+
+```
+Create an image. The background of a secret grotto under a lake for a 2D side-scrolling game: a big cave half filled
+with still dark water at the back, glowing blue-green algae and small glowing crystals on the rock walls, old wooden
+pieces of a sunken boat, a rusty anchor, a few fishing nets, a pile of round smooth stones, light coming from cracks
+in the ceiling with tiny drops falling, a tunnel in the middle fading into darkness. Cool teal and deep blue with a
+few soft green glows. Painterly hand-painted 2D game art with soft visible brush strokes and rich detail (not flat,
+not vector, not pixel art), like a cozy modern fantasy indie platformer. No characters, no text. Very wide image,
+aspect ratio 21:9.
+```
+
+**`kelpie parado`** (1:1; `inimigos/kelpie/parado`; `--estilo` com o javali)
+
+```
+Create an image. A Kelpie for a 2D side-scrolling game: a water horse from Scottish legends, a dark green-black
+horse whose mane and tail are made of flowing water and green lake weed, glowing pale green eyes, water dripping
+from its body, standing seen exactly from the side, facing right, head low ready to charge. Pixel art sprite in the
+same pixel art style and outline as the attached image (use it only as a style reference), clean and readable.
+Centered, whole body visible, plain solid #FF00FF magenta background everywhere around it, no ground, no shadow, no
+text. Square image, aspect ratio 1:1.
+```
+
+**`kelpie investida`** (edição do `kelpie parado`; `inimigos/kelpie/investida`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME water horse (same design, colors, pixel art style,
+pixel size and the same size in the image), facing right, but galloping at full speed: front legs stretched forward,
+back legs stretched back, the watery mane blown back with splashes. Keep the plain solid #FF00FF magenta background
+everywhere, no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`sala_fundo da clareira`** (21:9; `fundos/grifo/sala_fundo.jpg`; `--estilo fundos/grifo/perto.jpg`)
+
+```
+Create an image. The background of a secret hollow under the roots of a giant ancient tree for a 2D side-scrolling
+game: thick roots form the ceiling and walls, warm golden light falling through gaps between the roots, a fairy ring
+of small glowing mushrooms on the floor, tiny floating sparkles, flowers growing from the walls, a few big golden
+feathers and acorns, a small round wooden door in the back. Warm gold and fresh green. Painterly hand-painted 2D
+game art with soft visible brush strokes and rich detail (not flat, not vector, not pixel art), like a cozy modern
+fantasy indie platformer. No characters, no text. Very wide image, aspect ratio 21:9.
+```
+
+**`fada parado`** (1:1; `inimigos/fada/parado`; `--estilo` com o javali)
+
+```
+Create an image. A small mischievous forest fairy for a 2D side-scrolling game: a tiny girl with leaf clothes,
+translucent green dragonfly wings, a crown of small flowers, a cheeky smile, floating a little above the ground,
+seen from the side facing right. Friendly, for a family game. Pixel art sprite in the same pixel art style and
+outline as the attached image (use it only as a style reference), clean and readable. Centered, whole body visible,
+plain solid #FF00FF magenta background everywhere around it, no ground, no shadow, no text. Square image, aspect
+ratio 1:1.
+```
+
+**`fada pular`** (edição da `fada parado`; `inimigos/fada/pular`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME fairy (same design, colors, pixel art style, pixel
+size and the same size in the image), facing right, but jumping up in the air with arms open and the wings spread
+wide, a trail of tiny sparkles. Keep the plain solid #FF00FF magenta background everywhere, no ground, no shadow, no
+text. Square image, aspect ratio 1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

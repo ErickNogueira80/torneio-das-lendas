@@ -3362,7 +3362,7 @@ function atualizarJavali(e, dt) {
   e.y = chao - e.h;
   const poeira = (n, v) => { for (let i = 0; i < n; i++) particles.push({ x: ex - (e.face || 1) * e.w * .35 + rnd(-8, 8), y: chao - 3, vx: -(e.face || 1) * rnd(30, v), vy: rnd(-110, -30), life: .5, max: .5, c: Math.random() < .5 ? '#6b5446' : '#8a6d52', s: rnd(2, 4), g: 380 }); };
   if (e.estado === 'dorme') {
-    if (naSala(player) && Math.abs(pcx - ex) < 460) { e.estado = 'acorda'; e.t = 0; e.face = Math.sign(pcx - ex) || 1; floatText(e.x, e.y - 24, 'Um javali!', '#ff9a7a'); }
+    if (naSala(player) && Math.abs(pcx - ex) < 460) { e.estado = 'acorda'; e.t = 0; e.face = Math.sign(pcx - ex) || 1; floatText(e.x, e.y - 24, e.T.grito || 'Um javali!', '#ff9a7a'); }
     return;
   }
   if (e.estado === 'acorda') { if (e.t > .9) { e.estado = 'mira'; e.t = 0; } return; }
@@ -3392,7 +3392,7 @@ function atualizarSaci(e, dt) {
   e.t += dt;
   const pcx = player.x + player.w / 2, ex = e.x + e.w / 2, chao = SALA ? SALA.chao : GROUND, furia = e.hp < e.max * .5;
   const L = SALA ? SALA.x0 + 10 : -1e9, R = SALA ? SALA.x1 - e.w - 10 : 1e9;
-  if (e.estado === 'dorme') { if (naSala(player) && Math.abs(pcx - ex) < 460) { e.estado = 'acorda'; e.t = 0; floatText(e.x - 20, e.y - 24, 'Hehehe!', '#ffb0a0'); } return; }
+  if (e.estado === 'dorme') { if (naSala(player) && Math.abs(pcx - ex) < 460) { e.estado = 'acorda'; e.t = 0; floatText(e.x - 20, e.y - 24, e.T.grito || 'Hehehe!', '#ffb0a0'); } return; }
   if (e.estado === 'acorda') { if (e.t > .9) { e.estado = 'pula'; e.t = 0; e.pulos = 0; } return; }
   if (e.estado === 'gira') {   // redemoinho: cresce, atravessa e some
     if (e.t < .45) return;
@@ -3408,7 +3408,7 @@ function atualizarSaci(e, dt) {
   if (e.estado === 'pula' && e.noChao && e.t > .25) {
     if (e.pulos >= (furia ? 2 : 4)) {   // vira redemoinho e vai para o outro lado do herói
       const lado = pcx > ex ? 1 : -1; e.alvo = clamp(pcx + lado * 140 - e.w / 2, L, R); e.estado = 'gira'; e.t = 0;
-      floatText(e.x - 20, e.y - 24, 'Redemoinho!', '#cfe8ff'); return;
+      floatText(e.x - 20, e.y - 24, e.T.giro || 'Redemoinho!', '#cfe8ff'); return;
     }
     const d = Math.sign(pcx - ex) || 1, dist = Math.abs(pcx - ex);
     e.face = d; e.vx = d * clamp(dist * 1.3, 90, 280); e.vy = -420; e.pulos++; e.t = 0;
@@ -3420,7 +3420,7 @@ function drawSaci(e, x) {
     const k = Math.min(1, e.t / .45);
     for (let i = 0; i < 18; i++) {
       const a = time * 14 + i * 1.7, hh = i / 18, r = (6 + hh * 26) * k;
-      ctx.fillStyle = i % 3 ? 'rgba(210,220,235,.55)' : 'rgba(160,130,80,.8)';
+      ctx.fillStyle = e.T.corGiro ? (i % 3 ? e.T.corGiro[0] : e.T.corGiro[1]) : i % 3 ? 'rgba(210,220,235,.55)' : 'rgba(160,130,80,.8)';
       ctx.fillRect(cx + Math.cos(a) * r - 2, pe - hh * 74 * k - 2, i % 3 ? 5 : 4, i % 3 ? 2 : 4);
     }
     if (e.t < .3 && S && temAnim(S, 'parado')) { ctx.globalAlpha = 1 - e.t / .3; drawFrame(S, 'parado', 0, cx, pe, f); ctx.globalAlpha = 1; }

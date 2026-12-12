@@ -2521,6 +2521,35 @@
   },
   "ver": "55ee8580"
  },
+ "inimigos/fada": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/fada.png",
+  "escala": 0.3494,
+  "quadros": {
+   "parado": [
+    [
+     2,
+     2,
+     150,
+     180,
+     73.9,
+     180.0
+    ]
+   ],
+   "pular": [
+    [
+     154,
+     2,
+     150,
+     180,
+     73.9,
+     180.0
+    ]
+   ]
+  },
+  "ver": "788c7daa"
+ },
  "inimigos/gaivota": {
   "tipo": "personagem",
   "pixel": true,
@@ -2576,6 +2605,35 @@
    ]
   },
   "ver": "534d74da"
+ },
+ "inimigos/kelpie": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/kelpie.png",
+  "escala": 0.3818,
+  "quadros": {
+   "investida": [
+    [
+     2,
+     2,
+     268,
+     220,
+     122.4,
+     220.0
+    ]
+   ],
+   "parado": [
+    [
+     272,
+     2,
+     268,
+     220,
+     122.4,
+     220.0
+    ]
+   ]
+  },
+  "ver": "f0b3099b"
  },
  "inimigos/lobo": {
   "tipo": "personagem",
@@ -4682,9 +4740,10 @@
    "perto7": "fundos/grifo/perto7.webp",
    "perto8": "fundos/grifo/perto8.webp",
    "prado": "fundos/grifo/prado.webp",
-   "prado_vala": "fundos/grifo/prado_vala.webp"
+   "prado_vala": "fundos/grifo/prado_vala.webp",
+   "sala_fundo": "fundos/grifo/sala_fundo.webp"
   },
-  "ver": "ae82197a"
+  "ver": "856bef47"
  },
  "fundos/mula": {
   "tipo": "fundo",
@@ -4723,9 +4782,10 @@
    "perto7": "fundos/nessie/perto7.webp",
    "perto8": "fundos/nessie/perto8.webp",
    "prado": "fundos/nessie/prado.webp",
-   "prado_vala": "fundos/nessie/prado_vala.webp"
+   "prado_vala": "fundos/nessie/prado_vala.webp",
+   "sala_fundo": "fundos/nessie/sala_fundo.webp"
   },
-  "ver": "f671b7c6"
+  "ver": "d1b74fa9"
  },
  "fundos/robin": {
   "tipo": "fundo",
