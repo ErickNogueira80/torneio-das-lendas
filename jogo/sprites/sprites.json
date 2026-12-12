@@ -4773,6 +4773,15 @@
   },
   "ver": "5fe70aa3"
  },
+ "objetos/mimico": {
+  "tipo": "objeto",
+  "pixel": 2,
+  "camadas": {
+   "aberto": "objetos/mimico/aberto.png",
+   "meio": "objetos/mimico/meio.png"
+  },
+  "ver": "421c3803"
+ },
  "objetos/pingente": {
   "tipo": "objeto",
   "pixel": 2,

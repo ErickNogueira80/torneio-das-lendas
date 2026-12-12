@@ -817,7 +817,9 @@ quase sem PS), `?fase=vaca&play&x=5750` (árvore do baú), `?fase=vaca&demo&cans
   Vaca, o besouro, o pombo e a dog tag no PixelLab. Quando chegar, o Claude liga as folhas no jogo.
 - Fase da Vaca sem sala secreta (a próxima pode ter os cogumelos verdes ou vermelhos e outro
   guardião). Equilíbrio da luta a testar no celular (PS 220, cansaço 4 + 4 por ataque).
-- Arte do Mímico no PixelLab (prompt 4.9): hoje é o baú cortado na tampa.
+- ~~Arte do Mímico no PixelLab (prompt 4.9)~~ **Feito em 2026-12-12 pelo Claude (Gemini):** `objetos/mimico` (meio aberto e
+  escancarado, editados do próprio baú); dormindo continua o baú de verdade (o disfarce). Pasta separada da do baú porque
+  a ferramenta usa uma caixa comum para os estados de um objeto.
 - Rabada do Boitatá fraca: a pose `rabada_chao` do Erick é quase o rabo enrolado, então a ponta
   anda pouco. Sugestão: ponta mais alta na "cima" e mais longe na "chão" (no laboratório).
 - Jeito do descanso do Erick (rapidez 0,3, amortecimento 0,05) mantido; dá para comparar com

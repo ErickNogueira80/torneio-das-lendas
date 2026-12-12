@@ -5774,6 +5774,17 @@ function drawMimico(e, x) {
     ctx.fillStyle = '#6e4220'; ctx.fillRect(cx - 23, chao - 40 - ab * 18, 46, 12);
     return;
   }
+  // (2026-12-12) arte do Gemini (objetos/mimico: meio e aberto): de boca aberta, a arte no lugar do baú cortado; com a
+  // mesma largura do baú e a base no chão. Fechado (dormindo) continua o baú de verdade (é o disfarce).
+  const M = ab > .05 && layer('objetos/mimico', ab > .55 ? 'aberto' : 'meio');
+  if (M) {
+    const bw = im.naturalWidth * z, mw = Math.round(bw * 1.08), mh = Math.round(mw * M.naturalHeight / M.naturalWidth);
+    ctx.imageSmoothingEnabled = false;
+    if (e.face < 0) { ctx.save(); ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.drawImage(M, -mw / 2, chao + 2 - mh, mw, mh); ctx.restore(); }
+    else ctx.drawImage(M, cx - mw / 2, chao + 2 - mh, mw, mh);
+    ctx.imageSmoothingEnabled = true;
+    return;
+  }
   const nw = im.naturalWidth, nh = im.naturalHeight, w = nw * z, h = nh * z, corte = Math.round(nh * .42);
   const bx = cx - w / 2, by = chao + 2 - h, linha = by + corte * z, abre = Math.round(ab * 22);
   ctx.imageSmoothingEnabled = false;
