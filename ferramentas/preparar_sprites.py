@@ -895,6 +895,8 @@ def preparar_fundo(pasta: Path, ajustes: dict) -> dict | None:
             im = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
         if aj.get("casarCom"):   # (2026-11-21) o capim da peça fica com as cores do capim de outra camada (ex.: o prado)
             ref = DESTINO / chave / f"{aj['casarCom']}.png"
+            if not ref.exists():
+                ref = ref.with_suffix(".webp")
             if ref.exists():
                 r_ = np.asarray(Image.open(ref).convert("RGBA")).astype(np.float32)
                 a = np.asarray(im.convert("RGBA")).astype(np.float32)
@@ -905,11 +907,19 @@ def preparar_fundo(pasta: Path, ajustes: dict) -> dict | None:
                         sa, sr = a[:, :, c][ma], r_[:, :, c][mr]
                         a[:, :, c] = np.where(ma, (a[:, :, c] - sa.mean()) / max(sa.std(), 1) * sr.std() + sr.mean(), a[:, :, c])
                     im = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
-        saida = DESTINO / chave / f"{nome}.png"
+        # (2026-12-12) pintura lisa (semPixel) vai em WebP: ~8x menor que PNG (o celular baixa bem menos); pixel art fica PNG
+        webp = bool(aj.get("semPixel"))
+        saida = DESTINO / chave / (f"{nome}.webp" if webp else f"{nome}.png")
         saida.parent.mkdir(parents=True, exist_ok=True)
-        im.save(saida, optimize=True)
-        camadas[nome] = f"{chave}/{nome}.png"
-        print(f"  {chave}/{nome}: {im.width}x{im.height} pixel ({saida.stat().st_size // 1024} KB)")
+        if webp:
+            im.save(saida, "WEBP", quality=88, method=6)
+            velho = saida.with_suffix(".png")
+            if velho.exists():
+                velho.unlink()   # o PNG antigo da mesma camada sai
+        else:
+            im.save(saida, optimize=True)
+        camadas[nome] = f"{chave}/{saida.name}"
+        print(f"  {chave}/{nome}: {im.width}x{im.height} {'webp' if webp else 'pixel'} ({saida.stat().st_size // 1024} KB)")
     if not camadas:
         return None
     r = {"tipo": "fundo", "pixel": FUNDO_PIXEL, "camadas": camadas}

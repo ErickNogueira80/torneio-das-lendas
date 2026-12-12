@@ -757,6 +757,11 @@ Pessoal (família).
     **plana**) e a dog tag; outra vitória (`vitoriaAmiga`). Bater nele exausto = ele cai. `tdl_grifo` = `amigo`/`morto`.
   - **A avaliar:** placa (texto do Claude); os tampões de cera (pendência da Milena, contra o Ruído sonoro) ainda não
     entraram. Teste: `?fase=grifo&play`, luta `?fase=grifo&play&x=8500`.
+- **Jogo mais leve no celular (2026-12-12):** (1) as camadas de pintura lisa (`semPixel`) saem da ferramenta em
+  **WebP** (quality 88), uns 8x menores que PNG (a pixel art continua PNG); (2) o jogo só baixa os fundos da fase que
+  está sendo jogada: os das outras fases ficam pendentes e só o céu, o longe e o perto são pedidos quando o mapa mostra
+  o cartão (`pedirCamadas`). O cogumelo-mola da vaca (reserva das salas) vem sempre. Os fundos foram de ~54 MB para
+  6,6 MB no total; cada página baixa uns 5 a 7 MB (herói, chefes e interface incluídos), antes mais de 60 MB.
 - **Emendas das continuações (2026-12-12):** às vezes o Gemini deixa uma emenda dura bem no fim do terço copiado
   (1056 px). A ferramenta agora procura essa emenda depois de cada `--continuar` e conserta sozinha (recorta uma faixa,
   o Gemini repinta só a junção, volta com bordas suaves); `--consertar X` conserta uma imagem já salva. Consertadas:

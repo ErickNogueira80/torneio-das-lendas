@@ -4637,9 +4637,9 @@
    "chao": "fundos/boitata/chao.png",
    "longe": "fundos/boitata/longe.png",
    "perto": "fundos/boitata/perto.png",
-   "prado": "fundos/boitata/prado.png",
-   "prado_vala": "fundos/boitata/prado_vala.png",
-   "sala_fundo": "fundos/boitata/sala_fundo.png"
+   "prado": "fundos/boitata/prado.webp",
+   "prado_vala": "fundos/boitata/prado_vala.webp",
+   "sala_fundo": "fundos/boitata/sala_fundo.webp"
   },
   "meta": {
    "arvore_galho": {
@@ -4649,83 +4649,83 @@
     "centro": 0.498
    }
   },
-  "ver": "86c3120b"
+  "ver": "53783782"
  },
  "fundos/caverna": {
   "tipo": "fundo",
   "pixel": 2,
   "camadas": {
-   "ceu": "fundos/caverna/ceu.png",
-   "entrada": "fundos/caverna/entrada.png",
-   "fogueira": "fundos/caverna/fogueira.png",
-   "interior": "fundos/caverna/interior.png",
-   "longe": "fundos/caverna/longe.png",
-   "perto": "fundos/caverna/perto.png",
-   "prado": "fundos/caverna/prado.png",
-   "prado_vala": "fundos/caverna/prado_vala.png"
+   "ceu": "fundos/caverna/ceu.webp",
+   "entrada": "fundos/caverna/entrada.webp",
+   "fogueira": "fundos/caverna/fogueira.webp",
+   "interior": "fundos/caverna/interior.webp",
+   "longe": "fundos/caverna/longe.webp",
+   "perto": "fundos/caverna/perto.webp",
+   "prado": "fundos/caverna/prado.webp",
+   "prado_vala": "fundos/caverna/prado_vala.webp"
   },
-  "ver": "8418d8c6"
+  "ver": "dc970c4d"
  },
  "fundos/grifo": {
   "tipo": "fundo",
   "pixel": 2,
   "camadas": {
-   "carvalho": "fundos/grifo/carvalho.png",
-   "ceu": "fundos/grifo/ceu.png",
-   "longe": "fundos/grifo/longe.png",
-   "perto": "fundos/grifo/perto.png",
-   "perto2": "fundos/grifo/perto2.png",
-   "perto3": "fundos/grifo/perto3.png",
-   "perto4": "fundos/grifo/perto4.png",
-   "perto5": "fundos/grifo/perto5.png",
-   "perto6": "fundos/grifo/perto6.png",
-   "perto7": "fundos/grifo/perto7.png",
-   "perto8": "fundos/grifo/perto8.png",
-   "prado": "fundos/grifo/prado.png",
-   "prado_vala": "fundos/grifo/prado_vala.png"
+   "carvalho": "fundos/grifo/carvalho.webp",
+   "ceu": "fundos/grifo/ceu.webp",
+   "longe": "fundos/grifo/longe.webp",
+   "perto": "fundos/grifo/perto.webp",
+   "perto2": "fundos/grifo/perto2.webp",
+   "perto3": "fundos/grifo/perto3.webp",
+   "perto4": "fundos/grifo/perto4.webp",
+   "perto5": "fundos/grifo/perto5.webp",
+   "perto6": "fundos/grifo/perto6.webp",
+   "perto7": "fundos/grifo/perto7.webp",
+   "perto8": "fundos/grifo/perto8.webp",
+   "prado": "fundos/grifo/prado.webp",
+   "prado_vala": "fundos/grifo/prado_vala.webp"
   },
-  "ver": "4050a604"
+  "ver": "ae82197a"
  },
  "fundos/mula": {
   "tipo": "fundo",
   "pixel": 2,
   "camadas": {
-   "carvalho": "fundos/mula/carvalho.png",
-   "ceu": "fundos/mula/ceu.png",
-   "longe": "fundos/mula/longe.png",
-   "perto": "fundos/mula/perto.png",
-   "perto2": "fundos/mula/perto2.png",
-   "perto3": "fundos/mula/perto3.png",
-   "perto4": "fundos/mula/perto4.png",
-   "perto5": "fundos/mula/perto5.png",
-   "perto6": "fundos/mula/perto6.png",
-   "perto7": "fundos/mula/perto7.png",
-   "perto8": "fundos/mula/perto8.png",
-   "prado": "fundos/mula/prado.png",
-   "prado_vala": "fundos/mula/prado_vala.png",
-   "sala_fundo": "fundos/mula/sala_fundo.png"
+   "carvalho": "fundos/mula/carvalho.webp",
+   "ceu": "fundos/mula/ceu.webp",
+   "longe": "fundos/mula/longe.webp",
+   "perto": "fundos/mula/perto.webp",
+   "perto2": "fundos/mula/perto2.webp",
+   "perto3": "fundos/mula/perto3.webp",
+   "perto4": "fundos/mula/perto4.webp",
+   "perto5": "fundos/mula/perto5.webp",
+   "perto6": "fundos/mula/perto6.webp",
+   "perto7": "fundos/mula/perto7.webp",
+   "perto8": "fundos/mula/perto8.webp",
+   "prado": "fundos/mula/prado.webp",
+   "prado_vala": "fundos/mula/prado_vala.webp",
+   "sala_fundo": "fundos/mula/sala_fundo.webp"
   },
-  "ver": "ff42dc0b"
+  "ver": "4afc142f"
  },
  "fundos/nessie": {
   "tipo": "fundo",
   "pixel": 2,
   "camadas": {
-   "carvalho": "fundos/nessie/carvalho.png",
-   "ceu": "fundos/nessie/ceu.png",
-   "longe": "fundos/nessie/longe.png",
-   "perto": "fundos/nessie/perto.png",
-   "perto2": "fundos/nessie/perto2.png",
-   "perto3": "fundos/nessie/perto3.png",
-   "perto4": "fundos/nessie/perto4.png",
-   "perto5": "fundos/nessie/perto5.png",
-   "perto6": "fundos/nessie/perto6.png",
-   "perto7": "fundos/nessie/perto7.png",
-   "perto8": "fundos/nessie/perto8.png",
-   "prado": "fundos/nessie/prado.png",
-   "prado_vala": "fundos/nessie/prado_vala.png"
+   "carvalho": "fundos/nessie/carvalho.webp",
+   "ceu": "fundos/nessie/ceu.webp",
+   "longe": "fundos/nessie/longe.webp",
+   "perto": "fundos/nessie/perto.webp",
+   "perto2": "fundos/nessie/perto2.webp",
+   "perto3": "fundos/nessie/perto3.webp",
+   "perto4": "fundos/nessie/perto4.webp",
+   "perto5": "fundos/nessie/perto5.webp",
+   "perto6": "fundos/nessie/perto6.webp",
+   "perto7": "fundos/nessie/perto7.webp",
+   "perto8": "fundos/nessie/perto8.webp",
+   "prado": "fundos/nessie/prado.webp",
+   "prado_vala": "fundos/nessie/prado_vala.webp"
   },
-  "ver": "e9ef62e6"
+  "ver": "f671b7c6"
  },
  "fundos/robin": {
   "tipo": "fundo",
@@ -4736,20 +4736,20 @@
    "arvore_inteira": "fundos/robin/arvore_inteira.png",
    "arvore_raiz": "fundos/robin/arvore_raiz.png",
    "arvore_tronco": "fundos/robin/arvore_tronco.png",
-   "carvalho": "fundos/robin/carvalho.png",
-   "ceu": "fundos/robin/ceu.png",
-   "longe": "fundos/robin/longe.png",
-   "perto": "fundos/robin/perto.png",
-   "perto2": "fundos/robin/perto2.png",
-   "perto3": "fundos/robin/perto3.png",
-   "perto4": "fundos/robin/perto4.png",
-   "perto5": "fundos/robin/perto5.png",
-   "perto6": "fundos/robin/perto6.png",
-   "perto7": "fundos/robin/perto7.png",
-   "perto8": "fundos/robin/perto8.png",
-   "prado": "fundos/robin/prado.png",
-   "prado_vala": "fundos/robin/prado_vala.png",
-   "sala_fundo": "fundos/robin/sala_fundo.png"
+   "carvalho": "fundos/robin/carvalho.webp",
+   "ceu": "fundos/robin/ceu.webp",
+   "longe": "fundos/robin/longe.webp",
+   "perto": "fundos/robin/perto.webp",
+   "perto2": "fundos/robin/perto2.webp",
+   "perto3": "fundos/robin/perto3.webp",
+   "perto4": "fundos/robin/perto4.webp",
+   "perto5": "fundos/robin/perto5.webp",
+   "perto6": "fundos/robin/perto6.webp",
+   "perto7": "fundos/robin/perto7.webp",
+   "perto8": "fundos/robin/perto8.webp",
+   "prado": "fundos/robin/prado.webp",
+   "prado_vala": "fundos/robin/prado_vala.webp",
+   "sala_fundo": "fundos/robin/sala_fundo.webp"
   },
   "meta": {
    "arvore_galho": {
@@ -4764,22 +4764,22 @@
     "centro": 0.476
    }
   },
-  "ver": "42356cf8"
+  "ver": "c563ffe7"
  },
  "fundos/sonho": {
   "tipo": "fundo",
   "pixel": 2,
   "camadas": {
-   "caldeirao": "fundos/sonho/caldeirao.png",
-   "ceu": "fundos/sonho/ceu.png",
-   "escada": "fundos/sonho/escada.png",
-   "livro": "fundos/sonho/livro.png",
-   "nevoa": "fundos/sonho/nevoa.png",
-   "prado": "fundos/sonho/prado.png",
-   "prado_vala": "fundos/sonho/prado_vala.png",
-   "sala_fundo": "fundos/sonho/sala_fundo.png"
+   "caldeirao": "fundos/sonho/caldeirao.webp",
+   "ceu": "fundos/sonho/ceu.webp",
+   "escada": "fundos/sonho/escada.webp",
+   "livro": "fundos/sonho/livro.webp",
+   "nevoa": "fundos/sonho/nevoa.webp",
+   "prado": "fundos/sonho/prado.webp",
+   "prado_vala": "fundos/sonho/prado_vala.webp",
+   "sala_fundo": "fundos/sonho/sala_fundo.webp"
   },
-  "ver": "f2699b7d"
+  "ver": "bdb43db6"
  },
  "fundos/vaca": {
   "tipo": "fundo",
@@ -4790,26 +4790,26 @@
    "arvore_raiz": "fundos/vaca/arvore_raiz.png",
    "arvore_tronco": "fundos/vaca/arvore_tronco.png",
    "bloco_beirada": "fundos/vaca/bloco_beirada.png",
-   "bloco_chao": "fundos/vaca/bloco_chao.png",
+   "bloco_chao": "fundos/vaca/bloco_chao.webp",
    "capim": "fundos/vaca/capim.png",
-   "carroca": "fundos/vaca/carroca.png",
-   "cerca": "fundos/vaca/cerca.png",
-   "ceu": "fundos/vaca/ceu.png",
+   "carroca": "fundos/vaca/carroca.webp",
+   "cerca": "fundos/vaca/cerca.webp",
+   "ceu": "fundos/vaca/ceu.webp",
    "chao": "fundos/vaca/chao.png",
    "cipos": "fundos/vaca/cipos.png",
-   "feno": "fundos/vaca/feno.png",
-   "feno_pilha": "fundos/vaca/feno_pilha.png",
-   "frente": "fundos/vaca/frente.png",
-   "longe": "fundos/vaca/longe.png",
-   "pedra": "fundos/vaca/pedra.png",
-   "perto": "fundos/vaca/perto.png",
-   "prado": "fundos/vaca/prado.png",
-   "prado_vala": "fundos/vaca/prado_vala.png",
-   "sala_chao": "fundos/vaca/sala_chao.png",
-   "sala_fundo": "fundos/vaca/sala_fundo.png",
-   "sala_mola": "fundos/vaca/sala_mola.png",
-   "tronco_caido": "fundos/vaca/tronco_caido.png",
-   "vala_beirada": "fundos/vaca/vala_beirada.png"
+   "feno": "fundos/vaca/feno.webp",
+   "feno_pilha": "fundos/vaca/feno_pilha.webp",
+   "frente": "fundos/vaca/frente.webp",
+   "longe": "fundos/vaca/longe.webp",
+   "pedra": "fundos/vaca/pedra.webp",
+   "perto": "fundos/vaca/perto.webp",
+   "prado": "fundos/vaca/prado.webp",
+   "prado_vala": "fundos/vaca/prado_vala.webp",
+   "sala_chao": "fundos/vaca/sala_chao.webp",
+   "sala_fundo": "fundos/vaca/sala_fundo.webp",
+   "sala_mola": "fundos/vaca/sala_mola.webp",
+   "tronco_caido": "fundos/vaca/tronco_caido.webp",
+   "vala_beirada": "fundos/vaca/vala_beirada.webp"
   },
   "meta": {
    "arvore_galho": {
@@ -4819,7 +4819,7 @@
     "centro": 0.481
    }
   },
-  "ver": "6bce5ace"
+  "ver": "4f0217e6"
  },
  "objetos/altar": {
   "tipo": "objeto",

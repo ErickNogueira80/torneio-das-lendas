@@ -177,12 +177,19 @@ async function loadSprites() {
       if (v.img) { s.image = new Image(); s.image.src = 'sprites/' + v.img + q; }
       if (v.retrato) { s.retratoImg = new Image(); s.retratoImg.src = 'sprites/' + v.retrato + q; }
       if (v.pecas) for (const pc of Object.values(v.pecas)) { pc.image = new Image(); pc.image.src = 'sprites/' + pc.img + q; }
-      if (v.camadas) { s.imgs = {}; for (const [c, p] of Object.entries(v.camadas)) { const im = new Image(); im.src = 'sprites/' + p + q; s.imgs[c] = im; } }
+      // (2026-12-12) fundos de outras fases só quando pedidos (cartões do mapa: pedirCamadas); antes o celular baixava
+      // os fundos de todas as fases ao abrir. O cogumelo-mola da vaca serve de reserva nas salas: vem sempre.
+      const outraFase = k.startsWith('fundos/') && k !== FASE.fundo;
+      if (v.camadas) { s.imgs = {}; s.pend = {}; for (const [c, p] of Object.entries(v.camadas)) {
+        const im = new Image(); s.imgs[c] = im;
+        if (outraFase && !(k === 'fundos/vaca' && c === 'sala_mola')) s.pend[c] = 'sprites/' + p + q; else im.src = 'sprites/' + p + q;
+      } }
       SPR[k] = s;
     }
   } catch (_) { /* sem imagens: usa os desenhos de reserva */ }
 }
 const ready = im => im && im.complete && im.naturalWidth > 0;
+function pedirCamadas(key, nomes) { const s = SPR[key]; if (!s || !s.pend) return; for (const n of nomes) if (s.pend[n]) { s.imgs[n].src = s.pend[n]; delete s.pend[n]; } }
 function sprite(key) { const s = SPR[key]; return s && s.image && ready(s.image) ? s : null; }
 function layer(key, name) { const s = SPR[key]; return s && s.imgs && ready(s.imgs[name]) ? s.imgs[name] : null; }
 let SPRITES_PRONTOS = false;   // a lista de imagens já chegou (ou não vai chegar)
@@ -3812,6 +3819,7 @@ function drawLuzMapa() {
 }
 // cartão de uma fase pronta: monta a cena com as camadas da própria fase (céu, árvores)
 function cenaFase(id, x, y, w, h) {
+  if (FASES[id] && FASES[id].fundo) pedirCamadas(FASES[id].fundo, ['ceu', 'longe', 'perto']);   // baixa só agora (2026-12-12)
   const F = FASES[id] && FASES[id].fundo, ceu = F && layer(F, 'ceu'), longe = F && layer(F, 'longe'), perto = F && layer(F, 'perto');
   if (!ceu || !longe || !perto) return false;
   ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.imageSmoothingEnabled = false;
