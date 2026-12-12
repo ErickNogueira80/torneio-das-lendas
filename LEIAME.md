@@ -739,8 +739,8 @@ Pessoal (família).
     (redemoinho de água que segue o herói) e **redemoinho** (puxa o herói para perto e a cabeça morde). Cabeça = crítico.
   - **A escolha (caderno: "ficar amigo da Nessie facilita a Hidra; matar dificulta"):** com 25% de vida ela fica
     **exausta** e para de lutar ("A Nessie não quer mais lutar..."). Bater nela = ela afunda (morta). Ficar **6 s sem
-    bater** = ela vira **amiga**: entrega a **Bolha de ar** (agora `pronto: true`; o efeito no gás da Vaca ainda não
-    está ligado) e a dog tag, e a vitória tem outro texto (`vitoriaAmiga`). O jogo guarda `tdl_nessie` = `amiga` ou
+    bater** = ela vira **amiga**: entrega a **Bolha de ar** (agora `pronto: true`; com ela equipada, o gás da Vaca
+    não machuca: "A bolha protegeu do gás!") e a dog tag, e a vitória tem outro texto (`vitoriaAmiga`). O jogo guarda `tdl_nessie` = `amiga` ou
     `morta` no navegador, para a Hidra. A placa avisa: "a morte nem sempre é o caminho" (texto do Claude, a aprovar).
   - **Gancho no motor:** `CHEFE.antesDeMorrer(b)` em `damageBoss` (o chefe pode recusar a morte; a Nessie usa para
     ficar exausta antes). Teste: `?fase=nessie&play`, luta `?fase=nessie&play&x=8500`.

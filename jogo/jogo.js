@@ -1995,7 +1995,11 @@ CHEFES.vaca = (() => {
         g.x += g.vx * dt; g.y += g.vy * dt; g.vx *= 1 - .45 * dt; g.vy *= 1 - .3 * dt; g.vida -= dt;
         g.r = Math.min(g.rMax, g.r + 45 * dt);
         for (const o of shots) if (Math.hypot(o.x - g.x, o.y - g.y) < g.r) { g.vida = Math.min(g.vida, .6); g.vx += o.vx * .15; }
-        if (!b.dead && g.vida > .7 && circleRect(g.x, g.y, g.r * .62, player)) bater(b, D.gas, g.x, D.gasSeg);
+        if (!b.dead && g.vida > .7 && circleRect(g.x, g.y, g.r * .62, player)) {
+          if (itens.livre === 'bolha') {   // (2026-12-12) a Bolha de ar (amiga Nessie): dentro dela o ar é sempre limpo
+            if (time - (b.bolhaT || -9) > 2.5) { b.bolhaT = time; floatText(player.x - 50, player.y - 34, 'A bolha protegeu do gás!', '#bfefff'); }
+          } else bater(b, D.gas, g.x, D.gasSeg);
+        }
       }
       b.gases = b.gases.filter(g => g.vida > 0);
 
