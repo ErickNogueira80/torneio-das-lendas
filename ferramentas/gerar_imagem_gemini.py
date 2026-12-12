@@ -66,7 +66,7 @@ def emenda_em(im, x0, x1):
     col = np.median(np.abs(a[:, 1:] - a[:, :-1]).mean(-1), axis=0)
     ref = float(np.median(col)) or 1.0
     z = col[x0:x1]
-    return x0 + int(z.argmax()) if z.max() > max(8.0, ref * 6) else None
+    return x0 + int(z.argmax()) if z.max() > max(6.0, ref * 4) else None
 
 
 def consertar_emenda(chave, modelo, im, x, meia=380, borda=120):

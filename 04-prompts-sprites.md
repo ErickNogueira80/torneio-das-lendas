@@ -3209,6 +3209,232 @@ body. Keep the plain solid #FF00FF magenta background everywhere, no shadow, no 
 1:1.
 ```
 
+## 4.27 A clareira do grifo (Gemini, gerado pelo Claude) — 2026-12-12
+
+Fase nova pela ordem da história. Referências: `web/locais/10-a-clareira-do-grifo.jpg` (floresta antiga com raios
+de sol, o grifo deitado na clareira) e `web/bestiario/grifo.jpg`. Manhã dourada, floresta funda que abre numa
+clareira com o ninho. Chão e árvore como edições da floresta do arqueiro (mesma forma). Imagens em
+`img/sprites/fundos/grifo/`; o grifo em `img/sprites/chefes/grifo/`; a águia em `img/sprites/inimigos/aguia/`.
+
+
+**`ceu`** (16:9)
+
+```
+Create an image. The sky layer of a 2D side-scrolling game background, seen through the canopy of an ancient forest
+on a bright morning: warm golden light, soft green-gold haze, bright gaps in the leaves at the top, strong sunbeams
+slanting down. Only the sky and the light: no trees in front, no ground, no text. Painterly hand-painted 2D game art
+with soft visible brush strokes and rich detail (not flat, not vector, not pixel art), like a cozy modern fantasy
+indie platformer. The left and right edges must match so it repeats seamlessly. Wide image, aspect ratio 16:9.
+```
+
+**`longe`** (21:9; `--estilo` com a ilustração da clareira)
+
+```
+Create an image. The far background layer of a 2D side-scrolling game: an ancient forest seen from far away on a
+bright morning, rows of huge old trees fading into soft green-gold mist, sunbeams between the trunks. Soft and hazy,
+lower contrast than the front layers. Evenly lit from the left edge to the right edge. No characters, no animals, no
+text. The left and right edges must match so it repeats seamlessly. Plain solid #FF00FF magenta background
+everywhere above the treetops. Painterly hand-painted 2D game art with soft visible brush strokes and rich detail
+(not flat, not vector, not pixel art), like a cozy modern fantasy indie platformer. Very wide image, aspect ratio
+21:9.
+```
+
+**`perto`** (21:9; `--estilo` com a ilustração da clareira)
+
+```
+Create an image. The middle background layer of a 2D side-scrolling game: a deep ancient forest on a bright morning,
+big twisted mossy trunks and roots close to the viewer, hanging moss, ferns, golden sunbeams falling between the
+trees, a narrow path going deeper. Rich green and warm brown with golden light. Evenly lit from the left edge to the
+right edge. No characters, no text. Plain solid #FF00FF magenta background in the gaps between the trees and above
+them (where the far layer will show). Painterly hand-painted 2D game art with soft visible brush strokes and rich
+detail (not flat, not vector, not pixel art), like a cozy modern fantasy indie platformer. Very wide image, aspect
+ratio 21:9.
+```
+
+**`perto2`** (`--continuar perto.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: huge ancient trees with thick mossy roots,
+ferns, a few big golden-brown feathers caught in the bushes. Keep the same painterly style and brush strokes, the
+same warm morning light with golden sunbeams through the leaves, the same colors, the same scale and the same height
+of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees and above them
+(where the far layer shows), exactly like the painted part. No characters, no text. Same size and aspect ratio as
+the attached image (21:9).
+```
+
+**`perto3`** (`--continuar perto2.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: a fallen giant tree trunk covered in moss
+and mushrooms, deep scratches of big claws on the bark. Keep the same painterly style and brush strokes, the same
+warm morning light with golden sunbeams through the leaves, the same colors, the same scale and the same height of
+the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees and above them (where
+the far layer shows), exactly like the painted part. No characters, no text. Same size and aspect ratio as the
+attached image (21:9).
+```
+
+**`perto4`** (`--continuar perto3.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the forest getting brighter: tall trees
+with strong golden sunbeams, flowers and butterflies, a small stream. Keep the same painterly style and brush
+strokes, the same warm morning light with golden sunbeams through the leaves, the same colors, the same scale and
+the same height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees
+and above them (where the far layer shows), exactly like the painted part. No characters, no text. Same size and
+aspect ratio as the attached image (21:9).
+```
+
+**`perto5`** (`--continuar perto4.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: big rocks covered in moss with a giant
+feather stuck between them, small bones of old meals (no blood), more claw marks. Keep the same painterly style and
+brush strokes, the same warm morning light with golden sunbeams through the leaves, the same colors, the same scale
+and the same height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the
+trees and above them (where the far layer shows), exactly like the painted part. No characters, no text. Same size
+and aspect ratio as the attached image (21:9).
+```
+
+**`perto6`** (`--continuar perto5.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: very old twisted trees with branches high
+above, a few big feathers floating down in the sunbeams. Keep the same painterly style and brush strokes, the same
+warm morning light with golden sunbeams through the leaves, the same colors, the same scale and the same height of
+the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees and above them (where
+the far layer shows), exactly like the painted part. No characters, no text. Same size and aspect ratio as the
+attached image (21:9).
+```
+
+**`perto7`** (`--continuar perto6.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the entrance of a sunny clearing: the
+trees open up, tall grass with wildflowers, a ring of standing mossy stones. Keep the same painterly style and brush
+strokes, the same warm morning light with golden sunbeams through the leaves, the same colors, the same scale and
+the same height of the ground at the bottom. Plain solid #FF00FF magenta background in the gaps between the trees
+and above them (where the far layer shows), exactly like the painted part. No characters, no text. Same size and
+aspect ratio as the attached image (21:9).
+```
+
+**`perto8`** (`--continuar perto7.jpg --estilo perto.jpg`)
+
+```
+Create an image. Edit the attached image. Its LEFT THIRD is a painted scene; the rest of the image (the right two
+thirds) is empty flat white. Fill ONLY the white area, continuing the scene to the right as if the camera kept
+walking along the same forest path: everything at the edge of the painted part must continue naturally into the new
+part, with no seam. Do not change the left third at all. In the new part: the middle of the sunny clearing: a huge
+round nest of branches and golden feathers on a big rock, sunbeams falling on it, the forest wall behind. Keep the
+same painterly style and brush strokes, the same warm morning light with golden sunbeams through the leaves, the
+same colors, the same scale and the same height of the ground at the bottom. Plain solid #FF00FF magenta background
+in the gaps between the trees and above them (where the far layer shows), exactly like the painted part. No
+characters, no text. Same size and aspect ratio as the attached image (21:9).
+```
+
+**`prado`** (edição do `fundos/robin/prado.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the light as a sunny morning in an
+ancient forest: bright green moss and grass with small yellow and white wildflowers and a few golden feathers on
+top, warm golden light, dark earth below getting almost black at the bottom. Keep the plain white background above
+the ground exactly as it is. Same aspect ratio as the attached image.
+```
+
+**`prado_vala`** (edição do `fundos/robin/prado_vala.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the light as a sunny morning in an
+ancient forest: bright green moss and grass with small wildflowers on top, warm golden light, the hole in the middle
+stays a dark hole, dark earth below. Keep the plain white background above the ground exactly as it is. Same aspect
+ratio as the attached image.
+```
+
+**`carvalho`** (edição do `fundos/robin/carvalho.jpg`)
+
+```
+Create an image. Edit the attached image. Keep EXACTLY the same shapes, the same layout, the same size and framing,
+the same outline and every edge in the same place; only repaint the colors and the light as a sunny morning: the
+canopy bright fresh green with golden light on top, the bark warm brown with bright green moss, a few big golden-
+brown feathers caught on the branches. Keep the plain solid #FF00FF magenta background around the tree exactly as it
+is. Same aspect ratio as the attached image.
+```
+
+**`grifo voar`** (1:1; `chefes/grifo/voar`; `--estilo` com o javali)
+
+```
+Create an image. a majestic griffin: the head, wings and front talons of a golden-brown eagle and the body, back
+legs and tufted tail of a lion, golden-brown feathers and fur, sharp yellow beak, fierce amber eyes, for a 2D side-
+scrolling game boss, flying, seen exactly from the side, facing left, the big wings raised high above the body.
+Pixel art sprite, clean and readable, with a dark outline, like a modern pixel art platformer. Plain solid #FF00FF
+magenta background everywhere around it, no ground, no shadow, no text. Centered, whole body visible. Square image,
+aspect ratio 1:1.
+```
+
+**`grifo voar2`** (edição do `grifo voar`; `chefes/grifo/voar2`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME griffin (same design, colors, pixel art style, pixel
+size and the same size in the image), still seen from the side and facing left, but with the wings pushed down below
+the body at the bottom of the wing beat. Keep the plain solid #FF00FF magenta background everywhere, no ground, no
+shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`grifo mergulho`** (edição do `grifo voar`; `chefes/grifo/mergulho`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME griffin (same design, colors, pixel art style, pixel
+size and the same size in the image), still seen from the side and facing left, but diving down fast towards the
+bottom left: the body tilted down, the wings folded back, the front talons stretched forward. Keep the plain solid
+#FF00FF magenta background everywhere, no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`grifo pousado`** (edição do `grifo voar`; `chefes/grifo/pousado`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME griffin (same design, colors, pixel art style, pixel
+size and the same size in the image), still seen from the side and facing left, but standing on the ground on its
+four legs, the wings half open, the head high and proud. Keep the plain solid #FF00FF magenta background everywhere,
+no ground, no shadow, no text. Square image, aspect ratio 1:1.
+```
+
+**`aguia 1`** (1:1; `inimigos/aguia/voar`)
+
+```
+Create an image. A small brown eagle flying for a 2D side-scrolling game, seen exactly from the side, facing right,
+wings raised, sharp yellow beak, white head. Pixel art sprite, clean and readable, with a dark outline, like a
+modern pixel art platformer. Plain solid #FF00FF magenta background everywhere around it, no ground, no shadow, no
+text. Centered, whole bird visible. Square image, aspect ratio 1:1.
+```
+
+**`aguia 2`** (edição da `aguia 1`)
+
+```
+Create an image. Edit the attached pixel art sprite: the SAME eagle (same design, colors, pixel art style, pixel
+size and the same size and position in the image), still facing right, but with the wings pushed down below the
+body. Keep the plain solid #FF00FF magenta background everywhere, no shadow, no text. Square image, aspect ratio
+1:1.
+```
+
 ## 5. Ficha dos 3 heróis com constelação (para a Milena)
 
 O humano já está definido (o 4º jogador, sem constelação). Antes das imagens de cada herói dos

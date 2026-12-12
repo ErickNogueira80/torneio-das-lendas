@@ -2079,6 +2079,33 @@
   },
   "ver": "1e0822fc"
  },
+ "inimigos/aguia": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "inimigos/aguia.png",
+  "escala": 0.4,
+  "quadros": {
+   "voar": [
+    [
+     2,
+     2,
+     98,
+     100,
+     45.5,
+     100.0
+    ],
+    [
+     102,
+     2,
+     98,
+     100,
+     45.5,
+     100.0
+    ]
+   ]
+  },
+  "ver": "34cbafc9"
+ },
  "inimigos/bandido": {
   "tipo": "personagem",
   "pixel": true,
@@ -3588,6 +3615,53 @@
   },
   "ver": "8eed0076"
  },
+ "chefes/grifo": {
+  "tipo": "personagem",
+  "pixel": true,
+  "img": "chefes/grifo.png",
+  "escala": 0.5689,
+  "quadros": {
+   "investida": [
+    [
+     2,
+     2,
+     328,
+     348,
+     153.1,
+     344.0
+    ]
+   ],
+   "parado": [
+    [
+     332,
+     2,
+     328,
+     348,
+     153.1,
+     344.0
+    ]
+   ],
+   "voar": [
+    [
+     662,
+     2,
+     328,
+     348,
+     153.1,
+     344.0
+    ],
+    [
+     992,
+     2,
+     328,
+     348,
+     153.1,
+     344.0
+    ]
+   ]
+  },
+  "ver": "a4c33b42"
+ },
  "chefes/mula": {
   "tipo": "personagem",
   "pixel": true,
@@ -4591,6 +4665,26 @@
    "prado_vala": "fundos/caverna/prado_vala.png"
   },
   "ver": "8418d8c6"
+ },
+ "fundos/grifo": {
+  "tipo": "fundo",
+  "pixel": 2,
+  "camadas": {
+   "carvalho": "fundos/grifo/carvalho.png",
+   "ceu": "fundos/grifo/ceu.png",
+   "longe": "fundos/grifo/longe.png",
+   "perto": "fundos/grifo/perto.png",
+   "perto2": "fundos/grifo/perto2.png",
+   "perto3": "fundos/grifo/perto3.png",
+   "perto4": "fundos/grifo/perto4.png",
+   "perto5": "fundos/grifo/perto5.png",
+   "perto6": "fundos/grifo/perto6.png",
+   "perto7": "fundos/grifo/perto7.png",
+   "perto8": "fundos/grifo/perto8.png",
+   "prado": "fundos/grifo/prado.png",
+   "prado_vala": "fundos/grifo/prado_vala.png"
+  },
+  "ver": "4050a604"
  },
  "fundos/mula": {
   "tipo": "fundo",

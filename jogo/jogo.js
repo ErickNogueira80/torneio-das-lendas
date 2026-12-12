@@ -2928,6 +2928,159 @@ CHEFES.nessie = (() => {
   };
 })();
 
+CHEFES.grifo = (() => {
+  // Grifo (2026-12-12, Claude; a Milena avalia). Bestiário: Furacão, Investida ×3, Ruído sonoro ×2, Ataque de penas ×2;
+  // "também têm a opção de fazer amizade com ele, mas será mais difícil". Ele voa sobre a clareira:
+  // - investida ×3: três mergulhos seguidos em cima do herói (um grito avisa cada um); depois pousa cansado (vulnerável).
+  // - penas ×2: duas chuvas de penas em leque. - ruído sonoro ×2: uma onda de som rasteira (pular) e uma alta (ficar no
+  //   chão). - furacão: bate as asas e o vento empurra o herói para longe.
+  // Cabeça = crítico. Amizade (mais difícil que a da Nessie): com 25% ele pousa exausto; quem ficar 10 s sem bater
+  // (ele ainda grita, e o som machuca) ganha um amigo: a Pena de grifo (planar) e a dog tag. Bater nele exausto = morre.
+  // localStorage 'tdl_grifo' = 'amigo' ou 'morto'. Arte do Gemini (chefes/grifo: voar ×2, investida, parado).
+  const enraged = b => b.fire < b.max * .5;
+  const CAB = { voar: [-64, -91], investida: [-63, -65], parado: [-62, -81] };
+  const ALTO = 190;   // altura do voo (pés do grifo)
+  const PADRAO = ['investida', 'penas', 'ruido', 'investida', 'furacao', 'penas', 'ruido'];
+  const NOMES = { investida: ['Investida!', '#ffcf7a'], penas: ['Ataque de penas!', '#f5e1a8'], ruido: ['Ruído sonoro!', '#d9d0ff'], furacao: ['Furacão!', '#cfe8ff'] };
+  const pose = b => b.state === 'mergulho' ? 'investida' : (b.state === 'pousa' || b.state === 'exausto' || b.state === 'amigo' || b.state === 'espera' || b.dead) ? 'parado' : 'voar';
+  const cab = b => { const c = CAB[pose(b)]; return { x: b.x + c[0] * -b.face, y: b.y + c[1] }; };
+  const corpo = b => ({ x: b.x - 60, y: b.y - 150, w: 120, h: 120 });
+  function fala(b, k) { const [txt, cor] = NOMES[k]; texts.push({ x: b.x - txt.length * 4, y: b.y - 210, txt, c: cor, life: 1.3 }); }
+  function grito(b) { floatText(b.x - 40, b.y - 200, 'KRIIII!', '#ffe9b0'); shake = Math.max(shake, .15); }
+  return {
+    enraged,
+    criar(cfg) {
+      return { cfg, x: ARENA.x1 - 170, y: GROUND, face: -1, fire: cfg.vida, max: cfg.vida, state: 'espera', st: 0, flash: 0, dead: false,
+        deadT: 0, passo: 0, penas: [], sons: [], mergulhos: 0, alvo: null, vy: 0, calma: 0, amigo: false, exaustoVisto: false, hx: 0, hy: 0, rot: 0, alpha: 1 };
+    },
+    antesDeMorrer(b) { if (b.exaustoVisto) return false; b.fire = 1; this.exausto(b); return true; },
+    exausto(b) {
+      b.exaustoVisto = true; b.state = 'exausto'; b.st = 0; b.calma = 0; b.penas = []; b.y = GROUND; b.gritoT = 0;
+      floatText(b.x - 140, b.y - 220, 'O grifo pousou, exausto...', '#f5e1a8');
+    },
+    atualizar(b, dt) {
+      b.st += dt; b.flash = Math.max(0, b.flash - dt);
+      const D = b.cfg.dano, fur = enraged(b), sp = fur ? 1.25 : 1, pcx = player.x + player.w / 2, pcy = player.y + player.h / 2, pes = player.y + player.h;
+      for (const f of b.penas) {   // penas: caem em leque; no chão ficam um pouco
+        if (f.chao) { f.chao -= dt; continue; }
+        f.vy += 420 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.a = Math.atan2(f.vy, f.vx);
+        if (player.inv <= 0 && !b.dead && circleRect(f.x, f.y, 6, player)) { hurtPlayer(D.pena, f.x); f.chao = .01; }
+        if (f.y >= GROUND - 4) { f.y = GROUND - 4; f.chao = 1.2; }
+      }
+      b.penas = b.penas.filter(f => (f.chao === undefined || f.chao > 0) && f.x > ARENA.x0 - 50 && f.x < ARENA.x1 + 50);
+      for (const o of b.sons) {   // ruído: faixa de som que atravessa a arena (baixa: pular; alta: ficar no chão)
+        o.x += o.v * dt;
+        const y0 = o.alta ? GROUND - 140 : GROUND - 46, y1 = o.alta ? GROUND - 66 : GROUND;
+        if (!o.acertou && player.inv <= 0 && Math.abs(pcx - o.x) < 22 && player.y < y1 && pes > y0) { o.acertou = true; hurtPlayer(D.ruido, o.x); }
+      }
+      b.sons = b.sons.filter(o => o.x > ARENA.x0 - 60 && o.x < ARENA.x1 + 60);
+      if (b.dead) {   // cai, vira pó prateado e solta a dog tag
+        b.deadT += dt; if (b.deadT < .05) { try { localStorage.setItem('tdl_grifo', 'morto'); } catch (_) {} }
+        if (b.y < GROUND) { b.vy += 1200 * dt; b.y = Math.min(GROUND, b.y + b.vy * dt); }
+        b.alpha = 1 - clamp((b.deadT - 1.5) / 1, 0, 1);
+        if (b.deadT > 1.2 && Math.random() < dt * 40) particles.push({ x: b.x + rnd(-70, 70), y: b.y - rnd(0, 140), vx: rnd(-20, 20), vy: rnd(-70, -20), life: 1, max: 1, c: Math.random() < .5 ? '#e8eef8' : '#d8b878', s: rnd(2, 4), g: -10 });
+        if (b.deadT > 2.4 && !pendant) pendant = { x: b.x, y: GROUND - 60, vy: 0, t: 0 };
+        b.hx = b.x; b.hy = b.y - 90; return;
+      }
+      const T = b.state, voa = () => { b.state = 'voa'; b.st = 0; };
+      if (!b.exaustoVisto && b.fire <= b.max * .25 && T !== 'espera' && T !== 'enter') { this.exausto(b); return; }
+      const sobe = (alvoY, k) => { b.y += (alvoY - b.y) * Math.min(1, dt * k); };
+      if (T === 'espera') b.face = -1;
+      else if (T === 'enter') { if (b.st < dt * 1.5) grito(b); if (b.st > .6) sobe(ALTO, 3); if (b.st > 1.6) voa(); }
+      else if (T === 'voa') {
+        const alvoX = clamp(pcx + (b.x > pcx ? 220 : -220), ARENA.x0 + 90, ARENA.x1 - 90);
+        b.x += clamp(alvoX - b.x, -1, 1) * Math.min(Math.abs(alvoX - b.x), 170 * sp * dt);
+        sobe(ALTO + Math.sin(time * 2.2) * 18, 3); b.face = pcx < b.x ? -1 : 1;
+        if (b.st > 1.1 / sp) { const k = PADRAO[b.passo++ % PADRAO.length]; fala(b, k); b.state = k === 'investida' ? 'prepara' : k; b.st = 0; b.mergulhos = 0; b.vezes = 0; }
+      } else if (T === 'prepara') {   // sobe um pouco e grita: o mergulho vem
+        sobe(ALTO - 40, 4); b.face = pcx < b.x ? -1 : 1;
+        if (b.st > .45 / sp) { grito(b); b.state = 'mergulho'; b.st = 0; b.alvo = { x: pcx, y: GROUND }; b.ini = { x: b.x, y: b.y }; b.acertou = false; }
+      } else if (T === 'mergulho') {   // reta até onde o herói estava; depois sobe do outro lado
+        const dur = .55 / sp, k = Math.min(1, b.st / dur);
+        b.x = b.ini.x + (b.alvo.x - b.ini.x) * k; b.y = b.ini.y + (b.alvo.y - b.ini.y) * k * k;
+        b.face = b.alvo.x < b.ini.x ? -1 : 1;
+        if (!b.acertou && player.inv <= 0 && overlap(player, corpo(b))) { b.acertou = true; hurtPlayer(D.investida, b.x); }
+        if (k >= 1) { b.state = 'sobe'; b.st = 0; b.ini = { x: b.x, y: b.y }; b.alvo = { x: clamp(b.x + b.face * 260, ARENA.x0 + 90, ARENA.x1 - 90), y: ALTO - 30 }; b.mergulhos++; }
+      } else if (T === 'sobe') {
+        const k = Math.min(1, b.st / .5); b.x = b.ini.x + (b.alvo.x - b.ini.x) * k; b.y = b.ini.y + (b.alvo.y - b.ini.y) * Math.sqrt(k);
+        if (k >= 1) { if (b.mergulhos >= 3) { b.state = 'desce'; b.st = 0; } else { b.state = 'prepara'; b.st = .1; } }
+      } else if (T === 'desce') { b.y = Math.min(GROUND, b.y + 420 * dt); if (b.y >= GROUND) { b.state = 'pousa'; b.st = 0; floatText(b.x - 40, b.y - 210, 'Cansado!', '#ffe28a'); } }
+      else if (T === 'pousa') { if (b.st > (fur ? 1.2 : 1.7)) { b.state = 'decola'; b.st = 0; } }
+      else if (T === 'decola') { sobe(ALTO, 3); if (b.st > .8) voa(); }
+      else if (T === 'penas') {   // duas chuvas de penas em leque
+        sobe(ALTO, 3);
+        if ((b.st > .35 && b.vezes === 0) || (b.st > 1.05 && b.vezes === 1)) {
+          b.vezes++; const n = fur ? 7 : 5;
+          for (let i = 0; i < n; i++) { const a = Math.PI / 2 + (i - (n - 1) / 2) * .28 + (b.vezes === 2 ? .14 : 0); b.penas.push({ x: b.x, y: b.y - 90, vx: Math.cos(a) * 260, vy: Math.sin(a) * 160 - 60 }); }
+        }
+        if (b.st > 1.7) voa();
+      } else if (T === 'ruido') {   // duas ondas de som: a 1ª rasteira, a 2ª alta
+        sobe(ALTO - 20, 3);
+        if ((b.st > .4 && b.vezes === 0) || (b.st > 1.3 && b.vezes === 1)) {
+          b.vezes++; grito(b); const d = pcx < b.x ? -1 : 1;
+          b.sons.push({ x: b.x, v: d * (fur ? 420 : 360), alta: b.vezes === 2, acertou: false });
+        }
+        if (b.st > 2.2) voa();
+      } else if (T === 'furacao') {   // bate as asas: vento empurra o herói para longe
+        sobe(ALTO + 40, 3); const d = pcx < b.x ? -1 : 1;
+        if (b.st > .3 && b.st < 2.8) {
+          player.x += d * (fur ? 210 : 170) * dt;
+          if (Math.random() < dt * 40) particles.push({ x: b.x + rnd(-40, 40), y: rnd(GROUND - 220, GROUND), vx: d * rnd(200, 400), vy: rnd(-20, 20), life: .6, max: .6, c: Math.random() < .5 ? '#cfe8ff' : '#9ab86a', s: rnd(2, 3), g: 0 });
+        }
+        if (b.st > 3) voa();
+      } else if (T === 'exausto') {   // pousado; ainda grita de vez em quando. 10 s sem bater = amigo
+        b.calma += dt; if (b.flash > 0) b.calma = 0; b.gritoT += dt;
+        if (b.gritoT > 3) { b.gritoT = 0; grito(b); b.sons.push({ x: b.x, v: (pcx < b.x ? -1 : 1) * 300, alta: false, acertou: false }); }
+        if (b.calma > 10) {
+          b.state = 'amigo'; b.st = 0; b.amigo = true; b.amiga = true; b.fire = b.max;
+          try { localStorage.setItem('tdl_grifo', 'amigo'); } catch (_) {}
+          floatText(b.x - 150, b.y - 230, 'O grifo abaixou a cabeça para você!', '#bff6d0');
+          drops.push({ tipo: 'pena', x: clamp(b.x - b.face * 140, ARENA.x0 + 80, ARENA.x1 - 80), y: GROUND - 120, vy: -260, t: 0 });
+        }
+      } else if (T === 'amigo') {
+        if (Math.random() < dt * 4) particles.push({ x: cab(b).x + rnd(-15, 15), y: cab(b).y - 20, vx: 0, vy: -40, life: 1, max: 1, c: '#ffd27a', s: 4, g: 0 });
+        if (b.st > 2.5 && !pendant) pendant = { x: clamp(b.x - b.face * 240, ARENA.x0 + 120, ARENA.x1 - 120), y: GROUND - 160, vy: -200, t: 0 };
+        if (b.st > 3.2) { b.y -= 160 * dt; b.alpha = clamp(1 - (b.st - 4) / 1.5, 0, 1); }   // vai embora voando
+      }
+      const C = cab(b); b.hx = C.x; b.hy = C.y;
+    },
+    acertoCirculo(b, x, y, r) {
+      if (b.dead || b.amigo || b.state === 'espera') return null;
+      const C = cab(b), ex = b.state === 'exausto', mult = ex ? 99 : b.state === 'pousa' ? 1.6 : 1;
+      if (Math.hypot(x - C.x, y - C.y) < 22 + r) return { x: C.x, y: C.y, mult: ex ? 99 : mult * 1.3 };
+      if (circleRect(x, y, r, corpo(b))) return { x, y, mult };
+      return null;
+    },
+    acertoRet(b, rr) {
+      if (b.dead || b.amigo || b.state === 'espera') return null;
+      const C = cab(b), c = corpo(b), ex = b.state === 'exausto', mult = ex ? 99 : b.state === 'pousa' ? 1.6 : 1;
+      if (circleRect(C.x, C.y, 22, rr)) return { x: C.x, y: C.y, mult: ex ? 99 : mult * 1.3 };
+      if (overlap(rr, c)) return { x: clamp(rr.x + rr.w / 2, c.x, c.x + c.w), y: rr.y + rr.h / 2, mult };
+      return null;
+    },
+    desenhar(b) {
+      for (const f of b.penas) {   // pena dourada
+        ctx.save(); ctx.translate(f.x - camX, f.y); ctx.rotate(f.chao ? .2 : (f.a || 0));
+        ctx.fillStyle = '#e8c878'; ctx.beginPath(); ctx.ellipse(0, 0, 11, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#8a6a3a'; ctx.fillRect(-12, -.5, 22, 1); ctx.restore();
+      }
+      for (const o of b.sons) {   // arcos de som
+        const x = o.x - camX, y0 = o.alta ? GROUND - 140 : GROUND - 46, h = o.alta ? 74 : 46, d = Math.sign(o.v);
+        ctx.strokeStyle = 'rgba(220,210,255,.8)'; ctx.lineWidth = 3;
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(x - d * i * 12, y0 + h / 2, 8 + i * 3, h / 2, 0, d > 0 ? -Math.PI / 2 : Math.PI / 2, d > 0 ? Math.PI / 2 : Math.PI * 1.5); ctx.stroke(); }
+      }
+      if (b.alpha <= 0) return;
+      const S = b.cfg.sprite && sprite(b.cfg.sprite), A = pose(b);
+      ctx.save(); ctx.globalAlpha = b.alpha;
+      if (b.flash > 0) ctx.filter = 'brightness(2.2)';
+      const tq = A === 'voar' ? time * (b.state === 'furacao' ? 12 : 6) : 0;
+      if (S && temAnim(S, A)) drawFrame(S, A, tq, b.x - camX, b.y, -b.face);
+      else { ctx.fillStyle = '#b8863a'; ctx.beginPath(); ctx.ellipse(b.x - camX, b.y - 90, 60, 40, 0, 0, Math.PI * 2); ctx.fill(); const C = cab(b); ctx.beginPath(); ctx.arc(C.x - camX, C.y, 20, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    },
+  };
+})();
+
 const CHEFE = CHEFE_CFG ? CHEFES[CHEFE_CFG.tipo] : null;   // (2026-11-28) a caverna acordada não tem chefe
 
 function startBoss() {
@@ -3050,6 +3203,8 @@ function updatePlayer(dt) {
   p.molaT = Math.max(0, (p.molaT || 0) - dt);
   p.vy += GRAV * dt * (!jumpHeld && p.vy < 0 && !p.molaT ? 1.4 : 1);
   p.vy = Math.min(p.vy, 1000);
+  // (2026-12-12) Pena de grifo: segurando o pulo na queda, plana (cai devagar)
+  if (itens.livre === 'pena' && jumpHeld && p.vy > 110 && !p.onGround) { p.vy = 110; p.plana = true; } else p.plana = false;
 
   // (2026-11-28, Erick) sala no caldeirão: o pulo da mola leva para fora pela boca do caldeirão
   if (SALA && SALA.caldeirao !== undefined && naSala(p) && p.vy < 0 && p.y + p.vy * dt < SALA.topo + 6) {
@@ -6632,7 +6787,7 @@ function drawDead() {
 }
 
 function drawVictory() {
-  const V = (boss && boss.amiga && FASE.vitoriaAmiga) || FASE.vitoria;   // (2026-12-12) Nessie amiga: outra vitória
+  const V = (boss && (boss.amiga || boss.amigo) && FASE.vitoriaAmiga) || FASE.vitoria;   // (2026-12-12) Nessie amiga: outra vitória
   ctx.fillStyle = 'rgba(10,8,18,.82)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 48px Cinzel, serif';
   ctx.fillText('VITÓRIA!', W / 2, 96);

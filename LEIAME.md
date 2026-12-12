@@ -744,10 +744,24 @@ Pessoal (família).
     `morta` no navegador, para a Hidra. A placa avisa: "a morte nem sempre é o caminho" (texto do Claude, a aprovar).
   - **Gancho no motor:** `CHEFE.antesDeMorrer(b)` em `damageBoss` (o chefe pode recusar a morte; a Nessie usa para
     ficar exausta antes). Teste: `?fase=nessie&play`, luta `?fase=nessie&play&x=8500`.
+- **A clareira do grifo (feita pelo Claude em 2026-12-12; o Erick e a Milena avaliam):** fase nova `FASES.grifo`,
+  liberada no mapa. Floresta antiga na manhã dourada (raios de sol, troncos com marcas de garras, penas, um riacho,
+  pedras em roda) que abre na clareira com o ninho. Imagens do Gemini pela API (seção 4.27); chão e carvalho editados
+  dos da floresta do arqueiro. Inimigos: Lobo da névoa (o da chegada) e **Águia** (`voo`, arte do Gemini).
+  - **Grifo (`CHEFES.grifo`, vida 220, dog tag):** voa sobre a clareira. **Investida ×3** (três mergulhos seguidos em
+    cima do herói, um grito avisa cada um; depois pousa **cansado**, apanha 60% a mais), **Ataque de penas ×2** (duas
+    chuvas de penas em leque), **Ruído sonoro ×2** (uma onda de som rasteira, que se pula, e uma alta, que passa por
+    cima de quem fica no chão) e **Furacão** (bate as asas e o vento empurra o herói). A cabeça é o ponto fraco.
+  - **Amizade, "mais difícil" (bestiário):** com 25% ele pousa **exausto**; quem ficar **10 s sem bater** (ele ainda
+    grita, e o som machuca) ganha um amigo: a **Pena de grifo** (agora `pronto: true`: segurando o pulo na queda, o herói
+    **plana**) e a dog tag; outra vitória (`vitoriaAmiga`). Bater nele exausto = ele cai. `tdl_grifo` = `amigo`/`morto`.
+  - **A avaliar:** placa (texto do Claude); os tampões de cera (pendência da Milena, contra o Ruído sonoro) ainda não
+    entraram. Teste: `?fase=grifo&play`, luta `?fase=grifo&play&x=8500`.
 - **Emendas das continuações (2026-12-12):** às vezes o Gemini deixa uma emenda dura bem no fim do terço copiado
   (1056 px). A ferramenta agora procura essa emenda depois de cada `--continuar` e conserta sozinha (recorta uma faixa,
   o Gemini repinta só a junção, volta com bordas suaves); `--consertar X` conserta uma imagem já salva. Consertadas:
-  `perto2` da Mula, `perto2`, `perto4` e `perto8` do lago, `perto7` do Robin (as originais em `img/avatares/emendas/`).
+  `perto2` da Mula, `perto2`, `perto4` e `perto8` do lago, `perto7` do Robin e `perto6` do grifo (as originais em
+  `img/avatares/emendas/`).
 - **Publicar o jogo:** trocar o `?v=` dos três scripts em `jogo/index.html` (qualquer valor novo,
   ex.: o hash do commit), para o celular não misturar arquivos novos com antigos do cache. Erros do
   jogo aparecem numa faixa vermelha embaixo da tela, com o navegador do aparelho. Erros de extensões

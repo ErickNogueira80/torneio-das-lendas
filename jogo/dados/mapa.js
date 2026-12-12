@@ -21,7 +21,7 @@ window.MAPA = {
       img: '../web/bestiario/robin-hood.jpg', x: 0.33, y: 0.55 },
     { id: 'caverna', nome: 'A caverna à noite', chefe: 'Fobétor (o pesadelo)', fase: 'caverna', depois: 'sonho',   // depois: a 2ª parte (o sonho)
       img: '../web/locais/09-a-caverna-a-noite.jpg', x: 0.335, y: 0.21 },
-    { id: 'grifo', nome: 'A clareira do grifo', chefe: 'Grifo', fase: null,
+    { id: 'grifo', nome: 'A clareira do grifo', chefe: 'Grifo', fase: 'grifo',
       img: '../web/locais/10-a-clareira-do-grifo.jpg', x: 0.55, y: 0.12 },
     { id: 'arcoiris', nome: 'O campo do arco-íris', chefe: 'Kallikántzaros', fase: null,
       img: '../web/locais/07-o-campo-do-arco-iris.jpg', x: 0.68, y: 0.47 },

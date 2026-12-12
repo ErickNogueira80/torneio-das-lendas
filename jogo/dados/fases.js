@@ -50,6 +50,9 @@ window.INIMIGOS = {
     resist: { agua: .6, fogo: 1.2, terra: 1, ar: 1, espada: 1 } },
   gaivota: { nome: 'Gaivota', mov: 'voo', w: 30, h: 22, dano: 6, xp: 12, sprite: 'inimigos/gaivota', luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1.3, espada: 1 } },
+  // (2026-12-12) a clareira do grifo: águia (voa em volta; arte do Gemini)
+  aguia: { nome: 'Águia', mov: 'voo', w: 34, h: 24, dano: 8, xp: 14, sprite: 'inimigos/aguia', luz: 0,
+    resist: { agua: 1, fogo: 1, terra: 1, ar: .7, espada: 1 } },
   mimico: { nome: 'Mímico', mov: 'mimico', w: 46, h: 40, dano: 9, xp: 70, luz: 0,
     resist: { agua: 1, fogo: 1, terra: 1, ar: 1, espada: 1 } },
 };
@@ -370,6 +373,91 @@ window.FASES = {
       conquista: 'Uma amiga no lago (e a Bolha de ar)',
     },
     proximas: 'O pasto, a floresta do arqueiro... (em breve)',
+  },
+  // A clareira do grifo (2026-12-12, Claude; a Milena e o Erick avaliam): floresta antiga na manhã dourada, que abre
+  // numa clareira com o ninho. Imagens do Gemini geradas pelo Claude (seção 4.27); chão e árvore são edições dos da
+  // floresta do arqueiro. O grifo pode virar amigo, mais difícil que a Nessie (10 s sem bater, e ele ainda grita).
+  grifo: {
+    id: 'grifo',
+    nome: 'A clareira do grifo',
+    subtitulo: 'Onde o grifo faz o ninho',
+    escuridao: 0.08,
+    placa: {   // texto do Claude a partir do bestiário; falta a Milena aprovar
+      titulo: 'O grifo',
+      subtitulo: 'Meio águia, meio leão',
+      texto: 'No meio da floresta antiga vive um grifo de três metros e meio, com cabeça e asas de águia e corpo de leão. Ele é orgulhoso e desconfiado. Dizem que até dá para fazer amizade com ele, mas não é fácil.',
+    },
+    imagemTitulo: '../web/bestiario/grifo.jpg',
+    descricao: '"No chão vocês veem um grifo, ele parece ter 3,5 metros de altura."',
+    fonte: 'do bestiário da Milena',
+    cores: { ceu: ['#3a5a3a', '#7aa05a', '#e8d890', '#3a5a30'], lua: 'rgba(255,245,200,.4)', morros: '#2a4c30',
+      arvoreLonge: '#1f4228', arvorePerto: '#16321c', chao: '#3a2a1c', chaoTopo: '#6a9a3a' },
+    semFrente: true,
+    fundo: 'fundos/grifo', chaoPintado: true, pradoPes: 72, pradoFundo: '#1a140c',
+    pv: { centro: 530, abre: 110, meio: 80, fade: 220, subida: 0 },
+    emenda: 1 / 3, emendaSuave: .1,
+
+    fim: 9600,
+    solidos: [
+      { x: -300, y: 460, w: 1600, h: 140 },
+      { x: 1430, y: 460, w: 1120, h: 140 },
+      { x: 2680, y: 460, w: 1170, h: 140 },
+      { x: 3980, y: 460, w: 1120, h: 140 },
+      { x: 5230, y: 460, w: 1120, h: 140 },
+      { x: 6480, y: 460, w: 1120, h: 140 },
+      { x: 7730, y: 460, w: 1970, h: 140 },
+    ],
+    plataformas: [],
+    objetos: [
+      { tipo: 'carvalho', x: 700 }, { tipo: 'carvalho', x: 1900, esp: true }, { tipo: 'carvalho', x: 3150 },
+      { tipo: 'carvalho', x: 4500 },   // o baú no galho alto
+      { tipo: 'carvalho', x: 5700, esp: true }, { tipo: 'carvalho', x: 6900 },
+    ],
+    baus: [
+      { x: 4820, y: 242, xp: 50, cura: true, texto: 'Baú escondido! +50 XP e vida cheia' },
+    ],
+    perigos: [],
+    controles: [80, 4250, 8300],
+    inimigos: [
+      { tipo: 'lobo', x: 1000, x1: 800, x2: 1250, vel: 90, vida: 22 },
+      { tipo: 'lobo', x: 2200, x1: 1900, x2: 2500, vel: 95, vida: 24 },
+      { tipo: 'lobo', x: 3500, x1: 3100, x2: 3800, vel: 100, vida: 26 },
+      { tipo: 'lobo', x: 5900, x1: 5500, x2: 6300, vel: 105, vida: 28 },
+      { tipo: 'lobo', x: 7300, x1: 6900, x2: 7550, vel: 110, vida: 30 },
+      { tipo: 'aguia', x: 1600, y: 220, vida: 14, t: 0 },
+      { tipo: 'aguia', x: 2900, y: 200, vida: 14, t: 2 },
+      { tipo: 'aguia', x: 4400, y: 230, vida: 16, t: 4 },
+      { tipo: 'aguia', x: 6800, y: 210, vida: 16, t: 1 },
+      { tipo: 'aguia', x: 7900, y: 200, vida: 18, t: 3 },
+    ],
+
+    arena: { x0: 8640, x1: 9600 },
+    gatilhoChefe: 8780,
+    chefe: {
+      tipo: 'grifo',
+      nome: 'GRIFO',
+      vida: 220,
+      rotuloVida: 'PS',
+      sprite: 'chefes/grifo',
+      resist: { agua: 1, fogo: 1, terra: 1.2, ar: .6, espada: 1 },
+      premioForma: 'dogtag',
+      frase: ['"Na batalha do grifo eles também têm', 'a opção de fazer amizade com ele."'],
+      dica: 'Fuja dos mergulhos e bata quando ele pousar · a cabeça é o ponto fraco',
+      textoFim: 'O grifo caiu!',
+      dano: { investida: 13, pena: 7, ruido: 9 },
+    },
+    vitoria: {
+      citacao: '"No chão vocês veem um grifo, ele parece ter 3,5 metros de altura."',
+      fonte: 'do bestiário da Milena',
+      premio: 'Dog tag do grifo',
+    },
+    vitoriaAmiga: {
+      citacao: 'O grifo ficou te olhando por um bom tempo, sem atacar. Então abaixou a cabeça, deixou uma pena dourada e a dog tag na grama e foi embora voando por cima das árvores.',
+      fonte: 'o grifo agora é seu amigo',
+      premio: 'Dog tag do grifo',
+      conquista: 'Um amigo nas alturas (e a Pena de grifo)',
+    },
+    proximas: 'O campo do arco-íris, a espada na pedra... (em breve)',
   },
   // A chegada ao mundo espiritual (2026-12-12, Claude; a Milena e o Erick avaliam): a 1ª fase da história. Começa no
   // portal da chegada (floresta mágica ao entardecer, duas luas) e termina no pasto onde a Mula sem cabeça protege as

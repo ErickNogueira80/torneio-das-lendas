@@ -21,7 +21,7 @@ window.EQUIPAMENTOS = [
     d: 'Um colete grosso de couro curtido. Alguém o escondeu no meio do feno e nunca voltou para buscar.' },
   { id: 'chocalho', nome: 'Chocalho', espaco: 'livre', pronto: false,   // (lugar a definir); contra Fobétor
     d: 'Um sino de vaca, gasto de tanto tocar. O som atravessa até o sono mais fundo.' },
-  { id: 'pena', nome: 'Pena de grifo', espaco: 'livre', pronto: false,   // clareira do Grifo; planar (abre áreas antigas)
+  { id: 'pena', nome: 'Pena de grifo', espaco: 'livre', pronto: true,   // clareira do Grifo; planar (abre áreas antigas). (2026-12-12) o grifo entrega quando vira amigo; segurando o pulo na queda, plana
     d: 'Uma pena enorme, leve como o vento. Segurá-la faz a queda ficar mais devagar.' },
   { id: 'trevo', nome: 'Trevo dourado', espaco: 'livre', pronto: false,   // arco-íris (Leprechaun); golpe forte
     d: 'O trevo de ouro da cartola de um certo alguém. Brilha quando a sorte está do seu lado.' },
