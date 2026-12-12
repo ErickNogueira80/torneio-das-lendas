@@ -838,6 +838,7 @@ Claude pela **API do Gemini** (`ferramentas/gerar_imagem_gemini.py`, chave na va
 | Fase nova: **a clareira do grifo** (amigo ou morto) + sala da **Fada do bosque** | `?fase=grifo&play` · `&sala` · `&x=8500` | seção "A clareira do grifo" |
 | Floresta do arqueiro: `perto` em 8 imagens, sala do **Javali**, bandido que mira, corvo com arte | `?fase=robin&play` · `&sala` | seção "Floresta do arqueiro" |
 | **Mímico** com arte (boca aberta) | `?play&sala` | "Em aberto" abaixo |
+| Bestiário com 27 criaturas: a grade rola (setinhas) e o Robin e a Nessie ganharam a ilustração | `?bestiario` | `rolarBestiario` em `jogo.js` |
 | Itens que passaram a existir: Ferradura, Bolha de ar (protege do gás da Vaca), Pena de grifo (plana) | Mochila | `jogo/dados/itens.js` |
 | Jogo **muito mais leve** no celular (WebP e só os fundos da fase) | qualquer fase | "Jogo mais leve no celular" |
 

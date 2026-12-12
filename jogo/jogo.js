@@ -3930,7 +3930,18 @@ function encontrar(id) { if (!id || (REG[id] && REG[id].visto)) return; REG[id] 
 function contarMorte(id) { if (!id) return; const r = REG[id] || { mortes: 0 }; REG[id] = { visto: true, mortes: (r.mortes || 0) + 1 }; salvarRegistro(REG); }
 let bestSel = 0;
 const bestImgs = {};
-const tileBest = i => ({ x: 22 + (i % 3) * 100, y: 66 + Math.floor(i / 3) * 96, w: 92, h: 88 });
+// (2026-12-12) a grade rola: 4 linhas à vista (acima do botão Mapa); a seleção fica longe da borda, então tocar na
+// última linha visível já mostra a próxima
+let bestTopo = 0;
+const BEST_LINHAS = 4;
+const tileBest = i => ({ x: 22 + (i % 3) * 100, y: 66 + (Math.floor(i / 3) - bestTopo) * 96, w: 92, h: 88 });
+const tileVisivel = i => { const r = Math.floor(i / 3) - bestTopo; return r >= 0 && r < BEST_LINHAS; };
+function rolarBestiario() {
+  const r = Math.floor(bestSel / 3), ult = Math.max(0, Math.ceil(BEST.length / 3) - BEST_LINHAS);
+  if (r - bestTopo > BEST_LINHAS - 2) bestTopo = r - (BEST_LINHAS - 2);
+  if (r - bestTopo < 1) bestTopo = r - 1;
+  bestTopo = clamp(bestTopo, 0, ult);
+}
 const BOTAO_VOLTAR = { x: 22, y: H - 50, w: 140, h: 38 };
 let bestDe = 'mapa';   // de onde o bestiário foi aberto: 'mapa' ou 'title'
 function abrirBestiario(de = 'mapa') { bestDe = de; state = 'bestiario'; pointers.clear(); REG = registro(); }
@@ -3938,7 +3949,8 @@ function sairBestiario() { if (bestDe === 'title') { state = 'title'; pointers.c
 function tocarBestiario(p) {
   const pt = { x: p.x, y: p.y, w: 1, h: 1 };
   if (overlap(pt, BOTAO_VOLTAR)) { sairBestiario(); return; }
-  BEST.forEach((b, i) => { if (overlap(pt, tileBest(i))) bestSel = i; });
+  BEST.forEach((b, i) => { if (tileVisivel(i) && overlap(pt, tileBest(i))) bestSel = i; });
+  rolarBestiario();
 }
 function teclaBestiario(code) {
   if (code === 'ArrowRight' || code === 'KeyD') bestSel = (bestSel + 1) % BEST.length;
@@ -3946,6 +3958,7 @@ function teclaBestiario(code) {
   else if (code === 'ArrowDown' || code === 'KeyS') bestSel = Math.min(BEST.length - 1, bestSel + 3);
   else if (code === 'ArrowUp' || code === 'KeyW') bestSel = Math.max(0, bestSel - 3);
   else if (['Escape', 'Backspace', 'KeyB'].includes(code)) sairBestiario();
+  rolarBestiario();
 }
 // imagem de uma criatura dentro de uma caixa (sprite do jogo ou ilustração)
 function imagemCriatura(b, x, y, w, h) {
@@ -3971,7 +3984,14 @@ function drawBestiario() {
   ctx.textAlign = 'left'; ctx.fillStyle = '#f5d48a'; ctx.font = 'bold 28px Cinzel, serif'; ctx.fillText('Bestiário', 22, 44);
   const vistos = BEST.filter(b => REG[b.id] && REG[b.id].visto).length;
   ctx.fillStyle = '#b3a88f'; ctx.font = '13px "Crimson Pro", serif'; ctx.fillText(`${vistos} de ${BEST.length} encontrados`, 190, 42);
+  const linhas = Math.ceil(BEST.length / 3);
+  if (linhas > BEST_LINHAS) {   // setinhas: tem mais em cima / embaixo
+    ctx.fillStyle = 'rgba(245,212,138,.7)'; ctx.textAlign = 'center'; ctx.font = 'bold 14px Cinzel, serif';
+    if (bestTopo > 0) ctx.fillText('▲', 322, 62);
+    if (bestTopo < linhas - BEST_LINHAS) ctx.fillText('▼', 322, 66 + BEST_LINHAS * 96 - 4);
+  }
   BEST.forEach((b, i) => {
+    if (!tileVisivel(i)) return;
     const T = tileBest(i), visto = REG[b.id] && REG[b.id].visto, sel = i === bestSel;
     ctx.fillStyle = 'rgba(14,10,20,.85)'; roundRect(T.x, T.y, T.w, T.h, 8); ctx.fill();
     ctx.strokeStyle = sel ? '#f5d48a' : 'rgba(201,162,78,.35)'; ctx.lineWidth = sel ? 2 : 1; ctx.stroke();
